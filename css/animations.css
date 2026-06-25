@@ -1,0 +1,345 @@
+/* ======================================================
+   SHIVAMSYS.IN — animations.css v7.0
+   Cinematic, credibility-first animation system
+   ====================================================== */
+
+/* ======================================================
+   1. HERO ENTRANCE — staggered engineering reveal
+   ====================================================== */
+.hero-statement {
+    animation: heroStatIn .8s cubic-bezier(.25,.9,.3,1) .1s both;
+}
+.hero-identity {
+    animation: heroFadeUp .6s cubic-bezier(.25,.9,.3,1) .35s both;
+}
+.system-status {
+    animation: heroFadeUp .5s ease .5s both;
+}
+.hero-summary {
+    animation: heroFadeUp .6s ease .6s both;
+}
+.hero-perf-pills {
+    animation: heroFadeUp .5s ease .75s both;
+}
+.cta-group {
+    animation: heroFadeUp .5s ease .88s both;
+}
+.availability-box {
+    animation: heroFadeUp .5s ease 1s both;
+}
+.image-container {
+    animation: heroImgIn .9s cubic-bezier(.25,.9,.3,1) .15s both;
+}
+
+@keyframes heroStatIn {
+    from { opacity:0; transform:translateY(24px); filter:blur(2px); }
+    to   { opacity:1; transform:translateY(0);    filter:blur(0); }
+}
+@keyframes heroFadeUp {
+    from { opacity:0; transform:translateY(14px); }
+    to   { opacity:1; transform:translateY(0); }
+}
+@keyframes heroImgIn {
+    from { opacity:0; transform:scale(.95) translateX(16px); filter:blur(4px); }
+    to   { opacity:1; transform:scale(1)   translateX(0);   filter:blur(0); }
+}
+
+/* ======================================================
+   2. SCROLL-TRIGGERED STAGGER CHILDREN
+   ====================================================== */
+.stagger-children > * {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity .65s cubic-bezier(.25,1,.5,1),
+                transform .65s cubic-bezier(.25,1,.5,1);
+}
+.stagger-children.active > * { opacity:1; transform:translateY(0); }
+.stagger-children.active > *:nth-child(1) { transition-delay: .00s; }
+.stagger-children.active > *:nth-child(2) { transition-delay: .07s; }
+.stagger-children.active > *:nth-child(3) { transition-delay: .14s; }
+.stagger-children.active > *:nth-child(4) { transition-delay: .21s; }
+.stagger-children.active > *:nth-child(5) { transition-delay: .28s; }
+.stagger-children.active > *:nth-child(6) { transition-delay: .35s; }
+.stagger-children.active > *:nth-child(7) { transition-delay: .42s; }
+.stagger-children.active > *:nth-child(8) { transition-delay: .49s; }
+
+/* ======================================================
+   3. SECTION TITLE ENTRANCE
+   ====================================================== */
+.section-label {
+    transition: opacity .5s ease, transform .5s ease;
+    opacity: 0;
+    transform: translateY(8px);
+}
+.section-label.active {
+    opacity: .7;
+    transform: translateY(0);
+}
+.section-title.anim-ready {
+    opacity: 0;
+    transform: translateX(-12px);
+    transition: opacity .6s cubic-bezier(.25,.9,.3,1),
+                transform .6s cubic-bezier(.25,.9,.3,1);
+}
+.section-title.active {
+    opacity: 1;
+    transform: translateX(0);
+}
+.section-divider {
+    width: 0;
+    transition: width .7s cubic-bezier(.25,1,.5,1) .2s;
+}
+.section-divider.active { width: 48px; }
+
+/* ======================================================
+   4. PERFORMANCE COUNTER ANIMATION (CSS part)
+   JS drives the count-up; this handles entrance
+   ====================================================== */
+.perf-stat .stat-num {
+    transition: color .4s ease;
+}
+.perf-stat.counting .stat-num { color: var(--green); }
+.perf-stat.count-done .stat-num { color: #fff; }
+
+.perf-stat.count-enter {
+    animation: statEntrance .55s cubic-bezier(.25,.9,.3,1) both;
+}
+@keyframes statEntrance {
+    from { opacity:0; transform:translateY(18px) scale(.97); }
+    to   { opacity:1; transform:translateY(0)    scale(1); }
+}
+
+/* ======================================================
+   5. PROJECT CASE STUDY ENTRANCE
+   ====================================================== */
+.project-case {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .75s cubic-bezier(.25,1,.5,1),
+                transform .75s cubic-bezier(.25,1,.5,1);
+}
+.project-case.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+.project-case:nth-child(1) { transition-delay: .0s; }
+.project-case:nth-child(2) { transition-delay: .1s; }
+.project-case:nth-child(3) { transition-delay: .2s; }
+
+/* ASCII diagram reveal */
+.cs-arch {
+    opacity: 0;
+    transform: scale(.98);
+    transition: opacity .7s ease .2s, transform .7s ease .2s;
+}
+.project-case.active .cs-arch {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Perf chips stagger */
+.cs-perf-row .perf-chip {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity .4s ease, transform .4s ease;
+}
+.project-case.active .cs-perf-row .perf-chip:nth-child(1) { opacity:1; transform:translateY(0); transition-delay:.3s; }
+.project-case.active .cs-perf-row .perf-chip:nth-child(2) { opacity:1; transform:translateY(0); transition-delay:.38s; }
+.project-case.active .cs-perf-row .perf-chip:nth-child(3) { opacity:1; transform:translateY(0); transition-delay:.46s; }
+.project-case.active .cs-perf-row .perf-chip:nth-child(4) { opacity:1; transform:translateY(0); transition-delay:.54s; }
+
+/* ======================================================
+   6. SYSTEMS THINKING CARDS ENTRANCE
+   ====================================================== */
+.sys-card {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity .6s cubic-bezier(.25,1,.5,1),
+                transform .6s cubic-bezier(.25,1,.5,1);
+}
+.systems-grid.active .sys-card { opacity:1; transform:translateY(0); }
+.systems-grid.active .sys-card:nth-child(1) { transition-delay: .00s; }
+.systems-grid.active .sys-card:nth-child(2) { transition-delay: .07s; }
+.systems-grid.active .sys-card:nth-child(3) { transition-delay: .14s; }
+.systems-grid.active .sys-card:nth-child(4) { transition-delay: .21s; }
+.systems-grid.active .sys-card:nth-child(5) { transition-delay: .28s; }
+.systems-grid.active .sys-card:nth-child(6) { transition-delay: .35s; }
+
+/* ======================================================
+   7. ENG BADGE ENTRANCE
+   ====================================================== */
+.eng-badge {
+    opacity: 0;
+    transform: scale(.88);
+    transition: opacity .3s ease, transform .3s ease;
+}
+.eng-badges.active .eng-badge {
+    opacity: 1;
+    transform: scale(1);
+}
+.eng-badges.active .eng-badge:nth-child(1) { transition-delay:.00s; }
+.eng-badges.active .eng-badge:nth-child(2) { transition-delay:.04s; }
+.eng-badges.active .eng-badge:nth-child(3) { transition-delay:.08s; }
+.eng-badges.active .eng-badge:nth-child(4) { transition-delay:.12s; }
+.eng-badges.active .eng-badge:nth-child(5) { transition-delay:.16s; }
+.eng-badges.active .eng-badge:nth-child(6) { transition-delay:.20s; }
+
+/* ======================================================
+   7b. ROLE FIT CARDS
+   ====================================================== */
+.role-card {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity .65s cubic-bezier(.25,1,.5,1),
+                transform .65s cubic-bezier(.25,1,.5,1);
+}
+.rolefit-grid.active .role-card { opacity:1; transform:translateY(0); }
+.rolefit-grid.active .role-card:nth-child(1) { transition-delay: .00s; }
+.rolefit-grid.active .role-card:nth-child(2) { transition-delay: .08s; }
+.rolefit-grid.active .role-card:nth-child(3) { transition-delay: .16s; }
+.rolefit-grid.active .role-card:nth-child(4) { transition-delay: .24s; }
+
+/* ======================================================
+   8. PHILOSOPHY CARDS
+   ====================================================== */
+.philosophy-card {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity .65s cubic-bezier(.25,1,.5,1),
+                transform .65s cubic-bezier(.25,1,.5,1);
+}
+.philosophy-grid.active .philosophy-card { opacity:1; transform:translateY(0); }
+.philosophy-grid.active .philosophy-card:nth-child(1) { transition-delay: .0s; }
+.philosophy-grid.active .philosophy-card:nth-child(2) { transition-delay: .1s; }
+.philosophy-grid.active .philosophy-card:nth-child(3) { transition-delay: .2s; }
+
+/* ======================================================
+   9. GITHUB + LEETCODE ENTRANCE
+   ====================================================== */
+.github-stat-card {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity .6s ease, transform .6s ease;
+}
+.github-dashboard.active .github-stat-card { opacity:1; transform:translateY(0); }
+.github-dashboard.active .github-stat-card:nth-child(1) { transition-delay:.00s; }
+.github-dashboard.active .github-stat-card:nth-child(2) { transition-delay:.08s; }
+.github-dashboard.active .github-stat-card:nth-child(3) { transition-delay:.16s; }
+
+.lc-topic {
+    opacity: 0;
+    transform: scale(.88);
+    transition: opacity .3s ease, transform .3s ease;
+}
+.lc-topics.active .lc-topic { opacity:1; transform:scale(1); }
+.lc-topics.active .lc-topic:nth-child(1)  { transition-delay:.00s; }
+.lc-topics.active .lc-topic:nth-child(2)  { transition-delay:.03s; }
+.lc-topics.active .lc-topic:nth-child(3)  { transition-delay:.06s; }
+.lc-topics.active .lc-topic:nth-child(4)  { transition-delay:.09s; }
+.lc-topics.active .lc-topic:nth-child(5)  { transition-delay:.12s; }
+.lc-topics.active .lc-topic:nth-child(6)  { transition-delay:.15s; }
+.lc-topics.active .lc-topic:nth-child(7)  { transition-delay:.18s; }
+.lc-topics.active .lc-topic:nth-child(8)  { transition-delay:.21s; }
+.lc-topics.active .lc-topic:nth-child(9)  { transition-delay:.24s; }
+.lc-topics.active .lc-topic:nth-child(10) { transition-delay:.27s; }
+.lc-topics.active .lc-topic:nth-child(11) { transition-delay:.30s; }
+.lc-topics.active .lc-topic:nth-child(12) { transition-delay:.33s; }
+
+/* ======================================================
+   10. HIGHLIGHT STRIP SCANLINE
+   ====================================================== */
+.highlight-box::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(0,255,180,.06) 50%,
+        transparent 100%
+    );
+    transform: translateX(-100%);
+    animation: highlightScan 4s ease-in-out infinite;
+    pointer-events: none;
+}
+@keyframes highlightScan {
+    0%   { transform: translateX(-100%); }
+    50%  { transform: translateX(100%); }
+    100% { transform: translateX(100%); }
+}
+
+/* ======================================================
+   11. PRELOADER STAGGER
+   ====================================================== */
+.load-cmd:nth-child(1) { animation-delay: 0s, 0s; }
+.load-cmd:nth-child(2) {
+    opacity: 0;
+    animation: typingDelayed 1s .6s steps(35,end) both,
+               blinkCaret .5s .6s step-end infinite;
+}
+.load-cmd:nth-child(3) {
+    opacity: 0;
+    animation: typingDelayed 1s 1.3s steps(35,end) both,
+               blinkCaret .5s 1.3s step-end infinite;
+}
+@keyframes typingDelayed {
+    from { width:0; opacity:1; }
+    to   { width:100%; opacity:1; }
+}
+
+/* ======================================================
+   12. FLOATING GLOW ORBS (hero ambience)
+   ====================================================== */
+.glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    filter: blur(60px);
+    animation: orbFloat 8s ease-in-out infinite;
+}
+.glow-orb-1 {
+    width: clamp(200px,30vw,400px);
+    height: clamp(200px,30vw,400px);
+    background: radial-gradient(circle, rgba(0,255,157,.08) 0%, transparent 70%);
+    top: 10%;
+    left: -5%;
+    animation-delay: 0s;
+}
+.glow-orb-2 {
+    width: clamp(150px,22vw,320px);
+    height: clamp(150px,22vw,320px);
+    background: radial-gradient(circle, rgba(0,212,255,.07) 0%, transparent 70%);
+    bottom: 15%;
+    right: 5%;
+    animation-delay: -3s;
+}
+@keyframes orbFloat {
+    0%,100% { transform: translateY(0)    scale(1); }
+    50%      { transform: translateY(-20px) scale(1.04); }
+}
+
+/* ======================================================
+   13. REDUCED MOTION OVERRIDES
+   ====================================================== */
+@media(prefers-reduced-motion:reduce) {
+    .hero-statement, .hero-identity, .system-status,
+    .hero-summary, .hero-perf-pills, .cta-group,
+    .availability-box, .image-container,
+    .stagger-children > *,
+    .section-label, .section-title.anim-ready, .section-divider,
+    .perf-stat.count-enter,
+    .project-case, .cs-arch, .cs-perf-row .perf-chip,
+    .sys-card, .eng-badge, .philosophy-card,
+    .github-stat-card, .lc-topic,
+    .role-card,
+    .glow-orb, .img-ring-outer, .img-ring-inner {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+        width: auto !important;
+    }
+    .section-divider { width: 48px !important; }
+    .highlight-box::after { display: none; }
+}

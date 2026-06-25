@@ -1,6 +1,7 @@
 /* ======================================================
-   SHIVAMSYS.IN — footer.js
+   SHIVAMSYS.IN — footer.js v6.0
    Visitor counter, year, live clocks, smooth scroll
+   Contact email: shivamkachhadiya68@gmail.com
    ====================================================== */
 
 /* Visitor Counter */

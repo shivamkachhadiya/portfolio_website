@@ -1,267 +1,212 @@
 /* ======================================================
-   SHIVAMSYS.IN — main.js v5.0
-   1. Preloader
-   2. Mobile Nav Toggle
-   3. Scroll Reveal
-   4. Custom Cursor
-   5. Active Nav Highlight
-   6. Hero Parallax
-   7. Matrix Canvas
-   8. Contact Form (Formspree AJAX)
+   SHIVAMSYS.IN — main.js v8.0
    ====================================================== */
 
-/* ======================================================
-   1. PRELOADER
-   ====================================================== */
+/* ── 1. PRELOADER ─────────────────────────────────────── */
 window.addEventListener('load', () => {
     const el = document.getElementById('preloader');
     if (!el) return;
     setTimeout(() => {
-        el.style.transition = 'opacity 0.45s ease';
+        el.style.transition = 'opacity .5s ease';
         el.style.opacity = '0';
-        setTimeout(() => { el.style.display = 'none'; }, 450);
-    }, 1000);
+        setTimeout(() => { el.style.display = 'none'; }, 500);
+    }, 1800);
 });
-
 
 document.addEventListener('DOMContentLoaded', () => {
 
-    /* ======================================================
-       2. MOBILE NAV TOGGLE
-       ====================================================== */
-    const navToggle = document.getElementById('navToggle');
-    const navLinks  = document.getElementById('navLinks');
+/* ── 2. NAV SCROLL STATE ──────────────────────────────── */
+const nav = document.querySelector('nav');
+window.addEventListener('scroll', () => {
+    if (nav) nav.classList.toggle('scrolled', window.scrollY > 40);
+}, { passive: true });
 
-    if (navToggle && navLinks) {
-        navToggle.addEventListener('click', () => {
-            navLinks.classList.toggle('open');
-            navToggle.setAttribute('aria-expanded', String(navLinks.classList.contains('open')));
-        });
-        navToggle.setAttribute('aria-expanded', String(navLinks.classList.contains('open')));
-        // Close when a link is clicked
-        navLinks.querySelectorAll('a').forEach(a => {
-            a.addEventListener('click', () => navLinks.classList.remove('open'));
-        });
-        // Close on outside click
-        document.addEventListener('click', e => {
-            if (!navToggle.contains(e.target) && !navLinks.contains(e.target)) {
-                navLinks.classList.remove('open');
-            }
-        });
-    }
-
-
-    /* ======================================================
-       3. SCROLL REVEAL + STAGGER
-       - Add `reveal` class to containers and child cards
-       - Stagger child reveals for rhythm
-       ====================================================== */
-    const revealObs = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-            const el = entry.target;
-            if (!entry.isIntersecting) return;
-            // Activate container or element
-            el.classList.add('active');
-
-            // If container holds multiple reveal children, stagger them
-            const staggerChildren = el.querySelectorAll('.skill-card, .bio-card, .metric-card, .edu-list li');
-            if (staggerChildren.length) {
-                staggerChildren.forEach((child, i) => {
-                    child.classList.add('reveal');
-                    child.style.transitionDelay = `${i * 70}ms`;
-                    // add active with slight timeout to allow delay to take effect
-                    setTimeout(() => child.classList.add('active'), i * 70 + 20);
-                });
-            }
-        });
-    }, { threshold: 0.12 });
-
-    // observe main containers and atomic elements
-    const revealTargets = document.querySelectorAll('.projects-grid, .about-grid-3, .metrics-grid, .education-box, .bio-card, .metric-card, .skill-card, .section-title');
-    revealTargets.forEach(el => {
-        el.classList.add('reveal');
-        revealObs.observe(el);
+/* ── 3. MOBILE NAV TOGGLE ─────────────────────────────── */
+const navToggle = document.getElementById('navToggle');
+const navLinks  = document.getElementById('navLinks');
+if (navToggle && navLinks) {
+    navToggle.addEventListener('click', () => {
+        const open = navLinks.classList.toggle('open');
+        navToggle.setAttribute('aria-expanded', String(open));
     });
-
-
-    /* ======================================================
-       4. CUSTOM CURSOR
-       ====================================================== */
-    const dot  = document.querySelector('.cursor-dot');
-    const ring = document.querySelector('.cursor-ring');
-
-    if (dot && ring) {
-        let mX = -200, mY = -200, dX = 0, dY = 0, rX = 0, rY = 0, on = false;
-
-        window.addEventListener('mousemove', e => {
-            mX = e.clientX; mY = e.clientY;
-            if (!on) { dot.style.opacity = ring.style.opacity = 1; on = true; }
+    navLinks.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => {
+            navLinks.classList.remove('open');
+            navToggle.setAttribute('aria-expanded', 'false');
         });
-        document.addEventListener('mouseleave', () => {
-            dot.style.opacity = ring.style.opacity = 0; on = false;
-        });
-
-        (function tick() {
-            dX += (mX - dX) * 0.55; dY += (mY - dY) * 0.55;
-            rX += (mX - rX) * 0.22; rY += (mY - rY) * 0.22;
-            dot.style.transform  = `translate3d(${dX}px,${dY}px,0)`;
-            ring.style.transform = `translate3d(${rX - 14}px,${rY - 14}px,0)`;
-            requestAnimationFrame(tick);
-        })();
-
-        document.querySelectorAll('a, button, .profile-img, .skill-card, .bio-card, .metric-card').forEach(el => {
-            el.addEventListener('mouseenter', () => { ring.style.width = ring.style.height = '40px'; ring.style.borderColor = 'var(--blue)'; });
-            el.addEventListener('mouseleave', () => { ring.style.width = ring.style.height = '28px'; ring.style.borderColor = 'var(--green)'; });
-        });
-    }
-
-
-    /* ======================================================
-       5. ACTIVE NAV HIGHLIGHT ON SCROLL
-       ====================================================== */
-    /* ======================================================
-       4.5 CARD HOVER TILT (pointer-fine only)
-       - subtle 3D tilt on `.skill-card` following cursor
-       - uses `hover-effect` class for sheen activation
-       ====================================================== */
-    if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-        document.querySelectorAll('.skill-card').forEach(card => {
-            card.addEventListener('mouseenter', () => card.classList.add('hover-effect'));
-            card.addEventListener('mouseleave', () => {
-                card.classList.remove('hover-effect');
-                card.style.transform = '';
-            });
-            card.addEventListener('mousemove', e => {
-                const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left; const y = e.clientY - rect.top;
-                const cx = rect.width / 2; const cy = rect.height / 2;
-                const dx = (x - cx) / (rect.width / 2);
-                const dy = (y - cy) / (rect.height / 2);
-                const rotY = (dx * -6).toFixed(2);
-                const rotX = (dy * 6).toFixed(2);
-                // include a small lift to match original hover intent
-                card.style.transform = `translateZ(0) translateY(-6px) rotateX(${rotX}deg) rotateY(${rotY}deg)`;
-            });
-        });
-    }
-    const sections = document.querySelectorAll('section[id], footer[id]');
-    const links    = document.querySelectorAll('.nav-links a[href^="#"]');
-
-    sections.forEach(s => {
-        new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    links.forEach(a => a.classList.remove('active'));
-                    links.forEach(a => a.removeAttribute('aria-current'));
-                    const m = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
-                    if (m) {
-                        m.classList.add('active');
-                        m.setAttribute('aria-current', 'page');
-                    }
-                }
-            });
-        }, { threshold: 0.3 }).observe(s);
     });
+    document.addEventListener('click', e => {
+        if (!navToggle.contains(e.target) && !navLinks.contains(e.target)) {
+            navLinks.classList.remove('open');
+            navToggle.setAttribute('aria-expanded', 'false');
+        }
+    });
+}
 
+/* ── 4. ACTIVE NAV ON SCROLL ──────────────────────────── */
+const sections   = document.querySelectorAll('section[id], footer[id]');
+const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
 
-    /* ======================================================
-       8. CONTACT FORM (Formspree AJAX)
-       ====================================================== */
-    const form   = document.getElementById('contact-form');
-    const status = document.getElementById('form-status');
-    const btn    = document.getElementById('submit-btn');
+const activateNav = (id) => {
+    navAnchors.forEach(a => { a.classList.remove('active'); a.removeAttribute('aria-current'); });
+    const match = document.querySelector(`.nav-links a[href="#${id}"]`);
+    if (match) { match.classList.add('active'); match.setAttribute('aria-current', 'page'); }
+};
 
-    if (form && status && btn) {
-        form.addEventListener('submit', async e => {
-            e.preventDefault();
-            btn.textContent = 'Sending...';
-            btn.disabled = true;
-            try {
-                const res = await fetch(form.action, {
-                    method: 'POST',
-                    body: new FormData(form),
-                    headers: { 'Accept': 'application/json' }
-                });
-                status.style.display = 'block';
-                if (res.ok) {
-                    status.textContent = '> MESSAGE_SENT: OK';
-                    status.style.color = 'var(--accent)';
-                    form.reset();
-                } else {
-                    status.textContent = '> ERROR: Please email directly.';
-                    status.style.color = '#ff4444';
-                }
-            } catch {
-                status.style.display = 'block';
-                status.textContent = '> ERROR: Network issue. Please email directly.';
-                status.style.color = '#ff4444';
-            }
-            btn.textContent = 'Send →';
-            btn.disabled = false;
-        });
-    }
+const sectionObs = new IntersectionObserver(entries => {
+    entries.forEach(entry => { if (entry.isIntersecting) activateNav(entry.target.id); });
+}, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+sections.forEach(s => sectionObs.observe(s));
 
+/* ── 5. SCROLL REVEAL — bidirectional ─────────────────── */
+// Elements animate in when entering, reset when leaving so
+// they re-animate on next entry (scroll up then down again).
+const STAGGER_KIDS = '.skill-card,.bio-card,.metric-card,.edu-list li,.philosophy-card,.sys-card,.github-stat-card,.perf-stat,.stack-category,.role-card';
+const REVEAL_SELS  = '.projects-grid,.about-grid-3,.metrics-grid,.education-box,.section-title,.philosophy-grid,.systems-grid,.perf-stat-group,.flagship-grid,.github-dashboard,.lc-section-inner,.stack-categories,.project-case,.stagger-children,.eng-badges,.lc-topics,.section-divider,.section-label,.rolefit-grid';
+
+const revealObs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            const kids = entry.target.querySelectorAll(STAGGER_KIDS);
+            kids.forEach((k, i) => {
+                k.classList.add('reveal');
+                k.style.transitionDelay = `${i * 60}ms`;
+                setTimeout(() => k.classList.add('active'), i * 60 + 10);
+            });
+        } else {
+            // reset so element re-animates on next scroll into view
+            entry.target.classList.remove('active');
+            entry.target.querySelectorAll(STAGGER_KIDS).forEach(k => {
+                k.classList.remove('active');
+                k.style.transitionDelay = '0ms';
+            });
+        }
+    });
+}, { threshold: 0.07, rootMargin: '0px 0px -60px 0px' });
+
+document.querySelectorAll(REVEAL_SELS).forEach(el => {
+    el.classList.add('reveal');
+    revealObs.observe(el);
 });
 
+/* ── 6. PERFORMANCE COUNTER ───────────────────────────── */
+const counterObs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const span = entry.target.querySelector('[data-count]');
+        if (!span) return;
+        const target   = parseFloat(span.dataset.count);
+        const suffix   = span.dataset.suffix || '';
+        const duration = parseInt(span.dataset.duration) || 1200;
+        const start    = performance.now();
+        const isFloat  = String(target).includes('.');
+        entry.target.classList.add('count-enter');
+        const tick = now => {
+            const p    = Math.min((now - start) / duration, 1);
+            const ease = 1 - Math.pow(1 - p, 3);
+            span.textContent = (isFloat ? (target * ease).toFixed(1) : Math.floor(target * ease)) + suffix;
+            if (p < 1) requestAnimationFrame(tick);
+            else span.textContent = target + suffix;
+        };
+        requestAnimationFrame(tick);
+        counterObs.unobserve(entry.target);
+    });
+}, { threshold: 0.3 });
+document.querySelectorAll('.perf-stat').forEach(el => counterObs.observe(el));
 
-/* ======================================================
-   6. HERO PARALLAX
-   ====================================================== */
+/* ── 7. CUSTOM CURSOR ─────────────────────────────────── */
+const dot  = document.querySelector('.cursor-dot');
+const ring = document.querySelector('.cursor-ring');
+if (dot && ring && window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    let mX = -200, mY = -200, rX = 0, rY = 0, on = false;
+    window.addEventListener('mousemove', e => {
+        mX = e.clientX; mY = e.clientY;
+        if (!on) { dot.style.opacity = ring.style.opacity = '1'; on = true; }
+    }, { passive: true });
+    document.addEventListener('mouseleave', () => { dot.style.opacity = ring.style.opacity = '0'; on = false; });
+    (function tick() {
+        rX += (mX - rX) * 0.15; rY += (mY - rY) * 0.15;
+        dot.style.transform  = `translate3d(${mX - 2.5}px,${mY - 2.5}px,0)`;
+        ring.style.transform = `translate3d(${rX - 13}px,${rY - 13}px,0)`;
+        requestAnimationFrame(tick);
+    })();
+    document.querySelectorAll('a,button,.skill-card,.bio-card,.project-case,.sys-card,.philosophy-card,.github-stat-card,.role-card').forEach(el => {
+        el.addEventListener('mouseenter', () => { ring.style.width = ring.style.height = '44px'; ring.style.borderColor = 'var(--blue)'; });
+        el.addEventListener('mouseleave', () => { ring.style.width = ring.style.height = '26px'; ring.style.borderColor = 'rgba(0,255,157,.7)'; });
+    });
+}
+
+/* ── 8. CARD TILT ─────────────────────────────────────── */
+if (window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    document.querySelectorAll('.skill-card,.project-case,.sys-card,.philosophy-card,.bio-card,.github-stat-card,.role-card').forEach(card => {
+        card.style.transformStyle = 'preserve-3d';
+        card.addEventListener('mousemove', e => {
+            const r = card.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width  - 0.5;
+            const y = (e.clientY - r.top)  / r.height - 0.5;
+            card.style.transform = `translateY(-5px) rotateX(${(-y * 4).toFixed(2)}deg) rotateY(${(x * 4).toFixed(2)}deg)`;
+        });
+        card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+    });
+}
+
+/* ── 9. HERO PARALLAX ─────────────────────────────────── */
 (function () {
     const hero  = document.getElementById('hero');
     const hText = document.getElementById('heroText');
     const hImg  = document.getElementById('heroImage');
     if (!hero || !hText || !hImg) return;
-
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) return;
     let ticking = false;
-    function update() {
-        const p = Math.min(Math.max(-hero.getBoundingClientRect().top / window.innerHeight, 0), 1);
-        const m = window.innerWidth < 768;
-        const move = p * (m ? 60 : 230);
-        const fade = 1 - p;
-        hText.style.transform = `translate3d(${move}px,0,0)`;
-        hImg.style.transform  = `translate3d(${-move}px,0,0)`;
+    const update = () => {
+        const p    = Math.min(Math.max(-hero.getBoundingClientRect().top / window.innerHeight, 0), 1);
+        const mob  = window.innerWidth < 768;
+        const mv   = p * (mob ? 20 : 120);
+        const fade = Math.max(0, 1 - p * 1.2);
+        hText.style.transform = `translate3d(${mv}px,0,0)`;
+        hImg.style.transform  = `translate3d(${-mv * .45}px,0,0)`;
         hText.style.opacity   = hImg.style.opacity = fade;
-        if (!m) hText.style.filter = hImg.style.filter = `blur(${p * 7}px)`;
+        if (!mob) { hText.style.filter = hImg.style.filter = `blur(${(p * 4).toFixed(1)}px)`; }
         ticking = false;
-    }
-    window.addEventListener('scroll', () => {
-        if (!ticking) { requestAnimationFrame(update); ticking = true; }
-    }, { passive: true });
-    window.addEventListener('resize', update);
+    };
+    window.addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(update); ticking = true; } }, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
     update();
 })();
 
+/* ── 10. CONTACT FORM ─────────────────────────────────── */
+const form   = document.getElementById('contact-form');
+const status = document.getElementById('form-status');
+const btn    = document.getElementById('submit-btn');
+if (form && status && btn) {
+    form.addEventListener('submit', async e => {
+        e.preventDefault();
+        btn.textContent = 'Sending...'; btn.disabled = true;
+        try {
+            const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } });
+            status.style.display = 'block';
+            if (res.ok) { status.textContent = '> MESSAGE_SENT: OK'; status.style.color = 'var(--accent)'; form.reset(); }
+            else        { status.textContent = '> ERROR: Please email directly.'; status.style.color = '#f87171'; }
+        } catch { status.style.display = 'block'; status.textContent = '> ERROR: Network issue.'; status.style.color = '#f87171'; }
+        btn.textContent = 'Send →'; btn.disabled = false;
+    });
+}
 
-/* ======================================================
-   7. MATRIX CANVAS
-   ====================================================== */
-(function () {
-    const canvas = document.getElementById('matrix-canvas');
-    if (!canvas) return;
-    const ctx   = canvas.getContext('2d');
-    const size  = 14;
-    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%<>';
-    let cols, drops;
+/* ── 11. SMOOTH ANCHOR SCROLL ─────────────────────────── */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+        const id = a.getAttribute('href').slice(1);
+        if (!id) return;
+        const target = document.getElementById(id);
+        if (!target) return;
+        e.preventDefault();
+        window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 64, behavior: 'smooth' });
+    });
+});
 
-    function resize() {
-        canvas.width  = window.innerWidth;
-        canvas.height = window.innerHeight;
-        cols  = Math.floor(canvas.width / size);
-        drops = Array(cols).fill(1);
-    }
-    function draw() {
-        ctx.fillStyle = 'rgba(0,0,0,0.08)';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = '#00ffb4';
-        ctx.font      = `${size}px monospace`;
-        for (let i = 0; i < drops.length; i++) {
-            ctx.fillText(chars[Math.floor(Math.random() * chars.length)], i * size, drops[i] * size);
-            if (drops[i] * size > canvas.height && Math.random() > 0.975) drops[i] = 0;
-            drops[i]++;
-        }
-    }
-    window.addEventListener('resize', resize);
-    resize();
-    setInterval(draw, 50);
-})();
+/* ── 12. SECTION TITLE ANIM-READY CLASS ──────────────── */
+document.querySelectorAll('.section-title').forEach(el => el.classList.add('anim-ready'));
+
+}); // end DOMContentLoaded
