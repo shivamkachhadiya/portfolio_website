@@ -35,17 +35,10 @@
 <a class="skip-link" href="#hero">Skip to content</a>
 <h1 style="position:absolute;left:-9999px;">Shivam Kachhadiya – Systems &amp; Software Engineer | C++ | Linux | HFT | Backend | FAANG</h1>
 
-<!-- ══════════════════════════════════════════
-     BACKGROUND SYSTEM — 4 layers
-     ══════════════════════════════════════════ -->
-<div id="aurora-layer" aria-hidden="true"></div>
-<canvas id="hex-canvas"     aria-hidden="true"></canvas>
-<canvas id="circuit-canvas" aria-hidden="true"></canvas>
-<canvas id="neural-canvas"  aria-hidden="true"></canvas>
-<div class="tech-grid"      aria-hidden="true"></div>
-
-<div class="cursor-dot"  aria-hidden="true"></div>
-<div class="cursor-ring" aria-hidden="true"></div>
+<!-- background: aurora depth + node graph -->
+<div id="aurora-layer"   aria-hidden="true"></div>
+<canvas id="neural-canvas" aria-hidden="true"></canvas>
+<div class="tech-grid"   aria-hidden="true"></div>
 
 <!-- ══════════════════════════════════════════
      PRELOADER
@@ -217,7 +210,7 @@
     <h2 class="section-title">About Me</h2>
     <div class="section-divider"></div>
 
-    <div class="about-grid-3 stagger-children">
+    <div class="about-grid-3">
         <div class="bio-card">
             <span class="command">whoami</span>
             <p>
@@ -266,7 +259,7 @@
     <div class="section-divider"></div>
     <p class="section-subtitle">Systems depth + software breadth. Versatile across engineering roles that demand correctness and performance.</p>
 
-    <div class="rolefit-grid stagger-children">
+    <div class="rolefit-grid">
 
         <div class="role-card">
             <div class="role-icon" style="color:var(--green)">
@@ -322,7 +315,7 @@
     <span class="section-label">// 03</span>
     <h2 class="section-title">By the Numbers</h2>
     <div class="section-divider"></div>
-    <div class="perf-stat-group stagger-children">
+    <div class="perf-stat-group">
         <div class="perf-stat">
             <div class="stat-num"><span data-count="1" data-suffix="M+" data-duration="1200">1M+</span></div>
             <div class="stat-label">Orders / Second</div>
@@ -358,7 +351,7 @@
     <div class="flagship-grid">
 
         <!-- ── ORDER MATCHING ENGINE ── -->
-        <div class="project-case reveal">
+        <div class="project-case">
             <div class="project-case-type">HFT INFRASTRUCTURE &nbsp;·&nbsp; C++17 &nbsp;·&nbsp; MULTITHREADING &nbsp;·&nbsp; OOP</div>
             <div class="project-case-title">High-Frequency Order Matching Engine</div>
             <div class="eng-badges">
@@ -437,7 +430,7 @@
         <div class="flagship-2col">
 
             <!-- Lock-Free SPSC -->
-            <div class="project-case blue-accent reveal">
+            <div class="project-case blue-accent">
                 <div class="project-case-type">LOCK-FREE SYSTEMS &nbsp;·&nbsp; C++20 &nbsp;·&nbsp; ATOMICS</div>
                 <div class="project-case-title">Lock-Free SPSC Messaging Framework</div>
                 <div class="eng-badges">
@@ -489,7 +482,7 @@
             </div>
 
             <!-- Redis-lite KV Store -->
-            <div class="project-case reveal" style="border-top:3px solid var(--purple);">
+            <div class="project-case" style="border-top:3px solid var(--purple);">
                 <div class="project-case-type">C++20 &nbsp;·&nbsp; TCP SOCKETS &nbsp;·&nbsp; CONCURRENCY &nbsp;·&nbsp; IN PROGRESS</div>
                 <div class="project-case-title">In-Memory Key-Value Store <span style="font-size:.62em;color:var(--purple);font-family:var(--mono);">[Redis-lite]</span></div>
                 <div class="eng-badges">
@@ -523,7 +516,7 @@
         </div>
 
         <!-- ── TradeShield ── -->
-        <div class="project-case orange-accent reveal">
+        <div class="project-case orange-accent">
             <div class="project-case-type">FINTECH BACKEND &nbsp;·&nbsp; JAVA 25 &nbsp;·&nbsp; SPRING BOOT 3.5 &nbsp;·&nbsp; JPMC / IB RELEVANT</div>
             <div class="project-case-title">TradeShield — High-Concurrency Order Management &amp; Risk Validation Engine</div>
             <div class="eng-badges">
@@ -574,7 +567,7 @@
         </div>
 
         <!-- ── LLD Systems ── -->
-        <div class="project-case reveal" style="border-top-color:#00d4ff;">
+        <div class="project-case" style="border-top-color:#00d4ff;">
             <div class="project-case-type">C++ &nbsp;·&nbsp; OOP &nbsp;·&nbsp; SOLID &nbsp;·&nbsp; DESIGN PATTERNS &nbsp;·&nbsp; FAANG INTERVIEW RELEVANT</div>
             <div class="project-case-title">Low-Level Design Systems &amp; 13 Design Patterns</div>
             <div class="eng-badges">
@@ -614,7 +607,7 @@
     <span class="section-label">// 05</span>
     <h2 class="section-title">Technical Stack</h2>
     <div class="section-divider"></div>
-    <div class="stack-categories stagger-children">
+    <div class="stack-categories">
         <div class="stack-category">
             <div class="stack-category-label">Core Languages</div>
             <div class="eng-badges">
@@ -692,7 +685,7 @@
     <span class="section-label">// 06</span>
     <h2 class="section-title">Education</h2>
     <div class="section-divider"></div>
-    <div class="education-box reveal">
+    <div class="education-box">
         <span class="command">cat education.log</span>
         <ul class="edu-list">
             <li>
@@ -718,7 +711,7 @@
         </div>
     </div>
 
-    <div class="education-box reveal" style="margin-top:18px;">
+    <div class="education-box" style="margin-top:18px;">
         <span class="command">cat certifications.log</span>
         <ul class="edu-list">
             <li>
@@ -749,7 +742,7 @@
     <div class="section-divider"></div>
     <p class="section-subtitle">An engineering record built in public — systems, algorithms, LLD, and backend work all open-sourced.</p>
 
-    <div class="github-dashboard stagger-children">
+    <div class="github-dashboard">
         <div class="github-stat-card">
             <div class="g-num">75+</div>
             <div class="g-label">Public Repositories</div>

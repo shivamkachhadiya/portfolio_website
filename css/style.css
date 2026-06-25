@@ -3,37 +3,47 @@
    Engineering Brand Transformation
    ====================================================== */
 
-/* 1. DESIGN SYSTEM */
+/* 1. DESIGN SYSTEM — refined premium palette */
 :root {
-    --bg:          #060608;
-    --bg2:         #0a0a0f;
-    --green:       #00ff9d;
-    --accent:      #00ffb4;
-    --blue:        #00d4ff;
-    --purple:      #8b5cf6;
-    --orange:      #f59e0b;
-    --dim:         #94a3b8;
-    --text:        #e2e8f0;
-    --text-muted:  rgba(226,232,240,0.55);
-    --grid:        rgba(0,255,157,0.03);
-    --border:      rgba(255,255,255,0.07);
-    --card-bg:     rgba(255,255,255,0.025);
-    --card-border: rgba(0,255,170,0.15);
-    --card-glow:   rgba(0,255,170,0.06);
-    --surface-1:   rgba(255,255,255,0.03);
-    --surface-2:   rgba(255,255,255,0.05);
-    --mono:        'JetBrains Mono','Courier New',monospace;
-    --sans:        'Inter','Segoe UI',system-ui,-apple-system,sans-serif;
-    --head:        'Outfit',var(--sans);
-    --px:          clamp(16px,6vw,100px);
-    --py:          clamp(56px,8vw,88px);
-    --gap:         clamp(14px,2vw,22px);
-    --r:           12px;
-    --r-lg:        18px;
-    --nav-h:       64px;
-    --shadow-card: 0 4px 32px rgba(0,0,0,0.45);
-    --shadow-hover:0 16px 48px rgba(0,0,0,0.6),0 0 24px rgba(0,255,170,0.08);
-    --shadow-glow: 0 0 40px rgba(0,255,157,0.14);
+    /* background — very dark, slightly warm-neutral, not pure black */
+    --bg:          #07080c;
+    --bg2:         #0d0e14;
+
+    /* accent colours — restrained saturation */
+    --green:       #00e887;     /* primary accent — slightly less eye-searing */
+    --accent:      #00d4a0;
+    --blue:        #00b8e6;
+    --purple:      #7c6af5;
+    --orange:      #e09538;
+
+    /* text */
+    --dim:         #8892a4;
+    --text:        #dde3ee;
+    --text-muted:  rgba(221,227,238,0.5);
+
+    /* surfaces */
+    --border:      rgba(255,255,255,0.06);
+    --card-bg:     rgba(255,255,255,0.022);
+    --card-border: rgba(0,220,150,0.12);
+    --surface-1:   rgba(255,255,255,0.025);
+    --surface-2:   rgba(255,255,255,0.045);
+
+    /* typography */
+    --mono: 'JetBrains Mono','Courier New',monospace;
+    --sans: 'Inter','Segoe UI',system-ui,-apple-system,sans-serif;
+    --head: 'Outfit',var(--sans);
+
+    /* spacing */
+    --px:   clamp(18px,5.5vw,96px);
+    --py:   clamp(52px,7vw,84px);
+    --gap:  clamp(14px,2vw,22px);
+    --r:    10px;
+    --r-lg: 16px;
+    --nav-h: 60px;
+
+    /* shadows — subtle, not loud */
+    --shadow-card:  0 2px 20px rgba(0,0,0,0.35);
+    --shadow-hover: 0 6px 30px rgba(0,0,0,0.45);
 }
 
 /* 2. RESET */
@@ -90,37 +100,25 @@ button{font-family:inherit;cursor:pointer}
    4. BACKGROUND LAYERS — multi-layer premium system
    ====================================================== */
 
-/* All background layers: fixed, pointer-events:none, behind content */
-#aurora-layer,#neural-canvas,#hex-canvas,#circuit-canvas,.tech-grid{
-    position:fixed;inset:0;pointer-events:none;
-}
-#aurora-layer{z-index:0;overflow:hidden}
-#hex-canvas{z-index:1;width:100%;height:100%}
-#circuit-canvas{z-index:2;width:100%;height:100%}
-#neural-canvas{z-index:3;width:100%;height:100%}
-/* fine dot grid sits above all canvases, below content */
-.tech-grid{z-index:4;background-image:radial-gradient(circle,rgba(0,255,157,.055) 1px,transparent 1px);background-size:clamp(28px,4vw,48px) clamp(28px,4vw,48px)}
+/* Background system — 2 layers only: aurora blobs + node graph */
+#aurora-layer{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#neural-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:.85}
+/* subtle dot grid — barely visible, adds depth */
+.tech-grid{position:fixed;inset:0;z-index:2;pointer-events:none;background-image:radial-gradient(circle,rgba(255,255,255,.028) 1px,transparent 1px);background-size:44px 44px}
+/* all page content above backgrounds */
+nav,section,.hero,.highlight-box,.about-section,.footer{position:relative;z-index:3}
 
-/* content must be above z=4 */
-nav,section,.hero,.highlight-box,.about-section,.footer{position:relative;z-index:5}
-
-/* Mobile: reduce visual weight for performance */
 @media(max-width:768px){
-    #hex-canvas{opacity:.55}
-    #circuit-canvas{opacity:.65}
-    #neural-canvas{opacity:.8}
+    #neural-canvas{opacity:.6}
     .tech-grid{display:none}
 }
-@media(max-width:480px){
-    #hex-canvas{display:none}   /* cheapest on low-end phones */
-}
 @media(prefers-reduced-motion:reduce){
-    #aurora-layer,#neural-canvas,#hex-canvas,#circuit-canvas{display:none !important}
+    #aurora-layer,#neural-canvas{display:none !important}
+    .tech-grid{display:none}
 }
 
 /* Radial spotlight on hero */
-.hero::before{content:"";position:absolute;top:-20%;left:-10%;width:70%;height:100%;background:radial-gradient(ellipse at 30% 40%,rgba(0,255,157,.055) 0%,transparent 65%);pointer-events:none;z-index:0}
-.hero::after{content:"";position:absolute;bottom:-10%;right:-5%;width:55%;height:80%;background:radial-gradient(ellipse at 70% 60%,rgba(0,180,255,.045) 0%,transparent 65%);pointer-events:none;z-index:0}
+/* hero ambient — removed, aurora layer handles this */
 
 /* ======================================================
    5. PRELOADER
@@ -280,8 +278,8 @@ nav.scrolled{background:rgba(6,6,8,.98);border-bottom-color:rgba(0,255,170,.12)}
 .about-section{padding:var(--py) var(--px)}
 .about-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);max-width:1200px}
 @media(max-width:900px){.about-grid-3{grid-template-columns:1fr}}
-.bio-card{padding:24px;border:1px solid var(--card-border);background:var(--card-bg);border-radius:var(--r);backdrop-filter:blur(8px);transition:border-color .28s,transform .28s,box-shadow .28s;position:relative;overflow:hidden}
-.bio-card:hover{border-color:rgba(0,255,170,.45);transform:translateY(-5px);box-shadow:var(--shadow-hover)}
+.bio-card{padding:24px;border:1px solid var(--card-border);background:var(--card-bg);border-radius:var(--r);backdrop-filter:blur(8px);transition:border-color .2s,transform .2s,box-shadow .2s;position:relative;overflow:hidden}
+.bio-card:hover{border-color:rgba(0,255,170,.35);transform:translateY(-3px);box-shadow:0 8px 32px rgba(0,0,0,.4),0 0 16px rgba(0,255,170,.05)}
 .bio-card p{font-size:13px;line-height:1.72;color:rgba(255,255,255,.75);margin-top:4px;font-family:var(--sans)}
 .command{color:var(--accent);font-weight:700;font-size:11.5px;font-family:var(--mono);display:block;margin-bottom:12px}
 .command::before{content:"➜ ";opacity:.4}
@@ -295,10 +293,10 @@ nav.scrolled{background:rgba(6,6,8,.98);border-bottom-color:rgba(0,255,170,.12)}
    ====================================================== */
 .rolefit-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--gap)}
 @media(max-width:860px){.rolefit-grid{grid-template-columns:1fr}}
-.role-card{padding:26px 24px;border:1px solid var(--card-border);background:var(--card-bg);border-radius:var(--r-lg);backdrop-filter:blur(10px);transition:border-color .28s,transform .28s,box-shadow .28s;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:12px}
-.role-card::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--green),var(--blue));opacity:0;transition:opacity .3s}
-.role-card:hover{border-color:rgba(0,255,170,.4);transform:translateY(-5px);box-shadow:var(--shadow-hover)}
-.role-card:hover::before{opacity:1}
+.role-card{padding:26px 24px;border:1px solid var(--card-border);background:var(--card-bg);border-radius:var(--r-lg);backdrop-filter:blur(10px);transition:border-color .2s,box-shadow .2s;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:12px}
+.role-card::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:0;transition:opacity .25s}
+.role-card:hover{border-color:rgba(0,255,170,.3);box-shadow:0 4px 24px rgba(0,0,0,.3)}
+.role-card:hover::before{opacity:.6}
 .role-icon{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)}
 .role-title{font-family:var(--sans);font-size:clamp(.88rem,1.8vw,1rem);font-weight:700;color:#fff;line-height:1.3}
 .role-desc{font-family:var(--sans);font-size:12.5px;line-height:1.7;color:rgba(255,255,255,.6);flex:1}
@@ -355,7 +353,7 @@ nav.scrolled{background:rgba(6,6,8,.98);border-bottom-color:rgba(0,255,170,.12)}
 .project-case::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--green),var(--blue));border-radius:var(--r-lg) var(--r-lg) 0 0}
 .project-case.blue-accent::before{background:linear-gradient(90deg,var(--blue),var(--purple))}
 .project-case.orange-accent::before{background:linear-gradient(90deg,var(--orange),#f97316)}
-.project-case:hover{border-color:rgba(0,255,170,.3);box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 30px rgba(0,255,170,.06)}
+.project-case:hover{border-color:rgba(0,255,170,.25);box-shadow:0 8px 40px rgba(0,0,0,.45)}
 
 /* Case study inner grid (for non-OME, 2 col on desktop) */
 .flagship-2col{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(20px,3vw,32px)}
