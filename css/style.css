@@ -178,7 +178,7 @@ nav.scrolled{background:rgba(6,6,8,.98);border-bottom-color:rgba(0,255,170,.12)}
    8. HERO
    ====================================================== */
 /* Hero: exact 100vh, content centred, never overflows */
-.hero{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:clamp(20px,4vw,48px);height:100vh;min-height:600px;max-height:1080px;padding:var(--nav-h) var(--px) 0;overflow:hidden;box-sizing:border-box}
+.hero{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:clamp(20px,4vw,48px);height:100vh;min-height:600px;max-height:1080px;padding:var(--nav-h) var(--px) 0;overflow:clip;box-sizing:border-box}
 .hero-content{flex:1 1 0;z-index:2;max-width:600px;min-width:0;display:flex;flex-direction:column;justify-content:center;padding-bottom:clamp(16px,3vh,40px)}
 
 /* Engineering statement — scales to fit 100vh */
@@ -515,7 +515,7 @@ nav.scrolled{background:rgba(6,6,8,.98);border-bottom-color:rgba(0,255,170,.12)}
     .nav-links.open{display:flex}
     .nav-links a{font-size:12px;padding:8px 10px;width:100%;border-radius:6px}
     .platform-link{justify-content:center;width:100%}
-    .hero{flex-direction:column;height:auto;min-height:100svh;padding:calc(var(--nav-h) + 16px) var(--px) 28px;gap:20px;text-align:center;overflow-y:auto}
+    .hero{flex-direction:column;height:auto;min-height:100svh;padding:calc(var(--nav-h) + 16px) var(--px) 28px;gap:20px;text-align:center;overflow:visible}
     .hero-content{max-width:100%;order:2;padding-bottom:0}
     .image-container{width:clamp(120px,42vw,200px);height:auto;max-height:none;order:1;margin:0 auto}
     .profile-img{width:100%;height:auto;max-height:none}
