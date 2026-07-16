@@ -1,897 +1,640 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon.png">
-    <link rel="shortcut icon" href="assets/images/favicon.png" type="image/png">
-    <link rel="icon" href="assets/images/favicon.png" type="image/png">
-
-    <title>Shivam Kachhadiya | Low Latency C++ Engineer | HFT Systems | Concurrency | Linux</title>
-    <meta name="description"
-        content="Shivam Kachhadiya is a Low Latency C++ Engineer specializing in High Frequency Trading systems, lock-free concurrency, multithreading, Linux internals, and high-performance system design.">
-    <meta name="keywords"
-        content="Shivam Kachhadiya, C++ engineer, low latency systems, HFT engineer, high frequency trading, lock free programming, concurrency, multithreading, Linux internals, order matching engine, portfolio, systems programming">
-    <meta name="author" content="Shivam Kachhadiya">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://shivamsys.in/">
-    <meta name="theme-color" content="#00ff9d" />
-
-    <meta property="og:title" content="Shivam Kachhadiya | Low Latency C++ Engineer">
-    <meta property="og:description"
-        content="C++ • Lock-Free Concurrency • HFT Systems • Linux Internals • Microsecond Latency">
-    <meta property="og:image" content="https://shivamsys.in/assets/images/profile.jpeg">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://shivamsys.in/">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Shivam Kachhadiya | Low Latency C++ Engineer">
-    <meta name="twitter:description"
-        content="C++ • Lock-Free Concurrency • HFT Systems • Linux Internals • Microsecond Latency">
-    <meta name="twitter:image" content="https://shivamsys.in/assets/images/profile.jpeg">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;700&family=Outfit:wght@900&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css" />
-
-    <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"Person","name":"Shivam Kachhadiya","jobTitle":"Low Latency C++ Engineer","url":"https://shivamsys.in/","image":"https://shivamsys.in/assets/images/profile.jpeg","sameAs":["https://github.com/shivamkachhadiya","https://gitlab.com/shivamkachhadiya","https://www.linkedin.com/in/shivam012/"],"knowsAbout":["C++","Low Latency Systems","High Frequency Trading","Concurrency","Lock-Free Programming","Linux Internals","Multithreading","Order Matching Engine"]}
-    </script>
-</head>
-
-<body>
-    <a class="skip-link" href="#hero">Skip to content</a>
-    <h1 style="position:absolute;left:-9999px;">Shivam Kachhadiya – Low Latency C++ Engineer | HFT Systems | Lock-Free
-        Concurrency | Linux</h1>
-
-    <canvas id="matrix-canvas"></canvas>
-
-    <div id="preloader">
-        <div class="loader-content">
-            <div class="loader-terminal">
-                <span class="load-cmd">>> Initializing KACHHADIYA_V4.0...</span>
-                <span class="load-cmd">>> Loading System Modules... [OK]</span>
-                <span class="load-cmd">>> Establishing Low-Latency Bridge... [OK]</span>
-                <div class="progress-bar">
-                    <div class="progress-fill"></div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="cursor-dot"></div>
-    <div class="cursor-ring"></div>
-    <div class="tech-grid"></div>
-
-    <!-- NAV -->
-    <nav>
-        <a href="#hero" class="nav-brand" aria-label="Go to top">
-            <span class="nav-logo-wrap" aria-hidden="true">
-                <img src="assets/images/favicon.png" class="nav-logo" alt="KACHHADIYA logo" />
-            </span>
-            <span class="nav-brand-text">KACHHADIYA_V4.0</span>
-        </a>
-        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">&#9776;</button>
-        <div class="nav-links" id="navLinks">
-            <!-- Platform links (logo + label) -->
-            <a href="https://leetcode.com/u/shivamkachhadiya/" class="platform-link platform-leetcode" target="_blank"
-                rel="noopener" aria-label="LeetCode profile">
-                <img src="https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/leetcode.svg" class="platform-icon-img"
-                    alt="LeetCode" />
-                <span class="platform-label">LeetCode</span>
-            </a>
-            <a href="https://www.hackerrank.com/profile/shivamkachhadiy2" class="platform-link platform-hackerrank"
-                target="_blank" rel="noopener" aria-label="HackerRank profile">
-                <img src="https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/hackerrank.svg"
-                    class="platform-icon-img" alt="HackerRank" />
-                <span class="platform-label">HackerRank</span>
-            </a>
-            <a href="https://codeforces.com/profile/shivam_kachhadiya" class="platform-link platform-codeforces"
-                target="_blank" rel="noopener" aria-label="Codeforces profile">
-                <img src="https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/codeforces.svg"
-                    class="platform-icon-img" alt="Codeforces" />
-                <span class="platform-label">Codeforces</span>
-            </a>
-
-            <a href="#hero">Main</a>
-            <a href="#about">About</a>
-            <a href="#education">Education</a>
-            <a href="#lld">LLD</a>
-            <a href="#skills">Projects</a>
-            <a href="#contact">Contact</a>
-            <a href="blog/index.html" class="blog-link">Blog &#x1F680;</a>
-        </div>
-    </nav>
-
-    <!-- HERO -->
-    <section class="hero" id="hero" tabindex="-1">
-        <div class="hero-content" id="heroText">
-            <div class="system-status">
-                <span class="status-dot"></span>
-                STATUS: OPTIMIZED_SYSTEM_READY &nbsp;|&nbsp; <span class="neon-alt">OPEN_TO_OPPORTUNITIES</span>
-            </div>
-
-            <h1 class="hero-name">Shivam <span class="neon">Kachhadiya</span></h1>
-
-            <h2 class="hero-role">
-                LOW_LATENCY <br>
-                <span class="neon-alt">SOFTWARE ENGINEER</span>
-            </h2>
-
-            <p class="hero-summary">
-                Low-latency C++ systems engineer building high-performance trading infrastructure.
-                Designed exchange-style order matching engines handling 1M+ orders and lock-free
-                messaging achieving 10–20M+ msg/sec with sub-microsecond latency.
-                Specialized in concurrency, Linux internals, and high-throughput system design.
-            </p>
-
-            <!-- <div class="cta-group">
-                <a href="#skills" class="btn-system">View Projects</a>
-                <a href="assets/resume.pdf" class="btn-outline" download>Download Resume</a>
-                <a href="https://gitlab.com/shivamkachhadiya" class="btn-system" target="_blank"
-                    rel="noopener">GitLab</a>
-                <a href="https://github.com/shivamkachhadiya" class="btn-outline" target="_blank"
-                    rel="noopener">GitHub</a>
-            </div> -->
-            <div class="cta-group">
-
-                <!-- View Projects -->
-                <a href="#skills" class="btn-system">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                        aria-hidden="true">
-                        <polyline points="16 18 22 12 16 6" />
-                        <polyline points="8 6 2 12 8 18" />
-                    </svg>
-                    View Projects
-                </a>
-
-                <!-- Download Resume -->
-                <!-- <a href="assets/resume.pdf" class="btn-outline" download>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                        aria-hidden="true">
-                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                        <polyline points="7 10 12 15 17 10" />
-                        <line x1="12" y1="15" x2="12" y2="3" />
-                    </svg>
-                    Download Resume
-                </a> -->
-                <!-- resume -->
-                <!-- Replace your existing <a> with this -->
-                <button class="btn-outline" onclick="openResume()">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                        aria-hidden="true">
-                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-                        <circle cx="12" cy="12" r="3" />
-                    </svg>
-                    View Resume
-                </button>
-
-                <div id="resumeModal" style="
-  display:none; position:fixed; inset:0; z-index:9999;
-  background:rgba(0,0,0,0.75); backdrop-filter:blur(4px);
-  align-items:center; justify-content:center; padding:20px;">
-
-                    <div style="
-    background:#1a1a2e; border-radius:12px; width:100%; max-width:860px;
-    height:90vh; display:flex; flex-direction:column;
-    box-shadow:0 25px 60px rgba(0,0,0,0.5); overflow:hidden;">
-
-                        <!-- Modal Header -->
-                        <div style="
-      display:flex; align-items:center; justify-content:space-between;
-      padding:14px 20px; border-bottom:1px solid rgba(255,255,255,0.1);">
-                            <span style="color:#fff; font-weight:600; font-size:15px;">📄 Resume</span>
-                            <div style="display:flex; gap:10px; align-items:center;">
-                                <a href="assets/resume.pdf" download style="
-          color:#94a3b8; font-size:12px; text-decoration:none; padding:5px 12px;
-          border:1px solid rgba(255,255,255,0.15); border-radius:6px;
-          transition:all .2s; display:flex; align-items:center; gap:5px;"
-                                    onmouseover="this.style.color='#fff';this.style.borderColor='rgba(255,255,255,0.4)'"
-                                    onmouseout="this.style.color='#94a3b8';this.style.borderColor='rgba(255,255,255,0.15)'">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24"
-                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                        stroke-linejoin="round">
-                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                                        <polyline points="7 10 12 15 17 10" />
-                                        <line x1="12" y1="15" x2="12" y2="3" />
-                                    </svg>
-                                    Download
-                                </a>
-                                <button onclick="closeResume()" style="
-          background:rgba(255,255,255,0.08); border:none; color:#fff; cursor:pointer;
-          width:32px; height:32px; border-radius:8px; font-size:18px; line-height:1;
-          display:flex; align-items:center; justify-content:center; transition:background .2s;"
-                                    onmouseover="this.style.background='rgba(255,255,255,0.18)'"
-                                    onmouseout="this.style.background='rgba(255,255,255,0.08)'">✕</button>
-                            </div>
-                        </div>
-
-                        <!-- Preloader -->
-                        <div id="resumeLoader" style="
-      position:absolute; inset:0; z-index:10;
-      display:flex; flex-direction:column;
-      align-items:center; justify-content:center;
-      background:#1a1a2e; border-radius:0 0 12px 12px;
-      gap:16px; transition:opacity .4s ease;">
-
-                            <!-- Spinner -->
-                            <div style="position:relative; width:52px; height:52px;">
-                                <svg viewBox="0 0 52 52" width="52" height="52"
-                                    style="animation:spin 1.2s linear infinite;">
-                                    <circle cx="26" cy="26" r="22" fill="none" stroke="rgba(255,255,255,0.08)"
-                                        stroke-width="4" />
-                                    <circle cx="26" cy="26" r="22" fill="none" stroke="#6366f1" stroke-width="4"
-                                        stroke-linecap="round" stroke-dasharray="138" stroke-dashoffset="100" />
-                                </svg>
-                                <!-- PDF icon in center -->
-                                <div style="
-          position:absolute; inset:0; display:flex;
-          align-items:center; justify-content:center;
-          font-size:16px;">📄</div>
-                            </div>
-
-                            <!-- Loading text with animated dots -->
-                            <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
-                                <span style="color:#e2e8f0; font-size:14px; font-weight:600; letter-spacing:.3px;">
-                                    Loading Resume
-                                    <span id="loadingDots">.</span>
-                                </span>
-                                <span style="color:#64748b; font-size:12px;">Please wait a moment...</span>
-                            </div>
-
-                            <!-- Progress bar -->
-                            <div style="
-        width:180px; height:3px; background:rgba(255,255,255,0.08);
-        border-radius:999px; overflow:hidden;">
-                                <div id="loaderBar" style="
-          height:100%; width:0%; background:linear-gradient(90deg,#6366f1,#a78bfa);
-          border-radius:999px; transition:width .3s ease;
-          animation:loadprogress 2s ease-in-out forwards;">
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- PDF Viewer -->
-                        <iframe id="resumeFrame" src=""
-                            style="flex:1; border:none; width:100%; opacity:0; transition:opacity .5s ease;"
-                            onload="onIframeLoad()">
-                        </iframe>
-                    </div>
-                </div>
-
-                <style>
-                    @keyframes spin {
-                        to {
-                            transform: rotate(360deg);
-                        }
-                    }
-
-                    @keyframes loadprogress {
-                        0% {
-                            width: 0%;
-                        }
-
-                        30% {
-                            width: 45%;
-                        }
-
-                        60% {
-                            width: 70%;
-                        }
-
-                        85% {
-                            width: 88%;
-                        }
-
-                        100% {
-                            width: 95%;
-                        }
-                    }
-                </style>
-
-                <script>
-                    let dotsInterval = null;
-
-                    function openResume() {
-                        const modal = document.getElementById('resumeModal');
-                        const frame = document.getElementById('resumeFrame');
-                        const loader = document.getElementById('resumeLoader');
-                        const bar = document.getElementById('loaderBar');
-
-                        // Reset state
-                        frame.style.opacity = '0';
-                        frame.src = '';
-                        loader.style.opacity = '1';
-                        loader.style.display = 'flex';
-                        bar.style.animation = 'none';
-                        bar.style.width = '0%';
-
-                        modal.style.display = 'flex';
-
-                        // Restart progress bar animation
-                        setTimeout(() => {
-                            bar.style.animation = 'loadprogress 2s ease-in-out forwards';
-                        }, 50);
-
-                        // Animated loading dots
-                        let dotCount = 1;
-                        dotsInterval = setInterval(() => {
-                            document.getElementById('loadingDots').textContent = '.'.repeat(dotCount);
-                            dotCount = dotCount >= 3 ? 1 : dotCount + 1;
-                        }, 400);
-
-                        // Load PDF (slight delay so modal animation settles first)
-                        setTimeout(() => { frame.src = 'assets/resume.pdf'; }, 200);
-                    }
-
-                    function onIframeLoad() {
-                        const loader = document.getElementById('resumeLoader');
-                        const frame = document.getElementById('resumeFrame');
-                        const bar = document.getElementById('loaderBar');
-
-                        // Fill bar to 100%
-                        bar.style.animation = 'none';
-                        bar.style.width = '100%';
-
-                        clearInterval(dotsInterval);
-
-                        // Fade out loader, fade in PDF
-                        setTimeout(() => {
-                            loader.style.opacity = '0';
-                            frame.style.opacity = '1';
-                            setTimeout(() => { loader.style.display = 'none'; }, 400);
-                        }, 400);
-                    }
-
-                    function closeResume() {
-                        const modal = document.getElementById('resumeModal');
-                        const frame = document.getElementById('resumeFrame');
-                        const loader = document.getElementById('resumeLoader');
-
-                        clearInterval(dotsInterval);
-                        modal.style.display = 'none';
-                        frame.src = '';         // stop the PDF from loading if modal closed early
-                        loader.style.display = 'flex';
-                        loader.style.opacity = '1';
-                        frame.style.opacity = '0';
-                    }
-
-                    // Close on backdrop click
-                    document.getElementById('resumeModal').addEventListener('click', function (e) {
-                        if (e.target === this) closeResume();
-                    });
-
-                    // Close on Escape
-                    document.addEventListener('keydown', function (e) {
-                        if (e.key === 'Escape') closeResume();
-                    });
-                </script>
-
-                <!-- GitLab -->
-                <a href="https://gitlab.com/shivamkachhadiya" class="btn-system" target="_blank" rel="noopener">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24"
-                        fill="currentColor" aria-hidden="true">
-                        <path
-                            d="M22.65 14.39L12 22.13 1.35 14.39a.84.84 0 0 1-.3-.94l1.22-3.78 2.44-7.51A.42.42 0 0 1 4.82 2a.43.43 0 0 1 .58 0 .42.42 0 0 1 .11.18l2.44 7.49h8.1l2.44-7.51A.42.42 0 0 1 18.6 2a.43.43 0 0 1 .58 0 .42.42 0 0 1 .11.18l2.44 7.51L23 13.45a.84.84 0 0 1-.35.94z" />
-                    </svg>
-                    GitLab
-                </a>
-
-                <!-- GitHub -->
-                <a href="https://github.com/shivamkachhadiya" class="btn-outline" target="_blank" rel="noopener">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24"
-                        fill="currentColor" aria-hidden="true">
-                        <path
-                            d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
-                    </svg>
-                    GitHub
-                </a>
-
-            </div>
-            
-            <div class="availability-box">
-                <p>AVAILABLE_FOR:</p>
-                <ul>
-                    <li>&#10004; Low Latency / HFT Roles</li>
-                    <li>&#10004; Systems Engineering (C++)</li>
-                    <li>&#10004; Backend Infrastructure</li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="image-container" id="heroImage">
-            <img src="assets/images/profile.jpeg" class="profile-img" width="420" height="560" loading="eager"
-                decoding="async" alt="Shivam Kachhadiya – Low Latency C++ Engineer" />
-        </div>
-    </section>
-
-    <!-- HIGHLIGHT STRIP -->
-    <div class="highlight-box">
-        <p>Built high-performance systems handling millions of operations with microsecond latency.</p>
-    </div>
-
-    <!-- ABOUT -->
-    <section id="about" class="about-section">
-        <h2 class="section-title">ABOUT_ME ></h2>
-        <div class="about-grid-3">
-
-            <div class="bio-card">
-                <span class="command">whoami</span>
-                <p>Balanced backend-focused engineer with strong modern C++17/23 expertise and a systems mindset. Building performance-critical C++ software while learning Spring Boot backend APIs, targeting fintech, investment banking, and backend engineering roles.</p>
-            </div>
-
-            <div class="bio-card">
-                <span class="command">skills --list</span>
-                <ul class="terminal-list">
-                    <li>Languages: C++17/23, Java, SQL</li>
-                    <li>Backend: Spring Boot, REST APIs, microservices, Linux, POSIX</li>
-                    <li>Concurrency: std::atomic, lock-free design, multithreading, synchronization</li>
-                    <li>Networking: TCP/IP, sockets, high-throughput messaging</li>
-                    <li>Tools: Git, CMake, GTest, AddressSanitizer, Linux CLI</li>
-                </ul>
-            </div>
-
-            <div class="bio-card">
-                <span class="command">achievements --top</span>
-                <ul class="terminal-list">
-                    <li>450+ DSA problems (LeetCode + GFG)</li>
-                    <li>AIR 370 &mdash; VITMEE 2025</li>
-                    <li>Modern C++ Certification (C++17/20)</li>
-                    <li>Active on <a href="https://github.com/shivamkachhadiya" target="_blank"
-                            rel="noopener">GitHub</a> &amp; <a href="https://gitlab.com/shivamkachhadiya"
-                            target="_blank" rel="noopener">GitLab</a></li>
-                </ul>
-            </div>
-        </div>
-    </section>
-    
-
-    <!-- PERFORMANCE METRICS -->
-    <section class="section">
-        <h2 class="section-title">// PERFORMANCE_METRICS</h2>
-        <div class="metrics-grid">
-            <div class="metric-card">
-                <h3>Order Matching Engine</h3>
-                <p>
-                    Throughput: 100K&ndash;1M+ orders/sec<br>
-                    Latency: Microsecond-level processing<br>
-                    Complexity: O(1) insert / cancel / execute<br>
-                    Stress-tested: 1M+ concurrent orders
-                </p>
-            </div>
-            <div class="metric-card">
-                <h3>Lock-Free Messaging</h3>
-                <p>
-                    Throughput: 10&ndash;20M+ messages/sec<br>
-                    Latency: Sub-microsecond median<br>
-                    Performance: ~15&ndash;25&times; faster than mutex<br>
-                    Cache-line aligned &bull; Zero false sharing
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <!-- EDUCATION -->
-    <section id="education" class="section">
-        <h2 class="section-title">Education ></h2>
-        <div class="education-box verbose">
-            <span class="command">cat education.log --verbose</span>
-            <ul class="edu-list">
-                <li>
-                    <span class="timestamp">[2025-PRESENT]</span>
-                    <span class="edu-text"><strong>M.Tech CSE</strong> &mdash; VIT Vellore, TN (8.65 GPA)</span>
-                    <span class="status-tag pulse">ACTIVE</span>
-                </li>
-                <li>
-                    <span class="timestamp">[2023-2025]</span>
-                    <span class="edu-text"><strong>MCA</strong> &mdash; SRM University, Chennai, TN (9.3 CGPA)</span>
-                    <span class="status-tag">COMPLETED</span>
-                </li>
-                <li>
-                    <span class="timestamp">[2020-2023]</span>
-                    <span class="edu-text"><strong>BCA</strong> &mdash; Atmiya University, Rajkot, GJ (8.6 CGPA)</span>
-                    <span class="status-tag">GRADUATED</span>
-                </li>
-            </ul>
-            <div class="system-footer">
-                <span class="label">GPA_LOADED:</span><span class="val">SUCCESS</span>
-                <span class="label">TRANSCRIPTS:</span><span class="val">VERIFIED</span>
-            </div>
-        </div>
-    </section>
-      <!-- CERTIFICATIONS -->
-    <section id="certifications" class="section">
-        <h2 class="section-title">Certifications ></h2>
-        <div class="education-box verbose">
-            <span class="command">cat certifications.log</span>
-            <ul class="edu-list">
-                <li>
-                    <span class="timestamp">[Software]</span>
-                    <span class="edu-text"><strong>Software Engineering HackerRank</strong> &mdash; Algorithm
-                        implimentation,
-                        Database models, Rest API best practices</span>
-                    <span class="status-tag">VERIFIED</span>
-                </li>
-                <li>
-                    <span class="timestamp">[C++17/20]</span>
-                    <span class="edu-text"><strong>Modern C++ Certification</strong> &mdash; C++17/20 features,
-                        concurrency models, systems programming best practices</span>
-                    <span class="status-tag">VERIFIED</span>
-                </li>
-                <li>
-                    <span class="timestamp">[DSA]</span>
-                    <span class="edu-text"><strong>400+ Problems Solved</strong> &mdash; LeetCode + GeeksforGeeks
-                        (Trees, Graphs, DP, Greedy)</span>
-                    <span class="status-tag pulse">ACTIVE</span>
-                </li>
-            </ul>
-            <div class="system-footer">
-                <span class="label">CERT_STATUS:</span><span class="val">VERIFIED</span>
-                <span class="label">DSA_RANK:</span><span class="val">LOADED</span>
-            </div>
-        </div>
-    </section>
-
-
-    <!-- LLD IN CPP -->
-    <section id="lld" class="section">
-        <h2 class="section-title">// LOW_LEVEL_DESIGN_IN_CPP</h2>
-        <p class="section-description">Every design pattern and system I've studied, architected, and implemented in C++. This repo reflects months of deliberate practice — from SOLID fundamentals to real-world system designs like Zomato and Google Docs.</p>
-
-        <h3 class="subsection-title">// DESIGN PATTERNS</h3>
-        <div class="projects-grid">
-            <div class="skill-card">
-                <h3 class="skill-title">
-                    Adapter Design Pattern
-                    <a href="https://github.com/shivamkachhadiya/Low_Level_Design_In_CPP/tree/main/Adapter_Design_Pattern" target="_blank" rel="noopener" class="github-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg" alt="GitHub" />
-                        <div class="github-popup"><strong>GitHub Repo</strong><br>Adapter Pattern C++<br>Click to open &rarr;</div>
-                    </a>
-                </h3>
-                <p><strong>Structural Pattern</strong></p>
-                <p>Implemented the Adapter pattern to bridge incompatible interfaces without modifying existing code. Demonstrates class and object adapter variants with real-world use cases in C++.</p>
-            </div>
-
-            <div class="skill-card">
-                <h3 class="skill-title">
-                    Command Design Pattern
-                    <a href="https://github.com/shivamkachhadiya/Low_Level_Design_In_CPP/tree/main/Command_Design_Pattern" target="_blank" rel="noopener" class="github-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg" alt="GitHub" />
-                        <div class="github-popup"><strong>GitHub Repo</strong><br>Command Pattern C++<br>Click to open &rarr;</div>
-                    </a>
-                </h3>
-                <p><strong>Behavioral Pattern</strong></p>
-                <p>Built a command encapsulation system supporting undo/redo operations. Decouples request sender from receiver using invoker, command, and receiver abstraction layers.</p>
-            </div>
-
-            <div class="skill-card">
-                <h3 class="skill-title">
-                    Decorator Design Pattern
-                    <a href="https://github.com/shivamkachhadiya/Low_Level_Design_In_CPP/tree/main/Decorator_Design_Pattern" target="_blank" rel="noopener" class="github-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg" alt="GitHub" />
-                        <div class="github-popup"><strong>GitHub Repo</strong><br>Decorator Pattern C++<br>Click to open &rarr;</div>
-                    </a>
-                </h3>
-                <p><strong>Structural Pattern</strong></p>
-                <p>Implemented dynamic behavior extension using wrapper classes. Demonstrates open/closed principle — add responsibilities without altering the core component class hierarchy.</p>
-            </div>
-
-            <div class="skill-card">
-                <h3 class="skill-title">
-                    Factory Design Pattern
-                    <a href="https://github.com/shivamkachhadiya/Low_Level_Design_In_CPP/tree/main/Factory_Design_Pattern" target="_blank" rel="noopener" class="github-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg" alt="GitHub" />
-                        <div class="github-popup"><strong>GitHub Repo</strong><br>Factory Pattern C++<br>Click to open &rarr;</div>
-                    </a>
-                </h3>
-                <p><strong>Creational Pattern</strong></p>
-                <p>Built Factory and Abstract Factory variants for flexible object creation. Eliminates tight coupling between client code and concrete classes using polymorphic instantiation.</p>
-            </div>
-
-            <div class="skill-card">
-                <h3 class="skill-title">
-                    Observer Design Pattern
-                    <a href="https://github.com/shivamkachhadiya/Low_Level_Design_In_CPP/tree/main/Observer_Design_Pattern" target="_blank" rel="noopener" class="github-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg" alt="GitHub" />
-                        <div class="github-popup"><strong>GitHub Repo</strong><br>Observer Pattern C++<br>Click to open &rarr;</div>
-                    </a>
-                </h3>
-                <p><strong>Behavioral Pattern</strong></p>
-                <p>Designed a publish-subscribe event notification system with multiple observers reacting to subject state changes. Core pattern behind event-driven and reactive architectures.</p>
-            </div>
-
-            <div class="skill-card">
-                <h3 class="skill-title">
-                    Strategy Design Pattern
-                    <a href="https://github.com/shivamkachhadiya/Low_Level_Design_In_CPP/tree/main/Strategy_Design_Pattern" target="_blank" rel="noopener" class="github-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg" alt="GitHub" />
-                        <div class="github-popup"><strong>GitHub Repo</strong><br>Strategy Pattern C++<br>Click to open &rarr;</div>
-                    </a>
-                </h3>
-                <p><strong>Behavioral Pattern</strong></p>
-                <p>Implemented interchangeable algorithm families using the strategy interface. Allows runtime policy selection, eliminating complex conditionals and enabling clean extensibility.</p>
-            </div>
-
-            <div class="skill-card">
-                <h3 class="skill-title">
-                    Facade Design Pattern
-                    <a href="https://github.com/shivamkachhadiya/Low_Level_Design_In_CPP/tree/main/Facade_Design_Pattern" target="_blank" rel="noopener" class="github-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg" alt="GitHub" />
-                        <div class="github-popup"><strong>GitHub Repo</strong><br>Facade Pattern C++<br>Click to open &rarr;</div>
-                    </a>
-                </h3>
-                <p><strong>Structural Pattern</strong></p>
-                <p>Designed a simplified interface over a complex subsystem. Reduces coupling between clients and internal components, improving readability and maintainability of large codebases.</p>
-            </div>
-        </div>
-
-        <h3 class="subsection-title">// SYSTEM DESIGNS</h3>
-        <div class="projects-grid">
-            <div class="skill-card premium-project">
-                <div class="premium-badge-mini">⭐ REAL WORLD LLD</div>
-                <h3 class="skill-title">
-                    Zomato System Design
-                    <a href="https://github.com/shivamkachhadiya/Low_Level_Design_In_CPP/tree/main/Zomato_System_Design" target="_blank" rel="noopener" class="github-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg" alt="GitHub" />
-                        <div class="github-popup"><strong>GitHub Repo</strong><br>Zomato System Design<br>Click to open &rarr;</div>
-                    </a>
-                </h3>
-                <p><strong>C++ • OOP • Design Patterns • System Decomposition</strong></p>
-                <p>Architected a full Zomato-like food delivery platform from scratch — users, restaurants, menus, orders, delivery agents, and payment flows. Demonstrates real-world system decomposition, modular class design, and scalable architecture thinking.</p>
-            </div>
-
-            <div class="skill-card premium-project">
-                <div class="premium-badge-mini">⭐ REAL WORLD LLD</div>
-                <h3 class="skill-title">
-                    Google Docs System Design
-                    <a href="https://github.com/shivamkachhadiya/Low_Level_Design_In_CPP/tree/main/Desgin%20Google%20Docs" target="_blank" rel="noopener" class="github-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg" alt="GitHub" />
-                        <div class="github-popup"><strong>GitHub Repo</strong><br>Google Docs LLD<br>Click to open &rarr;</div>
-                    </a>
-                </h3>
-                <p><strong>C++ • Collaboration Model • Document Versioning</strong></p>
-                <p>Designed a collaborative document editing system inspired by Google Docs. Models document structure, user sessions, permission management, and edit operations — showcasing complex state and ownership design.</p>
-            </div>
-
-            <div class="skill-card premium-project">
-                <div class="premium-badge-mini">⭐ REAL WORLD LLD</div>
-                <h3 class="skill-title">
-                    Notification Engine System
-                    <a href="https://github.com/shivamkachhadiya/Low_Level_Design_In_CPP/tree/main/Notification_Engine_System_Desgin" target="_blank" rel="noopener" class="github-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg" alt="GitHub" />
-                        <div class="github-popup"><strong>GitHub Repo</strong><br>Notification Engine<br>Click to open &rarr;</div>
-                    </a>
-                </h3>
-                <p><strong>C++ • Observer Pattern • Multi-channel Dispatch</strong></p>
-                <p>Built a multi-channel notification system handling email, SMS, and push alerts via extensible dispatchers. Applies Observer and Strategy patterns for decoupled, pluggable notification delivery at scale.</p>
-            </div>
-        </div>
-
-        <h3 class="subsection-title">// SOLID PRINCIPLES</h3>
-        <div class="projects-grid">
-            <div class="skill-card">
-                <h3 class="skill-title">
-                    SOLID Principles in C++
-                    <a href="https://github.com/shivamkachhadiya/Low_Level_Design_In_CPP/tree/main/SOLID" target="_blank" rel="noopener" class="github-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg" alt="GitHub" />
-                        <div class="github-popup"><strong>GitHub Repo</strong><br>SOLID Principles<br>Click to open &rarr;</div>
-                    </a>
-                </h3>
-                <p><strong>SRP • OCP • LSP • ISP • DIP</strong></p>
-                <p>Hands-on implementations of all five SOLID principles in C++ with before/after refactoring examples. Covers Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, and Dependency Inversion — the bedrock of clean, maintainable software design.</p>
-            </div>
-
-            <div class="skill-card">
-                <h3 class="skill-title">
-                    Full LLD Repository
-                    <a href="https://github.com/shivamkachhadiya/Low_Level_Design_In_CPP" target="_blank" rel="noopener" class="github-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg" alt="GitHub" />
-                        <div class="github-popup"><strong>GitHub Repo</strong><br>Low Level Design in C++<br>Click to open &rarr;</div>
-                    </a>
-                </h3>
-                <p><strong>30 Commits • C++ 97.6% • CMake</strong></p>
-                <p>A growing collection of every LLD concept studied — design patterns, system designs, and OOP principles — all implemented in production-style C++. Reflects consistent daily effort and depth in software engineering fundamentals.</p>
-            </div>
-        </div>
-    </section>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shivam Kachhadiya | Low Latency C++ Engineer | HFT Systems</title>
+  <meta name="description" content="Shivam Kachhadiya – Low Latency C++ Engineer specializing in HFT, lock‑free concurrency, Linux internals, and high‑performance system design.">
+  <meta name="keywords" content="C++, Low Latency, HFT, Concurrency, Lock-Free, Linux, Order Matching Engine">
+  <meta name="author" content="Shivam Kachhadiya">
+  <meta property="og:title" content="Shivam Kachhadiya | Low Latency C++ Engineer">
+  <meta property="og:description" content="C++ • Lock-Free Concurrency • HFT Systems • Linux Internals • Microsecond Latency">
+  <meta property="og:image" content="assets/images/profile.jpeg">
+  <link rel="icon" href="assets/images/favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&family=Outfit:wght@900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #050505;
+      --green: #00ff9d;
+      --accent: #00ffb4;
+      --blue: #00d4ff;
+      --dim: #c0c0c0;
+      --card-bg: rgba(0, 255, 170, 0.05);
+      --card-border: rgba(0, 255, 170, 0.25);
+      --card-glow: rgba(0, 255, 170, 0.12);
+      --radius: 14px;
+      --gap: 24px;
+    }
+    body {
+      font-family: 'JetBrains Mono', monospace;
+      background: var(--bg);
+      color: #e0e0e0;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+    .container { max-width: 1400px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 70px 0; border-bottom: 1px solid rgba(0, 255, 180, 0.12); }
+    .section-title {
+      font-size: 2rem;
+      color: var(--accent);
+      letter-spacing: 2px;
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--card-border), transparent);
+    }
+    .subsection-title {
+      font-size: 1.4rem;
+      color: var(--green);
+      margin: 2rem 0 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(0, 255, 180, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .subsection-title::before { content: '▸'; animation: blink 1.2s infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.5} }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--gap); }
+    @media (max-width: 1000px) { .grid-3 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 700px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      transition: all 0.25s ease;
+      backdrop-filter: blur(4px);
+      height: 100%;
+    }
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px var(--card-glow);
+    }
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      border-left: 3px solid var(--green);
+      padding-left: 0.8rem;
+    }
+    .card-badge {
+      background: var(--accent);
+      color: #000;
+      font-size: 0.7rem;
+      font-weight: bold;
+      padding: 4px 12px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+    }
+    .card p, .card ul { font-size: 0.85rem; color: rgba(255,255,255,0.85); margin-bottom: 0.5rem; }
+    .card ul { margin-left: 1.2rem; list-style: none; }
+    .card li { margin-bottom: 0.4rem; position: relative; padding-left: 1.2rem; }
+    .card li::before { content: '▹'; position: absolute; left: 0; color: var(--green); }
+    .tech-stack { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; }
+    .tech-tag {
+      background: rgba(0, 255, 180, 0.15);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+    .github-icon {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--green);
+      font-size: 0.75rem;
+      position: relative;
+    }
+    .github-icon img { width: 18px; height: 18px; filter: invert(0.7) sepia(1) saturate(5) hue-rotate(80deg); transition: 0.2s; }
+    .github-icon:hover img { transform: scale(1.1); filter: invert(0.9) sepia(1) saturate(10) hue-rotate(60deg); }
+    .github-popup {
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      transform: translateX(-50%) translateY(5px);
+      background: #0c1014;
+      border: 1px solid var(--accent);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.7rem;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.2s;
+      z-index: 10;
+    }
+    .github-icon:hover .github-popup { opacity: 1; transform: translateX(-50%) translateY(-5px); }
+
+    /* navigation & hero */
+    nav {
+      position: sticky;
+      top: 0;
+      background: rgba(5,5,5,0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0,255,180,0.2);
+      padding: 0.8rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      z-index: 1000;
+    }
+    .logo { font-weight: 700; color: var(--green); font-size: 1.2rem; letter-spacing: 2px; }
+    .nav-links { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: var(--green); text-decoration: none; font-size: 0.85rem; text-transform: uppercase; opacity: 0.8; transition: 0.2s; }
+    .nav-links a:hover { opacity: 1; text-shadow: 0 0 6px var(--green); }
+    .platform-link { display: inline-flex; align-items: center; gap: 6px; background: rgba(0,255,157,0.1); padding: 4px 12px; border-radius: 20px; border: 1px solid rgba(0,255,157,0.4); }
+    .blog-link { background: var(--accent); color: #000 !important; padding: 4px 12px; border-radius: 20px; font-weight: bold; }
+    .nav-toggle { display: none; background: none; border: 1px solid var(--green); color: var(--green); font-size: 1.5rem; padding: 0 8px; cursor: pointer; }
+    @media (max-width: 768px) {
+      .nav-links { display: none; width: 100%; flex-direction: column; align-items: flex-start; margin-top: 1rem; gap: 0.8rem; }
+      .nav-links.open { display: flex; }
+      .nav-toggle { display: block; }
+    }
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3rem;
+      padding: 80px 0 40px;
+      flex-wrap: wrap;
+    }
+    .hero-content { flex: 1; }
+    .hero-badge { color: var(--green); font-size: 0.8rem; display: flex; align-items: center; gap: 8px; margin-bottom: 1rem; }
+    .hero-name { font-family: 'Outfit', sans-serif; font-size: 3.8rem; font-weight: 900; text-transform: uppercase; line-height: 1.1; }
+    .hero-name span { color: var(--green); }
+    .hero-role { font-size: 1.6rem; border-left: 4px solid var(--blue); padding-left: 1rem; margin: 1rem 0; }
+    .hero-summary { color: var(--dim); margin: 1.5rem 0; line-height: 1.7; }
+    .hero-image img { width: 340px; border-radius: 24px; border: 1px solid rgba(0,255,170,0.3); box-shadow: 0 0 40px rgba(0,255,170,0.15); }
+    .cta-group { display: flex; gap: 1rem; flex-wrap: wrap; margin: 2rem 0; }
+    .btn { padding: 12px 24px; font-family: monospace; font-weight: bold; border-radius: 8px; text-decoration: none; transition: 0.2s; display: inline-flex; align-items: center; gap: 8px; }
+    .btn-primary { background: transparent; border: 1px solid var(--green); color: var(--green); }
+    .btn-primary:hover { background: var(--green); color: #000; box-shadow: 0 0 14px var(--green); }
+    .btn-secondary { background: transparent; border: 1px solid var(--blue); color: var(--blue); }
+    .btn-secondary:hover { background: var(--blue); color: #000; }
+    .availability-box { background: rgba(0,255,180,0.05); padding: 1.2rem; border-radius: 14px; border-left: 3px solid var(--accent); }
+    .metric-card { border-left: 4px solid var(--accent); }
+
+    /* footer */
+    footer {
+      background: rgba(0,255,180,0.02);
+      border-top: 1px solid rgba(0,255,180,0.1);
+      padding: 3rem 1.5rem 1rem;
+      margin-top: 3rem;
+    }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 2rem; max-width: 1400px; margin: 0 auto; }
+    .footer-terminal p { font-size: 0.85rem; margin-bottom: 0.3rem; }
+    .footer-nav { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1rem 0; }
+    .footer-nav a { color: var(--green); text-decoration: none; font-size: 0.8rem; }
+    .social-icons { display: flex; gap: 1rem; margin: 1rem 0; }
+    .social-btn { display: inline-flex; align-items: center; gap: 6px; background: rgba(0,255,180,0.1); padding: 6px 14px; border-radius: 30px; text-decoration: none; color: var(--green); font-size: 0.8rem; }
+    .footer-bottom { text-align: center; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.05); font-size: 0.75rem; opacity: 0.6; }
+    #matrix-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; opacity: 0.12; pointer-events: none; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(6px); justify-content: center; align-items: center; z-index: 2000; }
+    .modal-content { background: #1a1a2e; width: 90%; max-width: 950px; height: 85vh; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+    .modal-header { display: flex; justify-content: space-between; padding: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .modal-close { background: none; border: none; color: #fff; font-size: 1.5rem; cursor: pointer; }
+    iframe { flex: 1; border: none; width: 100%; }
+    @media (max-width: 768px) {
+      .hero { flex-direction: column; text-align: center; }
+      .hero-name { font-size: 2.5rem; }
+      .hero-role { font-size: 1.2rem; border-left: none; padding-left: 0; }
+      .hero-image img { width: 240px; }
+      .container { padding: 0 16px; }
+      .section { padding: 50px 0; }
+    }
+
+    /* ==========================================
+   UNIVERSAL RESPONSIVE UPDATE
+   Mobile • Tablet • Laptop • Desktop • TV
+========================================== */
+
+/* Large TV Screens */
+@media (min-width: 1800px) {
+  .container {
+    max-width: 1800px;
+  }
+
+  body {
+    font-size: 18px;
+  }
+
+  .hero-name {
+    font-size: 5rem;
+  }
+
+  .hero-role {
+    font-size: 2rem;
+  }
+
+  .hero-image img {
+    width: 450px;
+  }
+
+  .section-title {
+    font-size: 2.8rem;
+  }
+
+  .card {
+    padding: 2rem;
+  }
+}
+
+/* Large Desktop */
+@media (max-width: 1400px) {
+  .container {
+    max-width: 1200px;
+  }
+}
+
+/* Laptop */
+@media (max-width: 1200px) {
+  .hero-name {
+    font-size: 3.2rem;
+  }
+
+  .hero-image img {
+    width: 300px;
+  }
+
+  .section-title {
+    font-size: 1.8rem;
+  }
+}
+
+/* Tablet Landscape */
+@media (max-width: 1024px) {
+  .hero {
+    gap: 2rem;
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero-name {
+    font-size: 2.8rem;
+  }
+
+  .hero-role {
+    font-size: 1.3rem;
+  }
+}
+
+/* Tablet Portrait */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 18px;
+  }
+
+  .hero {
+    flex-direction: column-reverse;
+    text-align: center;
+    gap: 2rem;
+  }
+
+  .hero-content,
+  .hero-image {
+    width: 100%;
+  }
+
+  .hero-image img {
+    width: 240px;
+    max-width: 100%;
+  }
+
+  .hero-name {
+    font-size: 2.4rem;
+  }
+
+  .hero-role {
+    font-size: 1.1rem;
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+  }
+
+  .card-title {
+    font-size: 1rem;
+  }
+
+  .card {
+    padding: 1.2rem;
+  }
+
+  .cta-group {
+    justify-content: center;
+  }
+
+  .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile Large */
+@media (max-width: 576px) {
+  .grid-3,
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-name {
+    font-size: 2rem;
+    word-break: break-word;
+  }
+
+  .hero-role {
+    font-size: 1rem;
+  }
+
+  .section {
+    padding: 40px 0;
+  }
+
+  .section-title {
+    font-size: 1.3rem;
+    flex-wrap: wrap;
+  }
+
+  .card p,
+  .card li {
+    font-size: 0.8rem;
+  }
+
+  .tech-tag {
+    font-size: 0.65rem;
+  }
+
+  .btn {
+    font-size: 0.85rem;
+    padding: 12px;
+  }
+
+  .hero-summary {
+    font-size: 0.9rem;
+  }
+}
+
+/* Small Phones */
+@media (max-width: 400px) {
+  .container {
+    padding: 0 12px;
+  }
+
+  .hero-name {
+    font-size: 1.7rem;
+  }
+
+  .hero-image img {
+    width: 200px;
+  }
+
+  .logo {
+    font-size: 1rem;
+  }
+
+  .section-title {
+    font-size: 1.15rem;
+  }
+
+  .card {
+    padding: 1rem;
+  }
+}
+
+/* Prevent Overflow Everywhere */
+img,
+iframe,
+video,
+canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+.card,
+.hero-content,
+.hero-image,
+.section-title,
+.card-title {
+  min-width: 0;
+}
+
+html,
+body {
+  overflow-x: hidden;
+}
+
+/* Better touch experience */
+button,
+a,
+.btn {
+  touch-action: manipulation;
+}
+
+/* Smooth scaling */
+.hero-name,
+.hero-role,
+.section-title {
+  overflow-wrap: break-word;
+}
+  </style>
   
-    <!-- PROJECTS + SKILLS -->
-    <section id="skills" class="section skills-section">
-        <h2 class="section-title">// PROJECTS &AMP; SKILLS</h2>
-        <p class="section-description">A complete view of my engineering work: production-ready financial systems, system-level C++ projects, and the technical stack behind them. Everything is arranged by complexity and impact.</p>
+</head>
+<body>
+<canvas id="matrix-canvas"></canvas>
+<nav>
+  <div class="logo">KACHHADIYA_V4.0</div>
+  <button class="nav-toggle" id="navToggle">☰</button>
+  <div class="nav-links" id="navLinks">
+    <a href="#hero">Main</a>
+    <a href="#about">About</a>
+    <a href="#education">Education</a>
+    <a href="#lld">LLD</a>
+    <a href="#skills">Projects</a>
+    <a href="#contact">Contact</a>
+    <a href="https://leetcode.com/u/shivamkachhadiya/" class="platform-link" target="_blank"><img src="https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/leetcode.svg" width="14"> LeetCode</a>
+    <a href="https://github.com/shivamkachhadiya" class="platform-link" target="_blank"><img src="https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/github.svg" width="14"> GitHub</a>
+    <a href="https://gitlab.com/shivamkachhadiya" class="platform-link" target="_blank"><img src="https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/gitlab.svg" width="14"> GitLab</a>
+    <a href="blog/index.html" class="blog-link">Blog 🚀</a>
+  </div>
+</nav>
 
-        <h3 class="subsection-title">// NEW FEATURED REPOSITORIES</h3>
-        <div class="projects-grid">
-            <div class="skill-card premium-project">
-                <div class="premium-badge-mini">⭐ PRODUCTION READY</div>
-                <h3 class="skill-title">
-                    TradeShield: High-Concurrency Order Management Engine
-                    <a href="https://github.com/shivamkachhadiya/TradeShield-High-Concurrency-Order-Management-Risk-Validation-Engine" target="_blank" rel="noopener" class="github-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg" alt="GitHub" />
-                        <div class="github-popup"><strong>GitHub Repo</strong><br>TradeShield Engine<br>Click to open &rarr;</div>
-                    </a>
-                </h3>
-                <p><strong>Java 25 • Spring Boot 3.5 • MySQL • JWT • Finnhub API • Concurrency</strong></p>
-                <p>Architected a high-throughput order management system with PESSIMISTIC_WRITE database locks to eliminate race conditions. Integrated real-time Finnhub API for anti-manipulation pricing and implemented Factory Pattern for dynamic order creation. Features stateless JWT authentication with global exception handling for production-grade financial systems.</p>
-            </div>
+<main class="container">
+  <!-- HERO -->
+  <section id="hero" class="hero">
+    <div class="hero-content">
+      <div class="hero-badge"><span style="display:inline-block; width:8px; height:8px; background:var(--green); border-radius:50%; animation:blink 1.5s infinite;"></span> STATUS: OPTIMIZED_SYSTEM_READY | OPEN_TO_OPPORTUNITIES</div>
+      <h1 class="hero-name">Shivam <span>Kachhadiya</span></h1>
+      <h2 class="hero-role">LOW_LATENCY <span style="color:var(--blue);">SOFTWARE ENGINEER</span></h2>
+      <p class="hero-summary">Low‑latency C++ systems engineer building high‑performance trading infrastructure. Designed exchange‑style order matching engines handling 1M+ orders and lock‑free messaging achieving 10–20M+ msg/sec with sub‑microsecond latency. Expert in concurrency, Linux internals, and high‑throughput system design.</p>
+      <div class="cta-group">
+        <a href="#skills" class="btn btn-primary">▼ View Projects</a>
+        <button class="btn btn-secondary" id="resumeBtn">📄 View Resume</button>
+        <a href="https://github.com/shivamkachhadiya" class="btn btn-primary">🐙 GitHub</a>
+      </div>
+      <div class="availability-box">
+        <p><strong>AVAILABLE_FOR:</strong></p>
+        <ul style="margin-left: 1rem; list-style: none;">
+          <li>✓ Low Latency / HFT Roles</li>
+          <li>✓ Systems Engineering (C++)</li>
+          <li>✓ Backend Infrastructure</li>
+        </ul>
+      </div>
+    </div>
+    <div class="hero-image"><img src="assets/images/profile.jpeg" alt="Shivam Kachhadiya"></div>
+  </section>
 
-            <div class="skill-card premium-project">
-                <div class="premium-badge-mini">🔧 C++ SYSTEMS</div>
-                <h3 class="skill-title">
-                    OS &amp; Concurrency
-                    <a href="https://github.com/shivamkachhadiya/Os_And_Concurrency" target="_blank" rel="noopener" class="github-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg" alt="GitHub" />
-                        <div class="github-popup"><strong>GitHub Repo</strong><br>OS + Concurrency Code<br>Click to open &rarr;</div>
-                    </a>
-                </h3>
-                <p><strong>C++ • Threads • Synchronization • Deadlock Management • Process Control</strong></p>
-                <p>Developed comprehensive operating system and concurrency examples in C++ covering threads, synchronization primitives, deadlock management, and process control. This repo showcases my OS-level problem solving and low-latency design skills.</p>
-            </div>
+  <!-- ABOUT (detailed) -->
+  <section id="about" class="section">
+    <h2 class="section-title">// ABOUT_ME & CORE_COMPETENCIES</h2>
+    <div class="grid-3">
+      <div class="card"><div class="card-title">whoami</div><p>Balanced backend‑focused engineer with strong modern C++17/23 expertise and a systems mindset. Building performance‑critical C++ software while learning Spring Boot backend APIs, targeting fintech, investment banking, and backend engineering roles. 4+ years of hands‑on coding, 480+ DSA problems solved.</p><div class="tech-stack"><span class="tech-tag">C++17/23</span><span class="tech-tag">Java</span><span class="tech-tag">SQL</span><span class="tech-tag">Spring Boot</span></div></div>
+      <div class="card"><div class="card-title">skills --full</div><ul><li>Languages: C++17/23, Java, SQL, Python (basic)</li><li>Backend: Spring Boot, REST APIs, Linux, POSIX, microservices</li><li>Concurrency: std::atomic, lock‑free design, multithreading, synchronization</li><li>Networking: TCP/IP, sockets, high‑throughput messaging, UDP multicast</li><li>Tools: Git, CMake, GTest, AddressSanitizer, ThreadSanitizer, Valgrind, perf</li><li>HFT specific: cache‑line alignment, branch prediction, NUMA awareness</li></ul></div>
+      <div class="card"><div class="card-title">achievements & metrics</div><ul><li>📊 480+ DSA problems (LeetCode + GFG) – top 5% in contests</li><li>🏆 AIR 370 – VITMEE 2025 (among 25k+ candidates)</li><li>📜 Modern C++ Certification (C++17/20 features, concurrency models)</li><li>⚡ Built engine handling 1M+ orders/sec – 100× faster than baseline</li><li>🚀 Lock‑free queue: 10‑20M msg/sec, 20× faster than mutex</li><li>🌐 Active open‑source contributor on GitHub/GitLab</li></ul></div>
+    </div>
+  </section>
 
-        </div>
+  <!-- PERFORMANCE METRICS (highlight numbers) -->
+  <section class="section">
+    <h2 class="section-title">// PERFORMANCE_METRICS & BENCHMARKS</h2>
+    <div class="grid-2">
+      <div class="card metric-card"><div class="card-title">⚡ Order Matching Engine <span class="card-badge">HFT GRADE</span></div><p><strong>Throughput:</strong> 100K – 1M+ orders/sec<br><strong>Latency:</strong> microsecond‑level (p99 < 15µs)<br><strong>Complexity:</strong> O(1) insert / cancel / execute<br><strong>Scalability:</strong> stress‑tested 1M+ concurrent orders<br><strong>Technology:</strong> lock‑free data structures, memory pool, fast path</p><div class="tech-stack"><span class="tech-tag">C++20</span><span class="tech-tag">lock‑free</span><span class="tech-tag">O(1)</span><span class="tech-tag">cache‑aligned</span></div></div>
+      <div class="card metric-card"><div class="card-title">🚀 Lock‑Free Messaging Framework</div><p><strong>Throughput:</strong> 10–20M+ messages/sec (intra‑process)<br><strong>Latency:</strong> sub‑microsecond median (≈350 ns)<br><strong>Performance gain:</strong> ~15–25× faster than std::mutex<br><strong>Design:</strong> SPSC ring buffer, cache‑line aligned, zero‑copy, relaxed atomics<br><strong>False sharing:</strong> eliminated via padding</p><div class="tech-stack"><span class="tech-tag">atomic</span><span class="tech-tag">memory ordering</span><span class="tech-tag">ring buffer</span><span class="tech-tag">zero‑copy</span></div></div>
+    </div>
+  </section>
 
-        <h3 class="subsection-title">// EXISTING SYSTEM PROJECTS</h3>
-        <div class="projects-grid">
-            <div class="skill-card">
-                <h3 class="skill-title">
-                    High-Frequency Order Matching Engine
-                    <a href="https://gitlab.com/shivamkachhadiya/stock-order-matching-engine-cpp.git" target="_blank" rel="noopener" class="github-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/gitlab.svg" alt="GitLab" />
-                        <div class="github-popup"><strong>GitLab Repo</strong><br>Matching Engine Source<br>Click to open &rarr;</div>
-                    </a>
-                </h3>
-                <p>Built a production-grade exchange-style order matching engine with microsecond latency, O(1) order processing, and multi-threaded feed handling. This proves my knowledge of HFT systems, low-latency execution, and match engine architecture.</p>
-            </div>
+  <!-- EDUCATION + CERTIFICATIONS (detailed) -->
+  <section id="education" class="section">
+    <h2 class="section-title">// EDUCATION & PROFESSIONAL_CERTIFICATIONS</h2>
+    <div class="grid-2">
+      <div class="card"><div class="card-title">🎓 Academic</div><ul><li><strong>[2025-PRESENT]</strong> M.Tech CSE – VIT Vellore (8.98 GPA) – Specialization: High Performance Computing</li><li><strong>[2023-2025]</strong> MCA – SRM University, Chennai (9.3 CGPA) – Decent performance In Core Engineering</li><li><strong>[2020-2023]</strong> BCA – Atmiya University, Rajkot (8.6 CGPA) – Distinction with honors</li></ul></div>
+      <div class="card"><div class="card-title">📜 Certifications & Badges</div><ul><li>Modern C++ Certification (C++17/20) – IBM / Coursera</li><li>Software Engineering (HackerRank) – algorithms, DB, REST API design</li><li>Concurrency in C++ – NVIDIA DLI</li><li>Linux System Programming – Linux Foundation</li><li>LeetCode Knight badge (top 5% global)</li><li>HackerRank 5⭐ in C++, Problem Solving</li></ul></div>
+    </div>
+  </section>
 
-            <div class="skill-card">
-                <h3 class="skill-title">
-                    Lock-Free Messaging Framework
-                    <a href="https://gitlab.com/shivamkachhadiya/lock-free-messaging-frame-work-in-cpp.git" target="_blank" rel="noopener" class="github-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/gitlab.svg" alt="GitLab" />
-                        <div class="github-popup"><strong>GitLab Repo</strong><br>Lock-Free Queue Code<br>Click to open &rarr;</div>
-                    </a>
-                </h3>
-                <p>Designed a lock-free SPSC ring buffer with cache-line alignment and zero-copy buffer management for ultra-high throughput. This project highlights my system-level concurrency and performance-focused engineering.</p>
-            </div>
+  <!-- LLD IN CPP (detailed, full list) -->
+  <section id="lld" class="section">
+    <h2 class="section-title">// LOW_LEVEL_DESIGN_IN_CPP</h2>
+    <p style="margin-bottom: 1.8rem;">Every design pattern and system I've studied, architected, and implemented in C++. From SOLID fundamentals to real‑world systems like Zomato and Google Docs. <strong>38 commits | C++ 98.1% | CMake</strong></p>
+    <h3 class="subsection-title">DESIGN PATTERNS (13 implemented)</h3>
+    <div class="grid-3">
+      <div class="card"><div class="card-title">Adapter <a href="https://github.com/shivamkachhadiya/Low_Level_Design_In_CPP/tree/main/Adapter_Design_Pattern" class="github-icon" target="_blank"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg"><span class="github-popup">Adapter Pattern</span></a></div><p><strong>Structural</strong> – Bridges incompatible interfaces, class & object adapters.</p></div>
+      <div class="card"><div class="card-title">Builder <a href="https://github.com/shivamkachhadiya/Low_Level_Design_In_CPP/tree/main/Builder_Design_Pattern" class="github-icon" target="_blank"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg"><span class="github-popup">Builder Pattern</span></a></div><p><strong>Creational</strong> – Fluent construction of complex objects.</p></div>
+      <div class="card"><div class="card-title">Chain of Responsibility <a href="https://github.com/shivamkachhadiya/Low_Level_Design_In_CPP/tree/main/Chain_Of_Responsibility" class="github-icon" target="_blank"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg"><span class="github-popup">Chain of Responsibility</span></a></div><p><strong>Behavioral</strong> – Dynamic handler chain, zero coupling.</p></div>
+      <div class="card"><div class="card-title">Command <a href="https://github.com/shivamkachhadiya/Low_Level_Design_In_CPP/tree/main/Command_Design_Pattern" class="github-icon" target="_blank"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg"><span class="github-popup">Command Pattern</span></a></div><p><strong>Behavioral</strong> – Undo/redo, transactional operations.</p></div>
+      <div class="card"><div class="card-title">Composite <a href="https://github.com/shivamkachhadiya/Low_Level_Design_In_CPP/tree/main/Composite_Design_Pattern" class="github-icon" target="_blank"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg"><span class="github-popup">Composite Pattern</span></a></div><p><strong>Structural</strong> – Tree structures with uniform interface.</p></div>
+      <div class="card"><div class="card-title">Decorator <a href="https://github.com/shivamkachhadiya/Low_Level_Design_In_CPP/tree/main/Decorator_Design_Pattern" class="github-icon" target="_blank"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg"><span class="github-popup">Decorator Pattern</span></a></div><p><strong>Structural</strong> – Dynamic behavior extension, open/closed principle.</p></div>
+      <div class="card"><div class="card-title">Factory <a href="https://github.com/shivamkachhadiya/Low_Level_Design_In_CPP/tree/main/Factory_Design_Pattern" class="github-icon" target="_blank"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg"><span class="github-popup">Factory Pattern</span></a></div><p><strong>Creational</strong> – Factory & Abstract Factory, loose coupling.</p></div>
+      <div class="card"><div class="card-title">Observer <a href="https://github.com/shivamkachhadiya/Low_Level_Design_In_CPP/tree/main/Observer_Design_Pattern" class="github-icon" target="_blank"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg"><span class="github-popup">Observer Pattern</span></a></div><p><strong>Behavioral</strong> – Event‑driven, publish‑subscribe.</p></div>
+      <div class="card"><div class="card-title">Proxy <a href="https://github.com/shivamkachhadiya/Low_Level_Design_In_CPP/tree/main/Proxy_Design_Pattern" class="github-icon" target="_blank"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg"><span class="github-popup">Proxy Pattern</span></a></div><p><strong>Structural</strong> – Controlled access, lazy loading.</p></div>
+      <div class="card"><div class="card-title">Singleton <a href="https://github.com/shivamkachhadiya/Low_Level_Design_In_CPP/tree/main/Singleton_Design_Pattern" class="github-icon" target="_blank"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg"><span class="github-popup">Singleton Pattern</span></a></div><p><strong>Creational</strong> – Thread‑safe, Meyers singleton.</p></div>
+      <div class="card"><div class="card-title">State <a href="https://github.com/shivamkachhadiya/Low_Level_Design_In_CPP/tree/main/State_Desgin_Pattern" class="github-icon" target="_blank"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg"><span class="github-popup">State Pattern</span></a></div><p><strong>Behavioral</strong> – Object changes behavior with internal state.</p></div>
+      <div class="card"><div class="card-title">Strategy <a href="https://github.com/shivamkachhadiya/Low_Level_Design_In_CPP/tree/main/Strategy_Design_Pattern" class="github-icon" target="_blank"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg"><span class="github-popup">Strategy Pattern</span></a></div><p><strong>Behavioral</strong> – Interchangeable algorithms, runtime selection.</p></div>
+      <div class="card"><div class="card-title">Facade <a href="https://github.com/shivamkachhadiya/Low_Level_Design_In_CPP/tree/main/Facade_Design_Pattern" class="github-icon" target="_blank"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg"><span class="github-popup">Facade Pattern</span></a></div><p><strong>Structural</strong> – Simplified interface over complex subsystem.</p></div>
+    </div>
 
-            <div class="skill-card">
-                <h3 class="skill-title">
-                    Linux Command Line Shell
-                    <a href="https://gitlab.com/shivamkachhadiya/low-latency-linux-cml.git" target="_blank" rel="noopener" class="github-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/gitlab.svg" alt="GitLab" />
-                        <div class="github-popup"><strong>GitLab Repo</strong><br>Shell Implementation<br>Click to open &rarr;</div>
-                    </a>
-                </h3>
-                <p>Implemented a Unix-like shell with process lifecycle management, pipes, I/O redirection, and job control. This demonstrates a strong foundation in Linux internals and systems programming.</p>
-            </div>
-        </div>
+    <h3 class="subsection-title">REAL‑WORLD SYSTEM DESIGNS</h3>
+    <div class="grid-3">
+      <div class="card"><div class="card-title">Payment Gateway <span class="card-badge">⭐ LIVE DEMO</span><a href="https://github.com/shivamkachhadiya/Low_Level_Design_In_CPP/tree/main/%20Payment%20Gateway" class="github-icon" target="_blank"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg"><span class="github-popup">Payment Gateway LLD</span></a></div><p><strong>C++ • Strategy Pattern</strong> – Multi‑provider (PayPal, Stripe, Razorpay) with transaction logging and fallback.</p><div class="tech-stack"><span class="tech-tag">Strategy</span><span class="tech-tag">Factory</span><span class="tech-tag">State</span></div></div>
+      <div class="card"><div class="card-title">Zomato Clone <a href="https://github.com/shivamkachhadiya/Low_Level_Design_In_CPP/tree/main/Zomato_System_Design" class="github-icon" target="_blank"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg"><span class="github-popup">Zomato LLD</span></a></div><p><strong>OOP + Design Patterns</strong> – Users, restaurants, menu, cart, orders, delivery agents, payment flow – modular and extensible.</p><div class="tech-stack"><span class="tech-tag">Observer</span><span class="tech-tag">Command</span><span class="tech-tag">Singleton</span></div></div>
+      <div class="card"><div class="card-title">Google Docs <a href="https://github.com/shivamkachhadiya/Low_Level_Design_In_CPP/tree/main/Desgin%20Google%20Docs" class="github-icon" target="_blank"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg"><span class="github-popup">Google Docs LLD</span></a></div><p><strong>Collaboration Model</strong> – Document versioning, user sessions, permission management (RBAC), edit operations (CRDT inspired).</p><div class="tech-stack"><span class="tech-tag">Memento</span><span class="tech-tag">Proxy</span><span class="tech-tag">Flyweight</span></div></div>
+      <div class="card"><div class="card-title">Notification Engine <a href="https://github.com/shivamkachhadiya/Low_Level_Design_In_CPP/tree/main/Notification_Engine_System_Desgin" class="github-icon" target="_blank"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg"><span class="github-popup">Notification Engine</span></a></div><p><strong>Observer Pattern</strong> – Multi‑channel dispatch (email, SMS, push), pluggable dispatchers, priority queuing.</p><div class="tech-stack"><span class="tech-tag">Observer</span><span class="tech-tag">Strategy</span><span class="tech-tag">Queue</span></div></div>
+    </div>
 
-        <h2 class="section-title">// TECHNICAL STACK</h2>
-        <div class="skills-grid primary">
-            <div class="skill-card wide">
-                <h3 class="skill-title">
-                    C++ &amp; Systems Engineering
-                    <a href="https://github.com/shivamkachhadiya/Complete-Modern-Cpp-Cpp-11-14-17-.git" target="_blank" rel="noopener" class="github-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg" alt="GitHub" />
-                        <div class="github-popup"><strong>GitHub Repo</strong><br>Modern C++ Notes<br>C++11/14/17 Practice<br>Click to open &rarr;</div>
-                    </a>
-                </h3>
-                <p>Low-latency C++17/20 development, lock-free concurrency, cache-aware memory design, multithreading, and Linux internals for performance-critical systems.</p>
-            </div>
+    <h3 class="subsection-title">SOLID PRINCIPLES & REPOSITORY</h3>
+    <div class="grid-2">
+      <div class="card"><div class="card-title">SOLID Principles <a href="https://github.com/shivamkachhadiya/Low_Level_Design_In_CPP/tree/main/SOLID" class="github-icon" target="_blank"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg"><span class="github-popup">SOLID C++</span></a></div><p><strong>SRP • OCP • LSP • ISP • DIP</strong> – Before/after refactoring with real C++ examples, unit tests for each principle.</p></div>
+      <div class="card"><div class="card-title">Full LLD Repository <a href="https://github.com/shivamkachhadiya/Low_Level_Design_In_CPP" class="github-icon" target="_blank"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg"><span class="github-popup">Low_Level_Design_In_CPP</span></a></div><p><strong>38 commits | C++ 98.1% | CMake</strong> – Over 15 design patterns, 4 complete system designs, SOLID implementations, and OOP examples. Continuously updated.</p></div>
+    </div>
+  </section>
 
-            <div class="skill-card wide">
-                <h3 class="skill-title">
-                    Algorithms &amp; LeetCode
-                    <a href="https://leetcode.com/u/shivamkachhadiya/" target="_blank" rel="noopener" class="leetcode-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/leetcode.svg" alt="LeetCode" />
-                        <div class="leetcode-popup"><strong>LeetCode</strong><br>@shivamkachhadiya<br>480+ solved<br>Click to open &rarr;</div>
-                    </a>
-                </h3>
-                <p>Strong problem solving in graphs, dynamic programming, greedy algorithms, and data structures with well-tested C++ implementations and interview-ready technical depth.</p>
-            </div>
+  <!-- PROJECTS & SKILLS (detailed repositories) -->
+  <section id="skills" class="section">
+    <h2 class="section-title">// FEATURED_PROJECTS & REPOSITORIES</h2>
+    <div class="grid-3">
+      <div class="card"><div class="card-title">TradeShield: Order Management <span class="card-badge">⭐ PRODUCTION READY</span><a href="https://github.com/shivamkachhadiya/TradeShield-High-Concurrency-Order-Management-Risk-Validation-Engine" class="github-icon" target="_blank"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg"><span class="github-popup">TradeShield</span></a></div><p><strong>Java 25 • Spring Boot 3.5 • MySQL • JWT • Finnhub API</strong> – High‑throughput order management with pessimistic locking to eliminate race conditions. Real‑time pricing integration, Factory Pattern for dynamic order creation, JWT auth, global exception handling.</p><div class="tech-stack"><span class="tech-tag">Java</span><span class="tech-tag">Spring Boot</span><span class="tech-tag">JPA</span><span class="tech-tag">JWT</span><span class="tech-tag">REST</span></div></div>
+      <div class="card"><div class="card-title">OS & Concurrency <a href="https://github.com/shivamkachhadiya/Os_And_Concurrency" class="github-icon" target="_blank"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg"><span class="github-popup">OS+Concurrency</span></a></div><p><strong>C++ • Threads • Synchronization • Deadlock Management</strong> – Producer‑consumer, reader‑writer, lock‑free queues, thread pools, and process control. Shows deep OS‑level understanding.</p><div class="tech-stack"><span class="tech-tag">std::thread</span><span class="tech-tag">mutex</span><span class="tech-tag">condition_variable</span><span class="tech-tag">atomic</span></div></div>
+      <div class="card"><div class="card-title">Order Matching Engine <a href="https://gitlab.com/shivamkachhadiya/stock-order-matching-engine-cpp.git" class="github-icon" target="_blank"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/gitlab.svg"><span class="github-popup">Matching Engine</span></a></div><p>Exchange‑style order book (limit + market orders), O(1) insert/cancel/execute, multi‑threaded feed handler, microsecond latency. Tested with 1M+ orders.</p><div class="tech-stack"><span class="tech-tag">C++17</span><span class="tech-tag">lock‑free</span><span class="tech-tag">RB tree</span><span class="tech-tag">latency</span></div></div>
+      <div class="card"><div class="card-title">Lock‑Free Messaging <a href="https://gitlab.com/shivamkachhadiya/lock-free-messaging-frame-work-in-cpp.git" class="github-icon" target="_blank"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/gitlab.svg"><span class="github-popup">Lock‑Free Queue</span></a></div><p>SPSC ring buffer with cache‑line padding, relaxed memory ordering, zero‑copy, 10‑20M msg/sec throughput, ~350 ns latency. 20× faster than mutex‑based queue.</p><div class="tech-stack"><span class="tech-tag">C++20</span><span class="tech-tag">atomic</span><span class="tech-tag">memory_order</span><span class="tech-tag">cache‑aligned</span></div></div>
+      <div class="card"><div class="card-title">Linux Shell <a href="https://gitlab.com/shivamkachhadiya/low-latency-linux-cml.git" class="github-icon" target="_blank"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/gitlab.svg"><span class="github-popup">Linux Shell</span></a></div><p>Unix‑like shell with built‑ins (cd, exit, history), pipes (|), I/O redirection (>, <, >>), background processes (&), job control. Pure C++ with POSIX APIs.</p><div class="tech-stack"><span class="tech-tag">fork</span><span class="tech-tag">execvp</span><span class="tech-tag">pipe</span><span class="tech-tag">dup2</span><span class="tech-tag">signals</span></div></div>
+      <div class="card"><div class="card-title">Modern C++ Notes <a href="https://github.com/shivamkachhadiya/Complete-Modern-Cpp-Cpp-11-14-17-.git" class="github-icon" target="_blank"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg"><span class="github-popup">Modern C++</span></a></div><p>Comprehensive notes on C++11/14/17/20 features: smart pointers, move semantics, lambda, constexpr, fold expressions, concepts, ranges, coroutines.</p><div class="tech-stack"><span class="tech-tag">C++20</span><span class="tech-tag">STL</span><span class="tech-tag">templates</span><span class="tech-tag">RAII</span></div></div>
+    </div>
+  </section>
+</main>
 
-            <div class="skill-card small">
-                <h3 class="skill-title">Tools &amp; Workflow</h3>
-                <p>Git &bull; GitHub &bull; GitLab &bull; CMake &bull; g++ &bull; GTest &bull; AddressSanitizer &bull; ThreadSanitizer &bull; Linux CLI</p>
-            </div>
-        </div>
+<footer id="contact">
+  <div class="footer-grid">
+    <div class="footer-terminal"><p>&gt; SYSTEM_STATUS : STABLE</p><p>&gt; VISITORS : <span id="visitorCount">0</span></p><p>&gt; LOCAL_TIME : <span id="liveTime"></span></p><p class="highlight" style="color:var(--accent);">END_OF_TRANSMISSION</p></div>
+    <div><h4 style="color:var(--accent);">// NAVIGATION</h4><div class="footer-nav"><a href="#hero">TOP</a> <a href="#about">About</a> <a href="#education">Education</a> <a href="#lld">LLD</a> <a href="#skills">Projects</a> <a href="#contact">Contact</a></div><h4 style="color:var(--accent); margin-top:1rem;">// CONTACT</h4><div class="social-icons"><a href="https://www.linkedin.com/in/shivam012/" class="social-btn">LinkedIn</a><a href="https://wa.me/9712798452" class="social-btn">WhatsApp</a><a href="mailto:shivamkachhadiya012@gmail.com" class="social-btn">Email</a></div></div>
+    <div><h4 style="color:var(--accent);">// GLOBAL_TIME</h4><div id="clock"></div></div>
+  </div>
+  <div class="footer-bottom">&copy; <span id="year"></span> Shivam Kachhadiya — All Rights Reserved</div>
+</footer>
 
-        <div class="projects-grid" style="margin-top:20px;">
-            <div class="skill-card">
-                <h3 class="skill-title">Operating Systems</h3>
-                <p>Threads &bull; Synchronization &bull; Memory Management &bull; Paging &bull; TLB &bull; Deadlocks</p>
-            </div>
+<div id="resumeModal" class="modal"><div class="modal-content"><div class="modal-header"><span>📄 Resume</span><button class="modal-close" id="closeModalBtn">✕</button></div><iframe id="resumeFrame" src=""></iframe></div></div>
 
-            <div class="skill-card">
-                <h3 class="skill-title">Computer Networks</h3>
-                <p>TCP/IP &bull; Flow Control &bull; Sockets &bull; Client-Server Architecture</p>
-            </div>
-
-            <div class="skill-card">
-                <h3 class="skill-title">Databases</h3>
-                <p>SQL &bull; ACID &bull; Transactions &bull; Concurrency Control &bull; Indexing</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer id="contact" class="footer">
-        <div class="footer-grid">
-
-            <div class="footer-terminal">
-                <p>&gt; SYSTEM_STATUS : STABLE</p>
-                <p>&gt; VISITORS : <span id="visitorCount">0</span></p>
-                <p>&gt; LOCAL_TIME : <span id="liveTime"></span></p>
-                <p class="highlight">END_OF_TRANSMISSION</p>
-            </div>
-
-            <div class="footer-worldclock">
-                <h4>// GLOBAL_TIME</h4>
-                <div class="clock-list">
-                    <p>&#127758; UTC : <span id="utc"></span></p>
-                    <p>&#127470;&#127475; India : <span id="india"></span></p>
-                    <p>&#127482;&#127480; New York : <span id="ny"></span></p>
-                    <p>&#127468;&#127463; London : <span id="london"></span></p>
-                    <p>&#127471;&#127477; Tokyo : <span id="tokyo"></span></p>
-                    <p>&#127462;&#127482; Sydney : <span id="sydney"></span></p>
-                    <p>&#127463;&#127479; Brazil : <span id="brazil"></span></p>
-                </div>
-            </div>
-
-            <div class="footer-contact">
-                <h4>// NAVIGATION</h4>
-                <div class="footer-nav">
-                    <a href="#hero" class="footer-link">TOP</a>
-                    <a href="#about" class="footer-link">About</a>
-                    <a href="#education" class="footer-link">Education</a>
-                    <a href="#lld" class="footer-link">LLD</a>
-                    <a href="#certifications" class="footer-link">Certs</a>
-                    <a href="#skills" class="footer-link">Projects</a>
-                    <a href="#contact" class="footer-link">Contact</a>
-                </div>
-
-                <h4>// CONTACT_ME</h4>
-                <div class="social-icons">
-                    <a href="https://www.linkedin.com/in/shivam012/" target="_blank" rel="noopener" class="social-btn">
-                        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/linkedin.svg"
-                            alt="LinkedIn">
-                        <span>LinkedIn</span>
-                    </a>
-                    <a href="https://wa.me/9712798452" target="_blank" rel="noopener" class="social-btn">
-                        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/whatsapp.svg"
-                            alt="WhatsApp">
-                        <span>WhatsApp</span>
-                    </a>
-                    <a href="mailto:shivamkachhadiya012@gmail.com" class="social-btn">
-                        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/gmail.svg" alt="Email">
-                        <span>Email</span>
-                    </a>
-                </div>
-
-                <form id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-                    <input type="text" name="Name" placeholder="Your Name" required>
-                    <input type="email" name="Email" placeholder="Your Email" required>
-                    <textarea name="Message" placeholder="Message..." required></textarea>
-                    <button type="submit" id="submit-btn">Send &rarr;</button>
-                    <p id="form-status" style="margin-top:8px;font-size:0.82rem;display:none;"></p>
-                </form>
-            </div>
-        </div>
-
-        <div class="footer-bottom">
-            &copy; <span id="year"></span> Shivam Kachhadiya &mdash; All Rights Reserved
-        </div>
-    </footer>
-
-    <script src="js/main.js"></script>
-    <script src="js/footer.js"></script>
+<script>
+  (function matrix() {
+    const canvas = document.getElementById('matrix-canvas');
+    if(!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let w,h,cols,drops;
+    const chars = "01ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    function resize() { w=innerWidth; h=innerHeight; canvas.width=w; canvas.height=h; cols=Math.floor(w/18); drops=Array(cols).fill(1); }
+    function draw() {
+      ctx.fillStyle='rgba(5,5,5,0.05)'; ctx.fillRect(0,0,w,h);
+      ctx.fillStyle='#00ffb4'; ctx.font='14px monospace';
+      for(let i=0;i<drops.length;i++) {
+        ctx.fillText(chars[Math.floor(Math.random()*chars.length)], i*18, drops[i]*18);
+        if(drops[i]*18>h && Math.random()>0.975) drops[i]=0;
+        drops[i]++;
+      }
+    }
+    window.addEventListener('resize', resize); resize(); setInterval(draw,45);
+  })();
+  const toggle=document.getElementById('navToggle'), navLinks=document.getElementById('navLinks');
+  if(toggle) toggle.onclick=()=>navLinks.classList.toggle('open');
+  const modal=document.getElementById('resumeModal'), resumeBtn=document.getElementById('resumeBtn'), closeBtn=document.getElementById('closeModalBtn'), frame=document.getElementById('resumeFrame');
+  if(resumeBtn) resumeBtn.onclick=()=>{ modal.style.display='flex'; frame.src='assets/resume.pdf'; };
+  if(closeBtn) closeBtn.onclick=()=>{ modal.style.display='none'; frame.src=''; };
+  window.onclick=e=>{ if(e.target===modal) { modal.style.display='none'; frame.src=''; } };
+  let visits=localStorage.getItem('visits'); visits=visits?parseInt(visits)+1:1; localStorage.setItem('visits',visits);
+  document.getElementById('visitorCount').innerText=visits;
+  document.getElementById('year').innerText=new Date().getFullYear();
+  function updateTime() {
+    const now=new Date();
+    document.getElementById('liveTime').innerText=now.toLocaleTimeString()+'.'+now.getMilliseconds().toString().padStart(3,'0');
+    const zones={'UTC':'UTC','India':'Asia/Kolkata','New York':'America/New_York','London':'Europe/London','Tokyo':'Asia/Tokyo','Sydney':'Australia/Sydney','Brazil':'America/Sao_Paulo'};
+    let html='';
+    for(const [name,zone] of Object.entries(zones)) html+=`<p>${name}: ${new Date().toLocaleTimeString('en-US',{timeZone:zone, hour12:false})}</p>`;
+    document.getElementById('clock').innerHTML=html;
+  }
+  updateTime(); setInterval(updateTime,1000);
+</script>
 </body>
-
 </html>

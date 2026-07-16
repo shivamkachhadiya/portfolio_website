@@ -664,6 +664,50 @@ button:hover ~ .cursor-ring {
     color: #00ffa2;
 }
 
+/* ================= SPOTLIGHT CARD (clickable premium card) ================= */
+
+.spotlight-card {
+    display: block;
+    background: linear-gradient(135deg, #0f1419 0%, #1a1f2e 100%);
+    border: 1.5px solid #00ffa2;
+    border-radius: 14px;
+    padding: 28px 24px;
+    margin-bottom: 28px;
+    box-shadow: 0 0 30px rgba(0, 255, 162, 0.12), inset 0 0 15px rgba(0, 255, 162, 0.04);
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.spotlight-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #00ffa2, transparent);
+}
+
+.spotlight-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 45px rgba(0, 255, 162, 0.18), inset 0 0 25px rgba(0, 255, 162, 0.06);
+}
+
+.spotlight-card .card-content p {
+    color: #d0d0d0;
+    font-size: 14px;
+    margin-bottom: 14px;
+}
+
+@media (max-width: 768px) {
+    .spotlight-card {
+        padding: 24px;
+    }
+}
+
 /* Project Links */
 .project-links {
     display: flex;

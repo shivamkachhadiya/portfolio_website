@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>URL Shortener · Live System Simulator</title>
+<style>
+  :root{
+    --bg:#0e1116; --panel:#161b22; --panel2:#1c2230; --line:#30363d;
+    --tx:#e6edf3; --mut:#8b949e;
+    --req:#e6edf3; --hit:#3fb950; --miss:#d29922; --write:#58a6ff; --fail:#f85149; --event:#bc8cff;
+  }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--bg); color:var(--tx);
+        font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif; }
+  .wrap{ max-width:1120px; margin:0 auto; padding:16px 18px 40px; }
+  header h1{ margin:0; font-size:22px; letter-spacing:.3px; }
+  header .sub{ color:var(--mut); font-size:13.5px; margin-top:3px; }
+  .tag{ display:inline-block; background:var(--panel2); border:1px solid var(--line);
+        color:var(--mut); font-size:11px; padding:2px 8px; border-radius:20px; margin-right:5px; }
+
+  .controls{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:14px 0 10px; }
+  button{ font:inherit; font-size:13px; font-weight:700; color:var(--tx); cursor:pointer;
+          background:var(--panel2); border:1px solid var(--line); border-radius:8px; padding:9px 13px;
+          display:flex; align-items:center; gap:7px; transition:.15s; }
+  button:hover:not(:disabled){ border-color:#5b6675; transform:translateY(-1px); }
+  button:disabled{ opacity:.4; cursor:not-allowed; }
+  button .dot{ width:9px; height:9px; border-radius:50%; }
+  button.ghost{ background:transparent; }
+  .dot.req{background:var(--req)} .dot.hit{background:var(--hit)} .dot.miss{background:var(--miss)}
+  .dot.write{background:var(--write)} .dot.fail{background:var(--fail)} .dot.event{background:var(--event)}
+  .spd{ display:flex; align-items:center; gap:8px; color:var(--mut); font-size:12.5px; margin-left:auto; }
+  input[type=range]{ accent-color:#58a6ff; }
+
+  .metrics{ display:grid; grid-template-columns:repeat(6,1fr); gap:8px; margin:10px 0 12px; }
+  @media(max-width:720px){ .metrics{ grid-template-columns:repeat(3,1fr); } }
+  .chip{ background:var(--panel); border:1px solid var(--line); border-radius:9px; padding:8px 10px; }
+  .chip .v{ font-size:20px; font-weight:800; font-variant-numeric:tabular-nums; }
+  .chip .l{ font-size:10.5px; color:var(--mut); text-transform:uppercase; letter-spacing:.5px; }
+
+  .stage{ display:grid; grid-template-columns:1fr 300px; gap:12px; }
+  @media(max-width:860px){ .stage{ grid-template-columns:1fr; } }
+  .diagram{ background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:6px; }
+  svg{ width:100%; height:auto; display:block; }
+  .side{ display:flex; flex-direction:column; gap:10px; }
+  .log{ background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:10px 12px;
+        height:352px; overflow:hidden; }
+  .log h3{ margin:0 0 6px; font-size:12px; text-transform:uppercase; letter-spacing:.6px; color:var(--mut); }
+  .log .rows{ display:flex; flex-direction:column-reverse; gap:5px; height:312px; overflow:hidden; }
+  .row{ display:flex; gap:8px; align-items:flex-start; font-size:12.7px; line-height:1.35; opacity:.55; }
+  .row.cur{ opacity:1; }
+  .row .b{ width:8px; height:8px; border-radius:50%; margin-top:5px; flex:none; }
+  .caption{ margin-top:10px; background:var(--panel); border:1px solid var(--line); border-left:4px solid #58a6ff;
+            border-radius:8px; padding:10px 13px; font-size:14.5px; min-height:44px; }
+  .caption b{ color:#fff; }
+
+  .legend{ display:flex; flex-wrap:wrap; gap:12px; margin-top:12px; color:var(--mut); font-size:12px; }
+  .legend span{ display:flex; align-items:center; gap:6px; }
+  .note{ color:var(--mut); font-size:12px; margin-top:12px; line-height:1.5; }
+
+  /* svg node styling via classes toggled in JS */
+  .nd rect{ fill:var(--panel2); stroke:var(--line); stroke-width:2; }
+  .nd .lab{ fill:var(--tx); font-weight:800; font-size:13px; }
+  .nd .sub{ fill:var(--mut); font-size:10.5px; }
+  .nd .ic{ color:var(--mut); }
+  .nd.on rect{ stroke:#58a6ff; stroke-width:3; filter:url(#glow); }
+  .nd.on .ic{ color:#fff; }
+  .nd.hit rect{ stroke:var(--hit); } .nd.hit .ic{ color:var(--hit); }
+  .nd.miss rect{ stroke:var(--miss); } .nd.miss .ic{ color:var(--miss); }
+  .nd.down rect{ stroke:var(--fail); stroke-dasharray:5 4; } .nd.down .ic{ color:var(--fail); }
+  .edge{ stroke:var(--line); stroke-width:2; fill:none; }
+</style></head><body>
+<div class="wrap">
+  <header>
+    <h1>URL Shortener — Live System Simulator</h1>
+    <div class="sub">Watch a request travel end-to-end. Run each path, stress it with traffic, and read what every hop does.</div>
+    <div style="margin-top:7px;">
+      <span class="tag">read-heavy 100:1</span><span class="tag">Redis + sharded KV</span><span class="tag">KGS keys</span><span class="tag">302 + async clicks</span>
+    </div>
+  </header>
+
+  <div class="controls">
+    <button onclick="runWrite()"        data-seq><span class="dot write"></span>Shorten URL (write)</button>
+    <button onclick="runRead(true)"     data-seq><span class="dot hit"></span>Redirect · cache HIT</button>
+    <button onclick="runRead(false)"    data-seq><span class="dot miss"></span>Redirect · cache MISS</button>
+    <button onclick="runFail()"         data-seq><span class="dot fail"></span>Redis DOWN · failover</button>
+    <button onclick="burst()"           class="ghost"><span class="dot req"></span>Traffic burst ×40</button>
+    <button onclick="toggleAuto()" id="autoBtn" class="ghost">▶ Auto demo</button>
+    <button onclick="resetAll()" class="ghost">↺ Reset</button>
+    <div class="spd">speed <input id="spd" type="range" min="0.5" max="3" step="0.25" value="1.2" oninput="SPEED=+this.value"></div>
+  </div>
+
+  <div class="metrics">
+    <div class="chip"><div class="v" id="m_req">0</div><div class="l">Requests</div></div>
+    <div class="chip"><div class="v" id="m_hit" style="color:var(--hit)">0</div><div class="l">Cache hits</div></div>
+    <div class="chip"><div class="v" id="m_miss" style="color:var(--miss)">0</div><div class="l">Cache miss</div></div>
+    <div class="chip"><div class="v" id="m_ratio">—</div><div class="l">Hit ratio</div></div>
+    <div class="chip"><div class="v" id="m_lat">—</div><div class="l">Avg latency</div></div>
+    <div class="chip"><div class="v" id="m_qps">0</div><div class="l">QPS (live)</div></div>
+  </div>
+
+  <div class="stage">
+    <div class="diagram">
+      <svg id="svg" viewBox="0 0 960 470" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+            <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#58a6ff" flood-opacity="0.9"/>
+          </filter>
+          <symbol id="i-client" viewBox="0 0 100 100"><rect x="30" y="12" width="40" height="76" rx="8" fill="none" stroke="currentColor" stroke-width="6"/><line x1="44" y1="78" x2="56" y2="78" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
+          <symbol id="i-lb" viewBox="0 0 100 100"><g fill="currentColor"><circle cx="20" cy="50" r="8"/><circle cx="80" cy="24" r="7"/><circle cx="80" cy="50" r="7"/><circle cx="80" cy="76" r="7"/></g><g stroke="currentColor" stroke-width="4" fill="none"><path d="M28 50h20M48 50 73 26M48 50h25M48 50 73 74"/></g></symbol>
+          <symbol id="i-server" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="5"><rect x="18" y="20" width="64" height="22" rx="4"/><rect x="18" y="50" width="64" height="22" rx="4"/></g><g fill="currentColor"><circle cx="32" cy="31" r="3.5"/><circle cx="32" cy="61" r="3.5"/></g></symbol>
+          <symbol id="i-cache" viewBox="0 0 100 100"><path d="M54 10 24 56h22l-4 34 32-48H52z" fill="currentColor"/></symbol>
+          <symbol id="i-db" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="6"><ellipse cx="50" cy="26" rx="28" ry="11"/><path d="M22 26v48a28 11 0 0 0 56 0V26"/><path d="M22 50a28 11 0 0 0 56 0"/></g></symbol>
+          <symbol id="i-kafka" viewBox="0 0 100 100"><circle cx="50" cy="50" r="33" fill="none" stroke="currentColor" stroke-width="4"/><g fill="currentColor"><circle cx="50" cy="50" r="8"/><circle cx="50" cy="20" r="7"/><circle cx="24" cy="68" r="7"/><circle cx="76" cy="68" r="7"/></g><g stroke="currentColor" stroke-width="4"><path d="M50 50 50 20M50 50 24 68M50 50 76 68"/></g></symbol>
+        </defs>
+        <g id="edges"></g>
+        <g id="nodes"></g>
+        <g id="packets"></g>
+      </svg>
+    </div>
+    <div class="side">
+      <div class="log"><h3>Step log</h3><div class="rows" id="log"></div></div>
+    </div>
+  </div>
+
+  <div class="caption" id="cap"><b>Ready.</b> Pick a scenario above — the request will animate hop-by-hop.</div>
+
+  <div class="legend">
+    <span><span class="dot req"></span>request</span>
+    <span><span class="dot write"></span>write path</span>
+    <span><span class="dot hit"></span>cache hit / 302</span>
+    <span><span class="dot miss"></span>cache miss → DB</span>
+    <span><span class="dot event"></span>async click event</span>
+    <span><span class="dot fail"></span>failure / failover</span>
+  </div>
+  <div class="note">
+    <b>How to read it:</b> a coloured packet is one request in flight. Nodes glow while they process it. <b>Read = HIT</b> is served straight from Redis (sub-millisecond); <b>MISS</b> falls to the KV DB then back-fills the cache; every redirect fires an async <b>click event</b> to Kafka so the 302 is never blocked. Run <b>Traffic burst</b> to feel the read-heavy load — watch the hit-ratio settle near ~85% and QPS spike, exactly why a cache sits in front of the DB.
+  </div>
+</div>
+
+<script>
+const SVG='http://www.w3.org/2000/svg';
+let SPEED=1.2;
+
+// ---- node layout ----
+const NODES=[
+  {id:'client',x:82, y:235,ic:'i-client',label:'Client',   sub:'browser / app'},
+  {id:'lb',    x:250,y:235,ic:'i-lb',    label:'Load Balancer',sub:'+ API Gateway'},
+  {id:'app',   x:440,y:235,ic:'i-server',label:'App Server',sub:'stateless ×3'},
+  {id:'kgs',   x:440,y:82, ic:'i-db',    label:'KGS',       sub:'pre-gen keys'},
+  {id:'redis', x:650,y:120,ic:'i-cache', label:'Redis Cache',sub:'key → url'},
+  {id:'db',    x:858,y:235,ic:'i-db',    label:'KV Database',sub:'sharded · 6B rows'},
+  {id:'kafka', x:650,y:360,ic:'i-kafka', label:'Kafka',     sub:'click events'},
+];
+const EDGES=[['client','lb'],['lb','app'],['app','kgs'],['app','redis'],['redis','db'],['app','db'],['redis','kafka'],['app','kafka']];
+const NW=138, NH=72;
+const N={}; NODES.forEach(n=>N[n.id]=n);
+const el=id=>document.getElementById(id);
+const ce=(t,a={})=>{const e=document.createElementNS(SVG,t);for(const k in a)e.setAttribute(k,a[k]);return e;};
+
+// build edges
+EDGES.forEach(([a,b])=>{
+  const p=N[a],q=N[b];
+  el('edges').appendChild(ce('line',{x1:p.x,y1:p.y,x2:q.x,y2:q.y,class:'edge'}));
+});
+// build nodes
+NODES.forEach(n=>{
+  const g=ce('g',{class:'nd',id:'nd_'+n.id});
+  g.appendChild(ce('rect',{x:n.x-NW/2,y:n.y-NH/2,width:NW,height:NH,rx:11}));
+  const use=ce('use',{href:'#'+n.ic,x:n.x-13,y:n.y-33,width:26,height:26,class:'ic'});
+  use.setAttributeNS('http://www.w3.org/1999/xlink','href','#'+n.ic);
+  g.appendChild(use);
+  const t1=ce('text',{x:n.x,y:n.y+8,'text-anchor':'middle',class:'lab'});t1.textContent=n.label;
+  const t2=ce('text',{x:n.x,y:n.y+24,'text-anchor':'middle',class:'sub'});t2.textContent=n.sub;
+  g.appendChild(t1);g.appendChild(t2);
+  el('nodes').appendChild(g);
+});
+
+// ---- packet engine ----
+let packets=[];
+function frame(now){
+  for(let i=packets.length-1;i>=0;i--){
+    const p=packets[i]; let t=(now-p.start)/p.dur; if(t>1)t=1;
+    const e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2; // easeInOut
+    p.el.setAttribute('cx',p.x1+(p.x2-p.x1)*e);
+    p.el.setAttribute('cy',p.y1+(p.y2-p.y1)*e);
+    if(t>=1){ p.el.remove(); packets.splice(i,1); p.done&&p.done(); }
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+const COL={req:'#e6edf3',hit:'#3fb950',miss:'#d29922',write:'#58a6ff',fail:'#f85149',event:'#bc8cff'};
+function hop(from,to,kind='req'){
+  return new Promise(res=>{
+    const a=N[from],b=N[to];
+    const c=ce('circle',{r:7,cx:a.x,cy:a.y,fill:COL[kind]||'#fff',
+      filter:'',style:`filter:drop-shadow(0 0 5px ${COL[kind]})`});
+    el('packets').appendChild(c);
+    pulse(to,kind);
+    packets.push({el:c,x1:a.x,y1:a.y,x2:b.x,y2:b.y,start:performance.now(),dur:620/SPEED,done:res});
+  });
+}
+function pulse(id,kind){
+  const g=el('nd_'+id); if(!g)return;
+  g.classList.remove('on','hit','miss');
+  g.classList.add(kind==='hit'?'hit':kind==='miss'?'miss':'on');
+  setTimeout(()=>{ if(!g.classList.contains('down')) g.classList.remove('on','hit','miss'); }, 520/SPEED);
+}
+const wait=ms=>new Promise(r=>setTimeout(r,ms/SPEED));
+
+// ---- metrics & log ----
+let M={req:0,hit:0,miss:0,latSum:0,comp:[]};
+function metric(){
+  el('m_req').textContent=M.req;
+  el('m_hit').textContent=M.hit;
+  el('m_miss').textContent=M.miss;
+  const rd=M.hit+M.miss;
+  el('m_ratio').textContent=rd? Math.round(M.hit/rd*100)+'%':'—';
+  el('m_lat').textContent=M.req? (M.latSum/M.req).toFixed(1)+' ms':'—';
+}
+setInterval(()=>{ const t=performance.now(); M.comp=M.comp.filter(x=>t-x<1000); el('m_qps').textContent=M.comp.length; },250);
+function complete(lat){ M.req++; M.latSum+=lat; M.comp.push(performance.now()); metric(); }
+
+function log(kind,txt){
+  const rows=el('log');
+  [...rows.children].forEach(c=>c.classList.remove('cur'));
+  const r=document.createElement('div'); r.className='row cur';
+  const b=document.createElement('div'); b.className='b'; b.style.background=COL[kind]||'#fff';
+  const s=document.createElement('div'); s.innerHTML=txt;
+  r.appendChild(b); r.appendChild(s); rows.appendChild(r);
+  while(rows.children.length>10) rows.removeChild(rows.firstChild);
+}
+function cap(txt){ el('cap').innerHTML=txt; }
+
+// ---- scenarios ----
+let busy=false;
+function setBusy(v){ busy=v; document.querySelectorAll('button[data-seq]').forEach(b=>b.disabled=v); }
+
+async function runWrite(){
+  if(busy)return; setBusy(true);
+  cap('<b>WRITE — shorten a long URL.</b> The app leases a ready key from KGS, no collision check needed.');
+  log('write','<b>POST /urls</b> {longUrl} — create short link');
+  await hop('client','lb','write'); log('write','Client → Load Balancer');
+  await hop('lb','app','write');    log('write','LB routes to a stateless App Server');
+  await hop('app','kgs','write');   log('write','App asks <b>KGS</b> for a pre-generated key');
+  await hop('kgs','app','write');   log('write','KGS leases <b>«3xY9k»</b> from its range');
+  await hop('app','db','write');    log('write','Write <b>key→url</b> to the sharded KV DB');
+  await hop('app','redis','write'); log('write','Warm the cache with the new mapping');
+  await hop('app','client','hit');  log('hit','<b>201 Created</b> → returns short URL');
+  complete(9); cap('<b>Done.</b> Short link created &amp; cached. Total ≈ 9 ms — the write path is rare (40/s).');
+  setBusy(false);
+}
+
+async function runRead(hit){
+  const seq=!busyBurst; if(seq){ if(busy)return; setBusy(true); }
+  if(seq) cap(hit?'<b>READ — cache HIT.</b> Redis answers directly; the DB is never touched.'
+                 :'<b>READ — cache MISS.</b> Redis misses, we fall to the KV DB, then back-fill.');
+  if(seq) log('req','<b>GET /3xY9k</b> — redirect request');
+  await hop('client','lb','req'); if(seq)log('req','Client → Load Balancer');
+  await hop('lb','app','req');    if(seq)log('req','LB → App Server');
+  await hop('app','redis','req'); if(seq)log('req','App looks up key in <b>Redis</b>');
+  let lat;
+  if(hit){
+    pulse('redis','hit');
+    await hop('redis','app','hit'); if(seq)log('hit','<b>Cache HIT</b> — url found in memory');
+    await hop('app','client','hit');if(seq)log('hit','<b>302 Found</b> → Location: longUrl');
+    M.hit++; lat=4;
+  }else{
+    pulse('redis','miss');
+    await hop('redis','db','miss');  if(seq)log('miss','<b>Cache MISS</b> → read the KV DB');
+    await hop('db','redis','miss');  if(seq)log('miss','DB returns url → <b>back-fill</b> cache');
+    await hop('redis','app','miss'); if(seq)log('miss','App gets url from cache');
+    await hop('app','client','hit'); if(seq)log('hit','<b>302 Found</b> → Location: longUrl');
+    M.miss++; lat=18;
+  }
+  hop('app','kafka','event'); if(seq)log('event','Async <b>click event</b> → Kafka (non-blocking)');
+  complete(lat);
+  if(seq){ cap(hit?'<b>Done.</b> Served from RAM in ≈ 4 ms. This is ~85% of all traffic.'
+                  :'<b>Done.</b> Miss cost ≈ 18 ms; next read for this key is now a HIT.'); setBusy(false); }
+}
+
+async function runFail(){
+  if(busy)return; setBusy(true);
+  el('nd_redis').classList.add('down');
+  cap('<b>FAILOVER — Redis is down.</b> Reads fail-through to the DB: slower, but still correct (AP system stays up).');
+  log('fail','<b>GET /3xY9k</b> — but Redis is unavailable');
+  await hop('client','lb','req'); log('req','Client → Load Balancer');
+  await hop('lb','app','req');    log('req','LB → App Server');
+  await hop('app','redis','fail');log('fail','Redis <b>timeout</b> ✗ — circuit trips');
+  await hop('app','db','miss');   log('miss','Fall through directly to the <b>KV DB</b>');
+  await hop('db','app','miss');   log('miss','DB returns url (higher latency)');
+  await hop('app','client','hit');log('hit','<b>302 Found</b> — user still redirected');
+  hop('app','kafka','event');
+  M.miss++; complete(22);
+  cap('<b>Degraded but alive.</b> ≈ 22 ms. Availability &gt; consistency — the link never breaks.');
+  setTimeout(()=>el('nd_redis').classList.remove('down'),1400/SPEED);
+  setBusy(false);
+}
+
+let busyBurst=false;
+async function burst(){
+  if(busyBurst)return; busyBurst=true;
+  cap('<b>TRAFFIC BURST — 40 concurrent redirects.</b> ~85% hits, ~15% misses. Watch QPS spike &amp; hit-ratio settle.');
+  log('req','<b>Load test:</b> firing 40 requests…');
+  for(let i=0;i<40;i++){
+    setTimeout(()=>runRead(Math.random()<0.85), i*(140/SPEED));
+  }
+  setTimeout(()=>{ busyBurst=false; cap('<b>Burst complete.</b> The cache absorbed the read-heavy load — the DB barely moved. That is the whole design.'); }, 40*(140/SPEED)+2600/SPEED);
+}
+
+let autoTimer=null;
+async function toggleAuto(){
+  const b=el('autoBtn');
+  if(autoTimer){ clearInterval(autoTimer); autoTimer=null; b.textContent='▶ Auto demo'; return; }
+  b.textContent='⏸ Auto demo (running)';
+  const seq=[()=>runWrite(),()=>runRead(true),()=>runRead(true),()=>runRead(false),()=>runFail()];
+  let i=0; const step=async()=>{ if(!busy&&!busyBurst){ seq[i%seq.length](); i++; } };
+  step(); autoTimer=setInterval(step, 4200/SPEED);
+}
+
+function resetAll(){
+  packets.forEach(p=>p.el.remove()); packets=[];
+  M={req:0,hit:0,miss:0,latSum:0,comp:[]}; metric(); el('m_qps').textContent='0';
+  el('log').innerHTML=''; el('nd_redis').classList.remove('down');
+  document.querySelectorAll('.nd').forEach(g=>g.classList.remove('on','hit','miss'));
+  if(autoTimer){clearInterval(autoTimer);autoTimer=null;el('autoBtn').textContent='▶ Auto demo';}
+  setBusy(false); busyBurst=false;
+  cap('<b>Reset.</b> Pick a scenario to begin.');
+}
+metric();
+</script>
+</body></html>

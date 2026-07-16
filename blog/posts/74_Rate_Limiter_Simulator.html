@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rate Limiter · Live System Simulator</title>
+<style>
+  :root{
+    --bg:#0e1116; --panel:#161b22; --panel2:#1c2230; --line:#30363d;
+    --tx:#e6edf3; --mut:#8b949e;
+    --req:#e6edf3; --ok:#3fb950; --deny:#f85149; --refill:#58a6ff; --event:#bc8cff; --warn:#d29922;
+  }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--bg); color:var(--tx); font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif; }
+  .wrap{ max-width:1120px; margin:0 auto; padding:16px 18px 40px; }
+  header h1{ margin:0; font-size:22px; }
+  header .sub{ color:var(--mut); font-size:13.5px; margin-top:3px; }
+  .tag{ display:inline-block; background:var(--panel2); border:1px solid var(--line); color:var(--mut);
+        font-size:11px; padding:2px 8px; border-radius:20px; margin-right:5px; }
+
+  .controls{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:14px 0 10px; }
+  button{ font:inherit; font-size:13px; font-weight:700; color:var(--tx); cursor:pointer;
+          background:var(--panel2); border:1px solid var(--line); border-radius:8px; padding:9px 13px;
+          display:flex; align-items:center; gap:7px; transition:.15s; }
+  button:hover{ border-color:#5b6675; transform:translateY(-1px); }
+  button.ghost{ background:transparent; }
+  .dot{ width:9px;height:9px;border-radius:50%; }
+  .dot.ok{background:var(--ok)} .dot.deny{background:var(--deny)} .dot.req{background:var(--req)}
+  .dot.refill{background:var(--refill)} .dot.event{background:var(--event)}
+  .spd{ display:flex; align-items:center; gap:8px; color:var(--mut); font-size:12.5px; margin-left:auto; }
+  input[type=range]{ accent-color:#58a6ff; }
+
+  .metrics{ display:grid; grid-template-columns:repeat(6,1fr); gap:8px; margin:10px 0 12px; }
+  @media(max-width:720px){ .metrics{ grid-template-columns:repeat(3,1fr); } }
+  .chip{ background:var(--panel); border:1px solid var(--line); border-radius:9px; padding:8px 10px; }
+  .chip .v{ font-size:20px; font-weight:800; font-variant-numeric:tabular-nums; }
+  .chip .l{ font-size:10.5px; color:var(--mut); text-transform:uppercase; letter-spacing:.5px; }
+
+  .stage{ display:grid; grid-template-columns:1fr 300px; gap:12px; }
+  @media(max-width:860px){ .stage{ grid-template-columns:1fr; } }
+  .diagram{ background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:6px; }
+  svg{ width:100%; height:auto; display:block; }
+  .side{ display:flex; flex-direction:column; gap:10px; }
+
+  .buckets{ background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:11px 12px; }
+  .buckets h3{ margin:0 0 8px; font-size:12px; text-transform:uppercase; letter-spacing:.6px; color:var(--mut); }
+  .bk{ display:flex; align-items:center; gap:10px; margin:9px 0; }
+  .bk .name{ width:54px; font-weight:800; font-size:13px; }
+  .bar{ flex:1; height:20px; background:var(--panel2); border:1px solid var(--line); border-radius:6px; overflow:hidden; position:relative; }
+  .fill{ height:100%; background:linear-gradient(90deg,#2ea043,#3fb950); width:100%; transition:width .18s linear; }
+  .fill.low{ background:linear-gradient(90deg,#bb8009,#d29922); }
+  .fill.empty{ background:linear-gradient(90deg,#b62324,#f85149); }
+  .bk .cnt{ width:52px; text-align:right; font-variant-numeric:tabular-nums; font-size:13px; font-weight:700; }
+  .cfg{ color:var(--mut); font-size:11.5px; margin-top:6px; }
+
+  .log{ background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:10px 12px; height:196px; overflow:hidden; }
+  .log h3{ margin:0 0 6px; font-size:12px; text-transform:uppercase; letter-spacing:.6px; color:var(--mut); }
+  .log .rows{ display:flex; flex-direction:column-reverse; gap:5px; height:158px; overflow:hidden; }
+  .row{ display:flex; gap:8px; align-items:flex-start; font-size:12.5px; line-height:1.3; opacity:.55; }
+  .row.cur{ opacity:1; }
+  .row .b{ width:8px;height:8px;border-radius:50%;margin-top:4px;flex:none; }
+
+  .caption{ margin-top:10px; background:var(--panel); border:1px solid var(--line); border-left:4px solid #58a6ff;
+            border-radius:8px; padding:10px 13px; font-size:14.5px; min-height:44px; }
+  .caption b{ color:#fff; }
+  .legend{ display:flex; flex-wrap:wrap; gap:12px; margin-top:12px; color:var(--mut); font-size:12px; }
+  .legend span{ display:flex; align-items:center; gap:6px; }
+  .note{ color:var(--mut); font-size:12px; margin-top:12px; line-height:1.5; }
+
+  .nd rect{ fill:var(--panel2); stroke:var(--line); stroke-width:2; }
+  .nd .lab{ fill:var(--tx); font-weight:800; font-size:13px; }
+  .nd .sub{ fill:var(--mut); font-size:10.5px; }
+  .nd .ic{ color:var(--mut); }
+  .nd.on rect{ stroke:#58a6ff; stroke-width:3; filter:url(#glow); } .nd.on .ic{ color:#fff; }
+  .nd.ok rect{ stroke:var(--ok); } .nd.ok .ic{ color:var(--ok); }
+  .nd.deny rect{ stroke:var(--deny); } .nd.deny .ic{ color:var(--deny); }
+  .nd.down rect{ stroke:var(--deny); stroke-dasharray:5 4; } .nd.down .ic{ color:var(--deny); }
+  .edge{ stroke:var(--line); stroke-width:2; fill:none; }
+</style></head><body>
+<div class="wrap">
+  <header>
+    <h1>Distributed Rate Limiter — Live System Simulator</h1>
+    <div class="sub">Every request checks a shared token bucket at the gateway. Under limit → forwarded. Over limit → <b>429</b>. Watch tokens drain &amp; refill in real time.</div>
+    <div style="margin-top:7px;">
+      <span class="tag">token bucket</span><span class="tag">10 tokens · refill 2/s</span><span class="tag">per-user key</span><span class="tag">atomic in Redis</span>
+    </div>
+  </header>
+
+  <div class="controls">
+    <button onclick="req('A')"><span class="dot req"></span>1 request · User A</button>
+    <button onclick="req('B')"><span class="dot req"></span>1 request · User B</button>
+    <button onclick="burst('A',20)"><span class="dot deny"></span>Burst ×20 · User A</button>
+    <button onclick="steady('A')"><span class="dot ok"></span>Steady 2/s · sustainable</button>
+    <button onclick="failOpen()" class="ghost"><span class="dot deny"></span>Redis DOWN · fail-open</button>
+    <button onclick="toggleAuto()" id="autoBtn" class="ghost">▶ Auto demo</button>
+    <button onclick="resetAll()" class="ghost">↺ Reset</button>
+    <div class="spd">speed <input id="spd" type="range" min="0.5" max="3" step="0.25" value="1.2" oninput="SPEED=+this.value"></div>
+  </div>
+
+  <div class="metrics">
+    <div class="chip"><div class="v" id="m_req">0</div><div class="l">Requests</div></div>
+    <div class="chip"><div class="v" id="m_ok" style="color:var(--ok)">0</div><div class="l">Allowed</div></div>
+    <div class="chip"><div class="v" id="m_deny" style="color:var(--deny)">0</div><div class="l">429 Throttled</div></div>
+    <div class="chip"><div class="v" id="m_ratio">—</div><div class="l">Allow ratio</div></div>
+    <div class="chip"><div class="v" id="m_qps">0</div><div class="l">QPS (live)</div></div>
+    <div class="chip"><div class="v" id="m_algo" style="font-size:14px;padding-top:3px">Token Bucket</div><div class="l">Algorithm</div></div>
+  </div>
+
+  <div class="stage">
+    <div class="diagram">
+      <svg id="svg" viewBox="0 0 960 470" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#58a6ff" flood-opacity="0.9"/></filter>
+          <symbol id="i-client" viewBox="0 0 100 100"><rect x="30" y="12" width="40" height="76" rx="8" fill="none" stroke="currentColor" stroke-width="6"/><line x1="44" y1="78" x2="56" y2="78" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
+          <symbol id="i-shield" viewBox="0 0 100 100"><path d="M50 12l32 12v22c0 24-18 36-32 42-14-6-32-18-32-42V24z" fill="none" stroke="currentColor" stroke-width="6"/><path d="M38 50l8 8 16-16" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+          <symbol id="i-cache" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"><path d="M16 34 50 16 84 34 50 52Z"/><path d="M16 34v18l34 18 34-18V34"/><path d="M16 52v16l34 18 34-18V52"/></g></symbol>
+          <symbol id="i-server" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="5"><rect x="18" y="20" width="64" height="22" rx="4"/><rect x="18" y="50" width="64" height="22" rx="4"/></g><g fill="currentColor"><circle cx="32" cy="31" r="3.5"/><circle cx="32" cy="61" r="3.5"/></g></symbol>
+          <symbol id="i-block" viewBox="0 0 100 100"><circle cx="50" cy="50" r="36" fill="none" stroke="currentColor" stroke-width="7"/><line x1="26" y1="26" x2="74" y2="74" stroke="currentColor" stroke-width="7"/></symbol>
+        </defs>
+        <g id="edges"></g><g id="nodes"></g><g id="packets"></g>
+      </svg>
+    </div>
+    <div class="side">
+      <div class="buckets">
+        <h3>Token buckets (Redis)</h3>
+        <div class="bk"><div class="name">User A</div><div class="bar"><div class="fill" id="fA"></div></div><div class="cnt" id="cA">10/10</div></div>
+        <div class="bk"><div class="name">User B</div><div class="bar"><div class="fill" id="fB"></div></div><div class="cnt" id="cB">10/10</div></div>
+        <div class="cfg">Capacity 10 · refills +2 tokens/sec · each request spends 1</div>
+      </div>
+      <div class="log"><h3>Step log</h3><div class="rows" id="log"></div></div>
+    </div>
+  </div>
+
+  <div class="caption" id="cap"><b>Ready.</b> Send a request, or fire <b>Burst ×20</b> to watch the bucket empty and requests start getting 429'd.</div>
+
+  <div class="legend">
+    <span><span class="dot req"></span>request in</span>
+    <span><span class="dot ok"></span>allowed → service</span>
+    <span><span class="dot deny"></span>429 throttled</span>
+    <span><span class="dot refill"></span>token refill</span>
+  </div>
+  <div class="note">
+    <b>How it works:</b> the gateway runs one <b>atomic</b> token-bucket check in Redis keyed by user. A full bucket lets a short burst through, then the bucket must refill (2/s) — so sustained traffic above the rate gets throttled while bursts are tolerated. Users A and B have <b>independent</b> buckets (per-key), so one noisy user can't starve another. If Redis is unreachable, the limiter <b>fails open</b> (allows) to protect availability.
+  </div>
+</div>
+
+<script>
+const SVG='http://www.w3.org/2000/svg';
+let SPEED=1.2;
+const CAP=10, RATE=2; // tokens, per second
+let bucket={A:CAP,B:CAP}, redisDown=false;
+
+const NODES=[
+  {id:'cA',   x:82, y:150,ic:'i-client',label:'Client A',   sub:'user key A'},
+  {id:'cB',   x:82, y:330,ic:'i-client',label:'Client B',   sub:'user key B'},
+  {id:'gw',   x:320,y:240,ic:'i-shield',label:'API Gateway', sub:'limiter middleware'},
+  {id:'redis',x:560,y:110,ic:'i-cache', label:'Redis',       sub:'buckets · atomic'},
+  {id:'svc',  x:850,y:240,ic:'i-server',label:'Service',     sub:'backend'},
+  {id:'rej',  x:560,y:378,ic:'i-block', label:'429',         sub:'Too Many Requests'},
+];
+const EDGES=[['cA','gw'],['cB','gw'],['gw','redis'],['gw','svc'],['gw','rej']];
+const NW=140,NH=72,N={}; NODES.forEach(n=>N[n.id]=n);
+const el=id=>document.getElementById(id);
+const ce=(t,a={})=>{const e=document.createElementNS(SVG,t);for(const k in a)e.setAttribute(k,a[k]);return e;};
+
+EDGES.forEach(([a,b])=>{const p=N[a],q=N[b];el('edges').appendChild(ce('line',{x1:p.x,y1:p.y,x2:q.x,y2:q.y,class:'edge'}));});
+NODES.forEach(n=>{
+  const g=ce('g',{class:'nd',id:'nd_'+n.id});
+  g.appendChild(ce('rect',{x:n.x-NW/2,y:n.y-NH/2,width:NW,height:NH,rx:11}));
+  const use=ce('use',{x:n.x-13,y:n.y-33,width:26,height:26,class:'ic'});
+  use.setAttributeNS('http://www.w3.org/1999/xlink','href','#'+n.ic); use.setAttribute('href','#'+n.ic);
+  g.appendChild(use);
+  const t1=ce('text',{x:n.x,y:n.y+8,'text-anchor':'middle',class:'lab'});t1.textContent=n.label;
+  const t2=ce('text',{x:n.x,y:n.y+24,'text-anchor':'middle',class:'sub'});t2.textContent=n.sub;
+  g.appendChild(t1);g.appendChild(t2); el('nodes').appendChild(g);
+});
+
+// packet engine
+let packets=[];
+function frame(now){
+  for(let i=packets.length-1;i>=0;i--){
+    const p=packets[i]; let t=(now-p.start)/p.dur; if(t>1)t=1;
+    const e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+    p.el.setAttribute('cx',p.x1+(p.x2-p.x1)*e); p.el.setAttribute('cy',p.y1+(p.y2-p.y1)*e);
+    if(t>=1){ p.el.remove(); packets.splice(i,1); p.done&&p.done(); }
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+const COL={req:'#e6edf3',ok:'#3fb950',deny:'#f85149',refill:'#58a6ff',event:'#bc8cff'};
+function hop(from,to,kind='req'){
+  return new Promise(res=>{
+    const a=N[from],b=N[to];
+    const c=ce('circle',{r:7,cx:a.x,cy:a.y,fill:COL[kind],style:`filter:drop-shadow(0 0 5px ${COL[kind]})`});
+    el('packets').appendChild(c); pulse(to,kind);
+    packets.push({el:c,x1:a.x,y1:a.y,x2:b.x,y2:b.y,start:performance.now(),dur:560/SPEED,done:res});
+  });
+}
+function pulse(id,kind){
+  const g=el('nd_'+id); if(!g)return;
+  g.classList.remove('on','ok','deny');
+  g.classList.add(kind==='ok'?'ok':kind==='deny'?'deny':'on');
+  setTimeout(()=>{ if(!g.classList.contains('down')) g.classList.remove('on','ok','deny'); },500/SPEED);
+}
+const wait=ms=>new Promise(r=>setTimeout(r,ms/SPEED));
+
+// metrics
+let M={req:0,ok:0,deny:0,comp:[]};
+function metric(){
+  el('m_req').textContent=M.req; el('m_ok').textContent=M.ok; el('m_deny').textContent=M.deny;
+  const t=M.ok+M.deny; el('m_ratio').textContent=t?Math.round(M.ok/t*100)+'%':'—';
+}
+setInterval(()=>{const t=performance.now();M.comp=M.comp.filter(x=>t-x<1000);el('m_qps').textContent=M.comp.length;},250);
+
+// bucket refill + UI
+setInterval(()=>{
+  for(const u of ['A','B']){ if(bucket[u]<CAP) bucket[u]=Math.min(CAP,bucket[u]+RATE*0.12*SPEED); }
+  drawBuckets();
+},120);
+function drawBuckets(){
+  for(const u of ['A','B']){
+    const f=el('f'+u), c=el('c'+u), v=bucket[u], pct=v/CAP*100;
+    f.style.width=pct+'%';
+    f.className='fill'+(v<1?' empty':v<4?' low':'');
+    c.textContent=Math.floor(v)+'/'+CAP;
+  }
+}
+drawBuckets();
+
+function logRow(kind,txt){
+  const rows=el('log'); [...rows.children].forEach(c=>c.classList.remove('cur'));
+  const r=document.createElement('div');r.className='row cur';
+  const b=document.createElement('div');b.className='b';b.style.background=COL[kind];
+  const s=document.createElement('div');s.innerHTML=txt; r.appendChild(b);r.appendChild(s);rows.appendChild(r);
+  while(rows.children.length>9) rows.removeChild(rows.firstChild);
+}
+const cap=t=>el('cap').innerHTML=t;
+
+// core request (atomic decision at arrival)
+async function req(u, quiet=false){
+  const cid=u==='A'?'cA':'cB';
+  await hop(cid,'gw','req');
+  if(redisDown){
+    pulse('redis','deny');
+    await hop('gw','redis','deny'); await hop('gw','svc','ok');
+    M.req++;M.ok++;M.comp.push(performance.now());metric();
+    if(!quiet){ logRow('ok','User '+u+' → Redis timeout → <b>fail-open ALLOW</b>'); cap('<b>Fail-open.</b> Redis down, so the limiter allows traffic — availability over strict limiting.'); }
+    return;
+  }
+  await hop('gw','redis','req');
+  const allow = bucket[u]>=1;
+  if(allow){
+    bucket[u]-=1; drawBuckets(); pulse('redis','ok');
+    await hop('gw','svc','ok');
+    M.req++;M.ok++;M.comp.push(performance.now());metric();
+    if(!quiet) logRow('ok','User '+u+' <b>ALLOW</b> · token spent ('+Math.floor(bucket[u])+' left)');
+  }else{
+    pulse('redis','deny');
+    await hop('gw','rej','deny');
+    M.req++;M.deny++;M.comp.push(performance.now());metric();
+    if(!quiet) logRow('deny','User '+u+' <b>429</b> · bucket empty — refill 2/s');
+  }
+}
+
+async function burst(u,n){
+  cap('<b>Burst ×'+n+' from User '+u+'.</b> The full bucket ('+CAP+') absorbs the first ~'+CAP+', then the rest hit <b>429</b> until tokens refill.');
+  logRow('req','Burst: '+n+' rapid requests from User '+u+'…');
+  for(let i=0;i<n;i++) setTimeout(()=>req(u), i*(120/SPEED));
+  setTimeout(()=>cap('<b>See the split:</b> a burst is tolerated up to capacity, sustained excess is throttled. That is exactly what token-bucket is for.'), n*(120/SPEED)+900/SPEED);
+}
+
+let steadyT=null;
+function steady(u){
+  if(steadyT){clearInterval(steadyT);steadyT=null;cap('<b>Steady stopped.</b>');return;}
+  cap('<b>Steady 2 req/s from User '+u+'.</b> This matches the refill rate — so every request stays <b>ALLOWED</b> indefinitely. Sustainable traffic is never throttled.');
+  let k=0; steadyT=setInterval(()=>{ req(u); if(++k>=12){clearInterval(steadyT);steadyT=null;} }, 500/SPEED);
+}
+
+async function failOpen(){
+  redisDown=true; el('nd_redis').classList.add('down');
+  cap('<b>Redis is DOWN.</b> The limiter can\'t read buckets — it <b>fails open</b> and forwards everything. Log &amp; alert, restore fast.');
+  logRow('deny','Redis unreachable → limiter fail-open mode');
+  for(let i=0;i<5;i++) setTimeout(()=>req('A'), i*(260/SPEED));
+  setTimeout(()=>{ redisDown=false; el('nd_redis').classList.remove('down'); logRow('refill','Redis recovered → limiting resumes'); }, 2200/SPEED);
+}
+
+let autoTimer=null,autoI=0;
+function toggleAuto(){
+  const b=el('autoBtn');
+  if(autoTimer){clearInterval(autoTimer);autoTimer=null;b.textContent='▶ Auto demo';return;}
+  b.textContent='⏸ Auto demo (running)';
+  const seq=[()=>req('A'),()=>req('B'),()=>burst('A',20),()=>steady('B'),()=>failOpen()];
+  autoI=0; const step=()=>{ seq[autoI%seq.length](); autoI++; };
+  step(); autoTimer=setInterval(step, 5200/SPEED);
+}
+
+function resetAll(){
+  packets.forEach(p=>p.el.remove()); packets=[];
+  M={req:0,ok:0,deny:0,comp:[]}; metric(); el('m_qps').textContent='0';
+  bucket={A:CAP,B:CAP}; drawBuckets(); redisDown=false; el('nd_redis').classList.remove('down');
+  el('log').innerHTML=''; document.querySelectorAll('.nd').forEach(g=>g.classList.remove('on','ok','deny'));
+  if(steadyT){clearInterval(steadyT);steadyT=null;} if(autoTimer){clearInterval(autoTimer);autoTimer=null;el('autoBtn').textContent='▶ Auto demo';}
+  cap('<b>Reset.</b> Buckets full. Try a burst to see throttling kick in.');
+}
+metric();
+</script>
+</body></html>
