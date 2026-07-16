@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!-- ===================================================== -->
+<!-- PRIMARY SEO -->
+<!-- ===================================================== -->
+<title>WhatsApp System Design — Live Send-Message Simulator (Chat Server, Kafka, Redis, Presence) | Shivam Kachhadiya</title>
+
+<meta name="description"
+    content="Interactive WhatsApp system design simulator: trace a message from sender to recipient through DNS, load balancer, chat server, Redis presence cache, Kafka, database and push notifications. Click any component to inspect its role, or run offline, cache-miss, server-crash and DB-timeout failure scenarios live." />
+
+<meta name="keywords"
+    content="WhatsApp system design, chat application system design, messaging system design interview, real-time chat architecture, presence service design, Kafka message queue system design, WebSocket architecture, push notification system design, system design simulator, Shivam Kachhadiya, HLD simulator, FAANG system design interview" />
+
+<meta name="author" content="Shivam Kachhadiya" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+
+<link rel="canonical" href="https://shivamsys.in/blog/posts/whatsapp-system-design-sim.html" />
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/images/favicon.png">
+<meta name="theme-color" content="#00ffa2" />
+
+<!-- ===================================================== -->
+<!-- OPEN GRAPH / TWITTER -->
+<!-- ===================================================== -->
+<meta property="og:title" content="WhatsApp System Design — Live Send-Message Simulator" />
+<meta property="og:description" content="Trace a single WhatsApp message end-to-end — gateway, chat server, Redis presence, Kafka, database, push notification, and read receipts, all animated live." />
+<meta property="og:url" content="https://shivamsys.in/blog/posts/whatsapp-system-design-sim.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="ShivamSys" />
+<meta property="og:image" content="https://shivamsys.in/assets/images/profile.jpeg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="WhatsApp System Design — Live Send-Message Simulator" />
+<meta name="twitter:description" content="Interactive HLD simulator: chat server, Redis presence, Kafka, push notifications, delivery ticks — run it live." />
+<meta name="twitter:image" content="https://shivamsys.in/assets/images/profile.jpeg" />
+
+<!-- ===================================================== -->
+<!-- STRUCTURED DATA -->
+<!-- ===================================================== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "WhatsApp — Send Message Pipeline: Live System Design Simulator",
+  "description": "Interactive WhatsApp system design simulator covering DNS, load balancing, chat servers, Redis presence, Kafka, database persistence, push notifications and delivery/read receipts across five real-world scenarios.",
+  "author": { "@type": "Person", "name": "Shivam Kachhadiya", "url": "https://shivamsys.in/" },
+  "publisher": { "@type": "Person", "name": "Shivam Kachhadiya" },
+  "url": "https://shivamsys.in/blog/posts/whatsapp-system-design-sim.html",
+  "mainEntityOfPage": "https://shivamsys.in/blog/posts/whatsapp-system-design-sim.html",
+  "dateModified": "2026-07-16",
+  "keywords": "WhatsApp system design, chat system design, Kafka, Redis presence, WebSocket, push notifications, system design interview"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type":"ListItem","position":1,"name":"Home","item":"https://shivamsys.in/"},
+    {"@type":"ListItem","position":2,"name":"Blog","item":"https://shivamsys.in/blog/"},
+    {"@type":"ListItem","position":3,"name":"WhatsApp System Design Simulator","item":"https://shivamsys.in/blog/posts/whatsapp-system-design-sim.html"}
+  ]
+}
+</script>
+
+<link rel="preload" href="../css/blog.css" as="style">
+<link rel="stylesheet" href="../css/blog.css" />
+<script src="../js/blog-layout.js" defer></script>
+<script src="../js/cursor.js" defer></script>
+
+<style>
+  /* ===================================================== */
+  /* SIMULATOR THEME — retinted to match ShivamSys brand    */
+  /* (kept internal state semantics: success/cache/warn/err) */
+  /* ===================================================== */
+  :root{
+    --wa-bg:#0a0f14;
+    --wa-panel:#111820;
+    --wa-surface:#161e27;
+    --wa-surface2:#1c2731;
+    --wa-border:#1f2733;
+    --wa-border2:#2a3542;
+    --wa-text:#e6edf3;
+    --wa-muted:#9aa4b2;
+    --wa-faint:#5f6b78;
+    --wa-brand:#00ffa2;      /* was WhatsApp green, now ShivamSys accent */
+    --wa-teal:#0abf82;       /* secondary accent, derived from brand */
+    --wa-blue:#58a6ff;       /* read tick / cache read */
+    --wa-amber:#ffb02e;      /* retry / warn / offline */
+    --wa-red:#f85149;        /* failure */
+  }
+  *{box-sizing:border-box}
+  .wa-app{
+    max-width:1400px;margin:0 auto;padding:44px 20px 80px;
+    font-family: var(--font-sans);
+    color:var(--wa-text);
+  }
+
+  .wa-kicker{ font-family:var(--font-mono); font-size:11.5px; letter-spacing:1px; text-transform:uppercase; color:var(--accent); display:flex; align-items:center; gap:8px; margin-bottom:14px; }
+  .wa-kicker .dot{ width:6px;height:6px;border-radius:50%; background:var(--accent); box-shadow:0 0 8px var(--accent); }
+  .back-link{ display:inline-flex; align-items:center; gap:6px; color:var(--accent); text-decoration:none; font-size:13.5px; font-weight:600; margin-bottom:22px; }
+  .back-link:hover{ text-decoration:underline; }
+
+  /* ---------- Header ---------- */
+  .top{
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--wa-border);
+  }
+  .brand{display:flex;align-items:center;gap:11px;margin-right:auto}
+  .logo{
+    width:40px;height:40px;border-radius:11px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--wa-brand),var(--wa-teal));
+    box-shadow:0 6px 20px rgba(0,255,162,.28);font-size:20px;
+  }
+  .brand h1{font-size:17px;margin:0;letter-spacing:.2px;font-weight:800;color:var(--wa-text)}
+  .brand p{font-size:11.5px;margin:0;color:var(--wa-muted);font-family:var(--font-mono)}
+
+  .tickchip{
+    display:flex;align-items:center;gap:0;border:1px solid var(--wa-border2);
+    border-radius:999px;overflow:hidden;background:var(--wa-panel);
+  }
+  .tickchip .ts{
+    padding:6px 12px;font-size:11px;font-family:var(--font-mono);color:var(--wa-faint);
+    border-right:1px solid var(--wa-border);white-space:nowrap;transition:.25s;
+  }
+  .tickchip .ts:last-child{border-right:none}
+  .tickchip .ts.on{color:var(--wa-text);background:var(--wa-surface2)}
+  .tickchip .ts.sent.on{color:var(--wa-muted)}
+  .tickchip .ts.delivered.on{color:var(--wa-text)}
+  .tickchip .ts.read.on{color:var(--wa-blue)}
+  .tickchip .ts.failed.on{color:var(--wa-red);background:rgba(248,81,73,.12)}
+
+  /* ---------- Controls ---------- */
+  .controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  select,.btn{
+    font-family:var(--font-sans);color:var(--wa-text);background:var(--wa-surface);
+    border:1px solid var(--wa-border2);border-radius:9px;padding:9px 13px;cursor:pointer;
+    font-size:13px;transition:.15s;
+  }
+  select{padding-right:8px}
+  .btn:hover,select:hover{border-color:var(--wa-teal);background:var(--wa-surface2)}
+  .btn:active{transform:translateY(1px)}
+  .btn:disabled{opacity:.4;cursor:not-allowed}
+  .btn.primary{background:linear-gradient(135deg,var(--wa-brand),var(--wa-teal));border-color:transparent;color:#04150e;font-weight:700}
+  .btn.primary:hover{filter:brightness(1.06)}
+  .btn .i{font-size:14px}
+  .scenario-wrap{display:flex;align-items:center;gap:8px;margin-right:auto}
+  .scenario-wrap label{font-size:11.5px;color:var(--wa-muted);font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.5px}
+  .speed{display:flex;align-items:center;gap:8px}
+  .speed input{accent-color:var(--wa-brand);width:110px}
+  .speed .val{font-family:var(--font-mono);font-size:12px;color:var(--wa-teal);min-width:34px;text-align:right}
+
+  /* ---------- Layout ---------- */
+  .grid{display:grid;grid-template-columns:1fr 350px;gap:14px;align-items:start}
+  @media(max-width:980px){.grid{grid-template-columns:1fr}}
+
+  .wa-card{background:var(--wa-panel);border:1px solid var(--wa-border);border-radius:14px}
+  .wa-card .hd{
+    display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--wa-border);
+    font-size:11.5px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.6px;color:var(--wa-muted);
+  }
+  .wa-card .hd .dot{width:8px;height:8px;border-radius:50%;background:var(--wa-brand);box-shadow:0 0 8px var(--wa-brand)}
+
+  /* ---------- Stage ---------- */
+  .stage{position:relative;overflow:hidden;background:
+     linear-gradient(var(--wa-surface) 1px,transparent 1px) 0 0/28px 28px,
+     linear-gradient(90deg,var(--wa-surface) 1px,transparent 1px) 0 0/28px 28px,
+     var(--wa-panel);
+     border-radius:0 0 14px 14px;}
+  .canvas{position:relative;width:1160px;height:600px;transform-origin:top left}
+  svg.edges{position:absolute;inset:0;width:1160px;height:600px;pointer-events:none}
+  .edge{stroke:var(--wa-border2);stroke-width:2;fill:none}
+  .edge.dash{stroke-dasharray:5 7;opacity:.6}
+  .edge.live{stroke:var(--wa-teal);stroke-width:3;opacity:1;filter:drop-shadow(0 0 5px rgba(10,191,130,.6))}
+
+  .node{
+    position:absolute;width:132px;transform:translate(-50%,-50%);
+    background:var(--wa-surface);border:1.5px solid var(--wa-border2);border-radius:13px;
+    padding:11px 10px 10px;cursor:pointer;transition:.18s;text-align:center;user-select:none;
+  }
+  .node:hover{border-color:var(--wa-teal);transform:translate(-50%,-50%) translateY(-2px)}
+  .node .ico{font-size:22px;line-height:1}
+  .node .nm{font-size:12.5px;font-weight:650;margin-top:4px;color:var(--wa-text)}
+  .node .sub{font-size:10px;color:var(--wa-muted);font-family:var(--font-mono);margin-top:1px}
+  .node .stat{
+    position:absolute;top:8px;right:8px;width:9px;height:9px;border-radius:50%;
+    background:var(--wa-faint);transition:.2s;
+  }
+  .node.active{border-color:var(--wa-teal);box-shadow:0 0 0 3px rgba(10,191,130,.16)}
+  .node.ok  .stat{background:var(--wa-brand);box-shadow:0 0 9px var(--wa-brand)}
+  .node.busy .stat{background:var(--wa-amber);box-shadow:0 0 9px var(--wa-amber);animation:blink .6s infinite}
+  .node.fail{border-color:var(--wa-red);animation:shake .35s}
+  .node.fail .stat{background:var(--wa-red);box-shadow:0 0 9px var(--wa-red)}
+  .node.down{opacity:.42;filter:grayscale(.6)}
+  .node.sel{border-color:var(--wa-blue);box-shadow:0 0 0 3px rgba(88,166,255,.22)}
+  @keyframes blink{50%{opacity:.35}}
+  @keyframes shake{25%{transform:translate(-50%,-50%) translateX(-4px)}75%{transform:translate(-50%,-50%) translateX(4px)}}
+
+  .packet{
+    position:absolute;transform:translate(-50%,-50%);z-index:5;pointer-events:none;
+    display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;
+    font-size:11px;font-family:var(--font-mono);white-space:nowrap;font-weight:600;
+    background:var(--wa-teal);color:#04150e;box-shadow:0 4px 16px rgba(0,0,0,.5);opacity:0;
+  }
+  .packet.success{background:var(--wa-brand)}
+  .packet.cache{background:var(--wa-blue)}
+  .packet.warn{background:var(--wa-amber)}
+  .packet.error{background:var(--wa-red);color:#fff}
+  .packet.retry{background:var(--wa-amber);color:#04150e}
+  .packet .pi{font-size:12px}
+
+  .caption{
+    position:absolute;left:0;right:0;bottom:0;padding:12px 16px;
+    background:linear-gradient(transparent,rgba(10,15,20,.94) 40%);
+    display:flex;align-items:flex-start;gap:12px;
+  }
+  .caption .num{
+    font-family:var(--font-mono);font-size:11px;color:#04150e;background:var(--wa-teal);
+    padding:3px 8px;border-radius:6px;font-weight:700;white-space:nowrap;margin-top:1px;
+  }
+  .caption .txt{font-size:13px;color:var(--wa-text)}
+  .caption .txt b{color:var(--wa-brand)}
+
+  /* ---------- Console ---------- */
+  .console{margin-top:14px}
+  .console .hd .clr{margin-left:auto;font-size:10px;cursor:pointer;color:var(--wa-faint)}
+  .console .hd .clr:hover{color:var(--wa-red)}
+  .logbox{height:190px;overflow-y:auto;padding:10px 14px;font-family:var(--font-mono);font-size:12px}
+  .logbox::-webkit-scrollbar{width:8px}
+  .logbox::-webkit-scrollbar-thumb{background:var(--wa-border2);border-radius:8px}
+  .logline{display:flex;gap:10px;padding:2.5px 0;opacity:0;animation:fin .25s forwards}
+  @keyframes fin{to{opacity:1}}
+  .logline .t{color:var(--wa-faint);white-space:nowrap}
+  .logline .src{color:var(--wa-teal);min-width:118px;white-space:nowrap}
+  .logline .ar{color:var(--wa-faint)}
+  .logline .m{color:var(--wa-text)}
+  .logline.success .m{color:var(--wa-brand)}
+  .logline.cache .m{color:var(--wa-blue)}
+  .logline.warn .m{color:var(--wa-amber)}
+  .logline.error .m{color:var(--wa-red)}
+  .logline.retry .m{color:var(--wa-amber)}
+  .logline.error .src,.logline.warn .src{color:var(--wa-amber)}
+
+  /* ---------- Right column ---------- */
+  .inspector .body{padding:14px}
+  .hint{color:var(--wa-muted);font-size:12.5px;text-align:center;padding:26px 12px}
+  .hint .big{font-size:26px;display:block;margin-bottom:8px}
+  .insp-head{display:flex;align-items:center;gap:11px;margin-bottom:12px}
+  .insp-head .ico{font-size:26px}
+  .insp-head .nm{font-size:15px;font-weight:700;color:var(--wa-text)}
+  .insp-head .tag{font-size:10.5px;font-family:var(--font-mono);color:var(--wa-teal);text-transform:uppercase;letter-spacing:.5px}
+  .insp-sec{margin-bottom:13px}
+  .insp-sec h4{font-size:10.5px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.6px;color:var(--wa-muted);margin:0 0 6px}
+  .insp-sec p{margin:0;font-size:13px;color:var(--wa-text)}
+  .insp-sec ul{margin:0;padding-left:17px}
+  .insp-sec li{font-size:12.5px;margin-bottom:3px;color:var(--wa-text)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{font-size:11px;font-family:var(--font-mono);background:var(--wa-surface2);border:1px solid var(--wa-border2);border-radius:6px;padding:3px 8px;color:var(--wa-muted)}
+  .back{font-size:12px;color:var(--wa-blue);cursor:pointer;background:none;border:none;padding:0;margin-bottom:10px}
+  .back:hover{text-decoration:underline}
+
+  /* ---------- Timeline ---------- */
+  .timeline{margin-top:14px}
+  .tl-body{max-height:340px;overflow-y:auto;padding:6px 8px}
+  .tl-body::-webkit-scrollbar{width:8px}
+  .tl-body::-webkit-scrollbar-thumb{background:var(--wa-border2);border-radius:8px}
+  .tl-item{
+    display:flex;gap:10px;padding:7px 8px;border-radius:8px;cursor:pointer;transition:.12s;
+    border-left:2px solid transparent;
+  }
+  .tl-item:hover{background:var(--wa-surface)}
+  .tl-item .idx{
+    font-family:var(--font-mono);font-size:10px;color:var(--wa-faint);min-width:20px;
+    padding-top:2px;text-align:right;
+  }
+  .tl-item .lbl{font-size:12px;color:var(--wa-muted)}
+  .tl-item.done .lbl{color:var(--wa-text)}
+  .tl-item.done .idx{color:var(--wa-teal)}
+  .tl-item.cur{background:var(--wa-surface2);border-left-color:var(--wa-brand)}
+  .tl-item.cur .lbl{color:var(--wa-brand);font-weight:600}
+  .tl-item .kind{
+    width:7px;height:7px;border-radius:50%;margin-top:5px;flex:none;background:var(--wa-faint)
+  }
+  .tl-item .kind.success{background:var(--wa-brand)}
+  .tl-item .kind.cache{background:var(--wa-blue)}
+  .tl-item .kind.warn{background:var(--wa-amber)}
+  .tl-item .kind.error{background:var(--wa-red)}
+  .tl-item .kind.retry{background:var(--wa-amber)}
+  .tl-item .kind.info{background:var(--wa-teal)}
+
+  .legend{display:flex;flex-wrap:wrap;gap:10px;padding:10px 14px;border-top:1px solid var(--wa-border);font-size:11px;color:var(--wa-muted)}
+  .legend span{display:flex;align-items:center;gap:5px}
+  .legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+</style>
+</head>
+<body>
+
+<main id="main-content">
+<div class="wa-app">
+  <a class="back-link" href="../index.html">&larr; Back to Blog</a>
+  <div class="wa-kicker"><span class="dot"></span>Live System Design Simulator</div>
+
+  <div class="top">
+    <div class="brand">
+      <div class="logo">💬</div>
+      <div>
+        <h1>WhatsApp — Send Message Pipeline</h1>
+        <p>system-design simulator · networking · queues · delivery</p>
+      </div>
+    </div>
+    <div class="tickchip" id="tickchip">
+      <div class="ts composing on">◷ composing</div>
+      <div class="ts sent">✓ sent</div>
+      <div class="ts delivered">✓✓ delivered</div>
+      <div class="ts read">✓✓ read</div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="scenario-wrap">
+      <label>scenario</label>
+      <select id="scenario">
+        <option value="happy">Recipient online — happy path</option>
+        <option value="offline">Recipient offline — push notification</option>
+        <option value="cachemiss">Redis cache miss — cold session</option>
+        <option value="serverfail">Chat server crash — failover + retry</option>
+        <option value="dbfail">DB write timeout — retry with backoff</option>
+      </select>
+    </div>
+    <button class="btn" id="prevBtn"><span class="i">⏮</span> Prev</button>
+    <button class="btn primary" id="playBtn"><span class="i">▶</span> Play</button>
+    <button class="btn" id="nextBtn">Next <span class="i">⏭</span></button>
+    <button class="btn" id="restartBtn"><span class="i">↻</span> Restart</button>
+    <div class="speed">
+      <span>Speed</span>
+      <input type="range" id="speed" min="0.5" max="4" step="0.5" value="1">
+      <span class="val" id="speedVal">1×</span>
+    </div>
+  </div>
+
+  <div class="grid">
+    <!-- LEFT -->
+    <div>
+      <div class="wa-card stage-card">
+        <div class="hd"><span class="dot"></span> live topology <span id="scenTitle" style="margin-left:auto;color:var(--wa-faint)"></span></div>
+        <div class="stage" id="stageWrap">
+          <div class="canvas" id="canvas">
+            <svg class="edges" id="edges" viewBox="0 0 1160 600"></svg>
+            <!-- nodes injected -->
+            <div class="packet" id="packet"></div>
+            <div class="caption" id="caption">
+              <span class="num">0 / 0</span>
+              <span class="txt">Press <b>Play</b> to walk through the request flow. Click any component to inspect it.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wa-card console">
+        <div class="hd"><span class="dot" style="background:var(--wa-blue);box-shadow:0 0 8px var(--wa-blue)"></span> server console
+          <span class="clr" id="clrLog">clear</span></div>
+        <div class="logbox" id="logbox"></div>
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div>
+      <div class="wa-card inspector">
+        <div class="hd">🔍 component inspector</div>
+        <div class="body" id="inspBody">
+          <div class="hint"><span class="big">👆</span>Click any component in the topology to see what it does, its responsibilities, tech stack, and real-world examples.</div>
+        </div>
+      </div>
+
+      <div class="wa-card timeline">
+        <div class="hd">🕑 event timeline</div>
+        <div class="tl-body" id="tlBody"></div>
+        <div class="legend">
+          <span><i style="background:var(--wa-teal)"></i>info</span>
+          <span><i style="background:var(--wa-brand)"></i>success</span>
+          <span><i style="background:var(--wa-blue)"></i>cache read</span>
+          <span><i style="background:var(--wa-amber)"></i>retry/warn</span>
+          <span><i style="background:var(--wa-red)"></i>failure</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section style="margin-top:32px; color:var(--text-muted); font-size:14.5px; line-height:1.75;">
+    <h2 style="color:var(--text); font-size:1.4rem; margin-bottom:14px;">Why this design works</h2>
+    <p style="margin-bottom:12px;">A messaging pipeline like WhatsApp's is built around one core idea: the sender should never wait on the recipient. A <strong style="color:var(--accent)">chat server</strong> accepts the message over a persistent WebSocket, persists it durably, and ACKs the sender immediately — everything downstream (finding the recipient, delivering it, retrying if needed) happens asynchronously via <strong style="color:var(--accent)">Kafka</strong>.</p>
+    <p>A <strong style="color:var(--accent)">Redis</strong> presence cache answers "is this user online, and on which server?" in sub-millisecond time, so the notification service can decide instantly between a live-socket delivery or a push notification through APNs/FCM. When a chat server crashes mid-write, the client detects the dropped socket, reconnects through the load balancer to a healthy node, and safely retries with the same message ID — the database dedupes on that ID, so the message is never delivered twice. Click any node above to see its exact responsibilities and the real systems that play that role in production.</p>
+  </section>
+</div>
+</main>
+
+<script>
+"use strict";
+
+/* ============ NODES ============ */
+const NODES = {
+  client:{ x:90,  y:300, ico:"📱", nm:"Client", sub:"sender app",
+    tag:"edge device",
+    purpose:"The WhatsApp app on the sender's phone — where the message is born, encrypted, and where the ticks (✓ / ✓✓ / blue) show up.",
+    resp:["Encrypt message end-to-end before it leaves the phone","Hold one persistent WebSocket to a chat server","Retry / reconnect automatically on network drops","Render sent, delivered & read receipts"],
+    tech:["Signal Protocol (E2E)","WebSocket","Protobuf","Local SQLite"],
+    ex:["WhatsApp iOS / Android","WhatsApp Web / Desktop"] },
+
+  dns:{ x:300, y:130, ico:"🧭", nm:"DNS", sub:"chat.whatsapp.net",
+    tag:"name resolution",
+    purpose:"Translates the human domain into the IP of the nearest edge — before any message can flow, the client must find a server.",
+    resp:["GeoDNS: answer with the closest PoP / region","Low TTL so failover is fast","Health-aware answers (skip dead regions)","Anycast so one IP maps to many locations"],
+    tech:["Anycast DNS","GeoDNS","EDNS Client Subnet","Route 53 / NS1"],
+    ex:["AWS Route 53","Cloudflare DNS","Google Cloud DNS"] },
+
+  lb:{ x:300, y:470, ico:"⚖️", nm:"Load Balancer", sub:"L4/L7",
+    tag:"traffic spread",
+    purpose:"Spreads millions of connections across a fleet of stateless chat servers. No single box holds everyone.",
+    resp:["Terminate TLS at the edge","Pick the least-loaded chat server","Health-check the fleet, drop dead nodes","Keep a WebSocket pinned to one server"],
+    tech:["L4/L7 LB","IPVS / Maglev","Envoy / HAProxy","Consistent hashing"],
+    ex:["AWS ELB / NLB","Nginx","Envoy","Google Maglev"] },
+
+  chat:{ x:510, y:300, ico:"💬", nm:"Chat Server", sub:"session hub",
+    tag:"connection state",
+    purpose:"The hub that owns your live WebSocket and orchestrates the whole write path: receive → persist → publish → ACK.",
+    resp:["Hold user sessions & live sockets","Receive inbound messages, forward to recipients","Write to the DB, publish events to Kafka","Send the ✓ ACK back to the sender"],
+    tech:["Erlang / Elixir (WhatsApp really uses Erlang!)","WebSocket","Actor model / gen_server"],
+    ex:["WhatsApp ejabberd-derived servers","Discord Elixir gateways"] },
+
+  redis:{ x:720, y:120, ico:"⚡", nm:"Redis", sub:"in-memory",
+    tag:"hot cache",
+    purpose:"The in-memory fast lane that answers 'is user B online, and on which server?' in under a millisecond.",
+    resp:["Store session → server mapping & presence","Rate-limit counters, hot recent data","Sub-millisecond reads to avoid DB hits","Expire stale sessions via TTL keys"],
+    tech:["Redis","Hashes + TTL","Pub/Sub","Redis Cluster"],
+    ex:["Redis","KeyDB","Dragonfly"] },
+
+  kafka:{ x:720, y:300, ico:"🌊", nm:"Kafka", sub:"event log",
+    tag:"async backbone",
+    purpose:"The durable event backbone that decouples 'message received' from 'message delivered' so the sender never waits on downstream work.",
+    resp:["Buffer message events durably","Guarantee ordering per partition","Fan out to many consumers (notif, analytics…)","Absorb spikes so nothing is lost"],
+    tech:["Apache Kafka","Partitions + offsets","Consumer groups","Replication"],
+    ex:["Apache Kafka","AWS MSK","Redpanda","Pulsar"] },
+
+  db:{ x:720, y:480, ico:"🗄️", nm:"Database", sub:"source of truth",
+    tag:"durable store",
+    purpose:"The durable source of truth — the message survives even if every server restarts at once.",
+    resp:["Persist messages & delivery state","Serve message history on reconnect/sync","Shard by user for horizontal scale","Replicate for availability & quorum writes"],
+    tech:["Cassandra / ScyllaDB","Sharding","Quorum writes","Replication"],
+    ex:["Cassandra","ScyllaDB","DynamoDB","Sharded MySQL"] },
+
+  notif:{ x:930, y:300, ico:"🔔", nm:"Notification Svc", sub:"delivery brain",
+    tag:"consumer",
+    purpose:"Consumes Kafka events and decides HOW to reach the recipient: live socket if online, push notification if offline.",
+    resp:["Consume message events from Kafka","Check recipient presence (Redis)","Deliver via chat server if online","Hand off to APNs / FCM if offline"],
+    tech:["Kafka consumer","APNs (Apple)","FCM (Google)","Presence lookups"],
+    ex:["APNs","FCM","WhatsApp notif pipeline"] },
+
+  recipient:{ x:1070, y:300, ico:"📲", nm:"Recipient", sub:"receiver app",
+    tag:"edge device",
+    purpose:"The receiver's device — the final destination. Decrypts the message and sends back delivery (✓✓) and read (blue) receipts.",
+    resp:["Receive over its own persistent WebSocket","Decrypt the E2E ciphertext","Ack delivery (✓✓) and read (blue ✓✓)","Sync any messages missed while offline"],
+    tech:["Same client stack","Offline queue sync","Signal Protocol"],
+    ex:["Recipient's WhatsApp app","WhatsApp Web"] },
+};
+
+const EDGES = [
+  ["client","dns"],["client","lb"],["lb","chat"],["client","chat"],
+  ["chat","redis"],["chat","kafka"],["chat","db"],
+  ["kafka","notif"],["notif","recipient"],
+  ["chat","notif","dash"],["recipient","chat","dash"]
+];
+
+/* ============ SCENARIOS ============
+   step = {from,to,label,pi(icon),type,src,log,tick?,down?,up?}  */
+const T = {info:"info",ok:"success",cache:"cache",warn:"warn",err:"error",retry:"retry"};
+
+const SCEN = {
+  happy:{ title:"recipient is online", steps:[
+    {from:"client",to:"dns",label:"resolve chat.whatsapp.net",pi:"?",type:T.info,src:"client",log:"DNS query → chat.whatsapp.net"},
+    {from:"dns",to:"client",label:"A → 31.13.x.x (nearest PoP)",pi:"✓",type:T.ok,src:"dns",log:"GeoDNS resolved to nearest edge, TTL=30s"},
+    {from:"client",to:"lb",label:"TLS 1.3 + WS handshake",pi:"🔒",type:T.info,src:"client",log:"TLS 1.3 handshake, ALPN=websocket"},
+    {from:"lb",to:"chat",label:"route → least-loaded",pi:"→",type:T.ok,src:"load-balancer",log:"Routed to chat-server-07 (least connections)"},
+    {from:"chat",to:"client",label:"WebSocket connected",pi:"⚡",type:T.ok,src:"chat-server-07",log:"WebSocket connected, session bound to chat-server-07"},
+    {from:"client",to:"chat",label:"SEND 'Hey!' (E2E)",pi:"✉",type:T.info,src:"client",log:"Inbound MESSAGE frame msgId=Ax92, E2E ciphertext",tick:"composing"},
+    {from:"chat",to:"redis",label:"presence lookup",pi:"?",type:T.cache,src:"chat-server-07",log:"Redis GET session:userB → ONLINE @ chat-server-12  (cache hit)"},
+    {from:"chat",to:"db",label:"persist message",pi:"💾",type:T.ok,src:"chat-server-07",log:"DB INSERT messages(msgId=Ax92) → committed (quorum)"},
+    {from:"chat",to:"kafka",label:"publish message.sent",pi:"🌊",type:T.ok,src:"chat-server-07",log:"Kafka produce topic=messages p=3 offset=88123"},
+    {from:"chat",to:"client",label:"ACK ✓ sent",pi:"✓",type:T.ok,src:"chat-server-07",log:"Server ACK → sender shows single tick ✓",tick:"sent"},
+    {from:"kafka",to:"notif",label:"consume event",pi:"📥",type:T.info,src:"notif-svc",log:"Notif service consumed offset 88123"},
+    {from:"notif",to:"recipient",label:"deliver via live socket",pi:"📤",type:T.ok,src:"notif-svc",log:"userB online → delivered to live socket on chat-server-12"},
+    {from:"recipient",to:"chat",label:"delivery receipt",pi:"✓✓",type:T.ok,src:"recipient",log:"Delivery receipt → sender shows double tick ✓✓",tick:"delivered"},
+    {from:"recipient",to:"chat",label:"read receipt (blue)",pi:"✓✓",type:T.ok,src:"recipient",log:"userB opened chat → read receipt → blue ticks ✓✓",tick:"read"},
+  ]},
+
+  offline:{ title:"recipient is offline → push", steps:[
+    {from:"client",to:"chat",label:"SEND 'Hey!' (E2E)",pi:"✉",type:T.info,src:"client",log:"Inbound MESSAGE frame msgId=Bz11 over existing WS",tick:"composing"},
+    {from:"chat",to:"redis",label:"presence lookup",pi:"?",type:T.warn,src:"chat-server-07",log:"Redis GET session:userB → OFFLINE  (no live socket)"},
+    {from:"chat",to:"db",label:"persist + pending flag",pi:"💾",type:T.ok,src:"chat-server-07",log:"DB INSERT messages(msgId=Bz11) status=PENDING_DELIVERY"},
+    {from:"chat",to:"kafka",label:"publish message.sent",pi:"🌊",type:T.ok,src:"chat-server-07",log:"Kafka produce topic=messages p=3 offset=88124"},
+    {from:"chat",to:"client",label:"ACK ✓ sent",pi:"✓",type:T.ok,src:"chat-server-07",log:"Server ACK → single tick ✓ (delivered stays pending)",tick:"sent"},
+    {from:"kafka",to:"notif",label:"consume event",pi:"📥",type:T.info,src:"notif-svc",log:"Notif service consumed offset 88124"},
+    {from:"notif",to:"redis",label:"re-check presence",pi:"?",type:T.warn,src:"notif-svc",log:"Presence still OFFLINE → route to push provider"},
+    {from:"notif",to:"recipient",label:"push via APNs/FCM",pi:"🔔",type:T.info,src:"notif-svc",log:"Enqueued push notification via FCM (recipient device woken)"},
+    {from:"recipient",to:"lb",label:"app opens → reconnect",pi:"⚡",type:T.info,src:"recipient",log:"userB opens app → WS reconnect via LB → chat-server-19"},
+    {from:"chat",to:"recipient",label:"deliver queued msg",pi:"📤",type:T.ok,src:"chat-server-19",log:"Sync pending: msgId=Bz11 delivered on reconnect"},
+    {from:"recipient",to:"chat",label:"delivery receipt",pi:"✓✓",type:T.ok,src:"recipient",log:"Delivery receipt → double tick ✓✓ (finally delivered)",tick:"delivered"},
+  ]},
+
+  cachemiss:{ title:"cold session — Redis miss", steps:[
+    {from:"client",to:"chat",label:"SEND 'Hey!' (E2E)",pi:"✉",type:T.info,src:"client",log:"Inbound MESSAGE frame msgId=Cq77",tick:"composing"},
+    {from:"chat",to:"redis",label:"presence lookup",pi:"?",type:T.warn,src:"chat-server-07",log:"Redis GET session:userB → (nil)  CACHE MISS"},
+    {from:"chat",to:"db",label:"fallback: read presence",pi:"🔎",type:T.info,src:"chat-server-07",log:"Fallback DB query presence(userB) → ONLINE @ chat-server-12"},
+    {from:"chat",to:"redis",label:"repopulate cache",pi:"↺",type:T.cache,src:"chat-server-07",log:"Redis SET session:userB EX=300  (cache warmed)"},
+    {from:"chat",to:"db",label:"persist message",pi:"💾",type:T.ok,src:"chat-server-07",log:"DB INSERT messages(msgId=Cq77) → committed"},
+    {from:"chat",to:"kafka",label:"publish message.sent",pi:"🌊",type:T.ok,src:"chat-server-07",log:"Kafka produce offset 88125"},
+    {from:"chat",to:"client",label:"ACK ✓ sent",pi:"✓",type:T.ok,src:"chat-server-07",log:"Server ACK → single tick ✓",tick:"sent"},
+    {from:"kafka",to:"notif",label:"consume event",pi:"📥",type:T.info,src:"notif-svc",log:"Notif service consumed offset 88125"},
+    {from:"notif",to:"recipient",label:"deliver via socket",pi:"📤",type:T.ok,src:"notif-svc",log:"Delivered to userB live socket"},
+    {from:"recipient",to:"chat",label:"delivery receipt",pi:"✓✓",type:T.ok,src:"recipient",log:"Delivery receipt → double tick ✓✓",tick:"delivered"},
+  ]},
+
+  serverfail:{ title:"chat server crash → failover", steps:[
+    {from:"client",to:"chat",label:"SEND 'Hey!' (E2E)",pi:"✉",type:T.info,src:"client",log:"Inbound MESSAGE frame msgId=Dk44 on chat-server-07",tick:"composing"},
+    {from:"chat",to:"db",label:"persist message",pi:"💾",type:T.err,src:"chat-server-07",down:"chat",log:"⚠ chat-server-07 CRASHED mid-write — process died"},
+    {from:"chat",to:"client",label:"socket dropped",pi:"✕",type:T.err,src:"client",log:"WebSocket closed unexpectedly (code 1006) — connection lost"},
+    {from:"client",to:"lb",label:"auto-reconnect",pi:"↻",type:T.retry,src:"client",up:"chat",log:"Client backoff-reconnect → LB health-checks fleet"},
+    {from:"lb",to:"chat",label:"route → healthy node",pi:"→",type:T.ok,src:"load-balancer",log:"chat-server-07 marked DOWN → routed to chat-server-09"},
+    {from:"chat",to:"client",label:"WS re-established",pi:"⚡",type:T.ok,src:"chat-server-09",log:"WebSocket re-connected, session rebound to chat-server-09"},
+    {from:"client",to:"chat",label:"RETRY send (same msgId)",pi:"↻",type:T.retry,src:"client",log:"Client resends msgId=Dk44 — idempotent, no duplicate"},
+    {from:"chat",to:"db",label:"persist (idempotent)",pi:"💾",type:T.ok,src:"chat-server-09",log:"DB INSERT msgId=Dk44 → committed (dedup on msgId)"},
+    {from:"chat",to:"kafka",label:"publish message.sent",pi:"🌊",type:T.ok,src:"chat-server-09",log:"Kafka produce offset 88126 — recovered"},
+    {from:"chat",to:"client",label:"ACK ✓ sent",pi:"✓",type:T.ok,src:"chat-server-09",log:"Server ACK → single tick ✓ (recovery complete)",tick:"sent"},
+    {from:"notif",to:"recipient",label:"deliver via socket",pi:"📤",type:T.ok,src:"notif-svc",log:"Delivered to userB live socket ✓✓",tick:"delivered"},
+  ]},
+
+  dbfail:{ title:"DB write timeout → retry", steps:[
+    {from:"client",to:"chat",label:"SEND 'Hey!' (E2E)",pi:"✉",type:T.info,src:"client",log:"Inbound MESSAGE frame msgId=Ep88",tick:"composing"},
+    {from:"chat",to:"redis",label:"presence lookup",pi:"?",type:T.cache,src:"chat-server-07",log:"Redis GET session:userB → ONLINE (cache hit)"},
+    {from:"chat",to:"db",label:"persist message",pi:"💾",type:T.err,src:"chat-server-07",log:"⚠ DB write TIMEOUT after 2000ms — primary replica unresponsive"},
+    {from:"chat",to:"db",label:"retry #1 (backoff 200ms)",pi:"↻",type:T.retry,src:"chat-server-07",log:"Retry #1 with jittered backoff (200ms) → still timing out"},
+    {from:"chat",to:"db",label:"retry #2 (backoff 800ms)",pi:"↻",type:T.retry,src:"chat-server-07",log:"Retry #2 (800ms) — coordinator promotes healthy replica"},
+    {from:"chat",to:"db",label:"write to new primary",pi:"💾",type:T.ok,src:"chat-server-07",log:"DB INSERT msgId=Ep88 → committed on promoted replica ✓"},
+    {from:"chat",to:"kafka",label:"publish message.sent",pi:"🌊",type:T.ok,src:"chat-server-07",log:"Kafka produce offset 88127"},
+    {from:"chat",to:"client",label:"ACK ✓ sent",pi:"✓",type:T.ok,src:"chat-server-07",log:"Server ACK → single tick ✓ (recovered after 2 retries)",tick:"sent"},
+    {from:"notif",to:"recipient",label:"deliver via socket",pi:"📤",type:T.ok,src:"notif-svc",log:"Delivered to userB live socket ✓✓",tick:"delivered"},
+  ]},
+};
+
+/* ============ STATE ============ */
+const state = { scen:"happy", i:-1, playing:false, speed:1, sel:null, animToken:0 };
+let scale=1;
+
+/* ============ DOM ============ */
+const $=id=>document.getElementById(id);
+const canvas=$("canvas"), edgesSvg=$("edges"), packet=$("packet");
+const caption=$("caption"), logbox=$("logbox"), tlBody=$("tlBody");
+const inspBody=$("inspBody"), tickchip=$("tickchip"), stageWrap=$("stageWrap");
+
+/* ---- build nodes + edges ---- */
+function buildTopology(){
+  // edges
+  let e="";
+  EDGES.forEach(([a,b,d])=>{
+    const A=NODES[a],B=NODES[b];
+    e+=`<line class="edge ${d?'dash':''}" id="edge-${a}-${b}" x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}"></line>`;
+  });
+  edgesSvg.innerHTML=e;
+  // nodes
+  Object.entries(NODES).forEach(([id,n])=>{
+    const el=document.createElement("div");
+    el.className="node"; el.id="node-"+id;
+    el.style.left=n.x+"px"; el.style.top=n.y+"px";
+    el.innerHTML=`<div class="stat"></div><div class="ico">${n.ico}</div><div class="nm">${n.nm}</div><div class="sub">${n.sub}</div>`;
+    el.onclick=()=>selectNode(id);
+    canvas.appendChild(el);
+  });
+}
+
+/* ---- responsive scaling ---- */
+function fit(){
+  const w=stageWrap.clientWidth;
+  scale=Math.min(1, w/1160);
+  canvas.style.transform=`scale(${scale})`;
+  stageWrap.style.height=(600*scale)+"px";
+}
+
+/* ---- inspector ---- */
+function selectNode(id){
+  state.sel=id;
+  document.querySelectorAll(".node").forEach(n=>n.classList.remove("sel"));
+  $("node-"+id).classList.add("sel");
+  const n=NODES[id];
+  inspBody.innerHTML=`
+    <button class="back" id="backBtn">← back to overview</button>
+    <div class="insp-head"><div class="ico">${n.ico}</div>
+      <div><div class="nm">${n.nm}</div><div class="tag">${n.tag}</div></div></div>
+    <div class="insp-sec"><h4>what it does</h4><p>${n.purpose}</p></div>
+    <div class="insp-sec"><h4>responsibilities</h4><ul>${n.resp.map(r=>`<li>${r}</li>`).join("")}</ul></div>
+    <div class="insp-sec"><h4>tech used</h4><div class="chips">${n.tech.map(t=>`<span class="chip">${t}</span>`).join("")}</div></div>
+    <div class="insp-sec"><h4>real-world examples</h4><div class="chips">${n.ex.map(t=>`<span class="chip">${t}</span>`).join("")}</div></div>`;
+  $("backBtn").onclick=clearSelect;
+}
+function clearSelect(){
+  state.sel=null;
+  document.querySelectorAll(".node").forEach(n=>n.classList.remove("sel"));
+  inspBody.innerHTML=`<div class="hint"><span class="big">👆</span>Click any component in the topology to see what it does, its responsibilities, tech stack, and real-world examples.</div>`;
+}
+
+/* ---- timeline ---- */
+function buildTimeline(){
+  const steps=SCEN[state.scen].steps;
+  tlBody.innerHTML=steps.map((s,idx)=>`
+    <div class="tl-item" data-i="${idx}" id="tl-${idx}">
+      <span class="idx">${String(idx+1).padStart(2,"0")}</span>
+      <span class="kind ${s.type}"></span>
+      <span class="lbl">${s.label}</span>
+    </div>`).join("");
+  tlBody.querySelectorAll(".tl-item").forEach(el=>{
+    el.onclick=()=>{ pause(); jumpTo(+el.dataset.i); };
+  });
+}
+function paintTimeline(){
+  const items=tlBody.querySelectorAll(".tl-item");
+  items.forEach((el,idx)=>{
+    el.classList.toggle("done", idx<=state.i);
+    el.classList.toggle("cur", idx===state.i);
+  });
+  const cur=tlBody.querySelector(".tl-item.cur");
+  if(cur) cur.scrollIntoView({block:"nearest",behavior:"smooth"});
+}
+
+/* ---- ticks ---- */
+const TICK_ORDER={composing:0,sent:1,delivered:2,read:3};
+function paintTicks(){
+  const steps=SCEN[state.scen].steps;
+  let cur="composing";
+  for(let k=0;k<=state.i;k++){ if(steps[k]&&steps[k].tick) cur=steps[k].tick; }
+  tickchip.querySelectorAll(".ts").forEach(t=>t.classList.remove("on"));
+  const order=TICK_ORDER[cur]??0;
+  ["composing","sent","delivered","read"].forEach((name,idx)=>{
+    if(idx<=order){ const el=tickchip.querySelector(".ts."+name); if(el) el.classList.add("on"); }
+  });
+}
+
+/* ---- console ---- */
+function ts(idx){
+  const base=12*3600+4*60+30; const t=base+idx*1; // fake clock
+  const h=String(Math.floor(t/3600)%24).padStart(2,"0");
+  const m=String(Math.floor(t/60)%60).padStart(2,"0");
+  const s=String(t%60).padStart(2,"0");
+  const ms=String((idx*137)%1000).padStart(3,"0");
+  return `${h}:${m}:${s}.${ms}`;
+}
+function rebuildLog(){
+  const steps=SCEN[state.scen].steps;
+  let html="";
+  for(let k=0;k<=state.i;k++){
+    const s=steps[k];
+    html+=`<div class="logline ${s.type}"><span class="t">${ts(k)}</span><span class="src">${s.src}</span><span class="ar">▸</span><span class="m">${s.log}</span></div>`;
+  }
+  logbox.innerHTML=html;
+  logbox.scrollTop=logbox.scrollHeight;
+}
+
+/* ---- node status ---- */
+function clearNodeStates(){
+  document.querySelectorAll(".node").forEach(n=>n.classList.remove("active","ok","busy","fail","down"));
+}
+function applyDowns(){
+  // recompute which nodes are 'down' up to current step
+  const steps=SCEN[state.scen].steps; const down=new Set();
+  for(let k=0;k<=state.i;k++){
+    const s=steps[k];
+    if(s.down) down.add(s.down);
+    if(s.up)  down.delete(s.up);
+  }
+  down.forEach(id=>$("node-"+id)?.classList.add("down"));
+}
+
+/* ---- caption ---- */
+function paintCaption(){
+  const steps=SCEN[state.scen].steps;
+  if(state.i<0){
+    caption.innerHTML=`<span class="num">0 / ${steps.length}</span><span class="txt">Press <b>Play</b> to walk through the request flow. Click any component to inspect it.</span>`;
+    return;
+  }
+  const s=steps[state.i];
+  const A=NODES[s.from].nm, B=NODES[s.to].nm;
+  caption.innerHTML=`<span class="num">${state.i+1} / ${steps.length}</span><span class="txt"><b>${A} → ${B}</b> · ${s.label}</span>`;
+}
+
+/* ---- edges highlight ---- */
+function highlightEdge(from,to){
+  edgesSvg.querySelectorAll(".edge").forEach(e=>e.classList.remove("live"));
+  const e=edgesSvg.querySelector(`#edge-${from}-${to}`)||edgesSvg.querySelector(`#edge-${to}-${from}`);
+  if(e) e.classList.add("live");
+}
+
+/* ============ ANIMATION ============ */
+const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function animateStep(idx){
+  return new Promise(resolve=>{
+    const steps=SCEN[state.scen].steps; const s=steps[idx];
+    const A=NODES[s.from], B=NODES[s.to];
+    const token=++state.animToken;
+    highlightEdge(s.from,s.to);
+    const fromEl=$("node-"+s.from), toEl=$("node-"+s.to);
+    fromEl.classList.add("active");
+    toEl.classList.add("busy");
+
+    packet.className="packet "+s.type;
+    packet.innerHTML=`<span class="pi">${s.pi}</span>${s.label}`;
+    packet.style.left=A.x+"px"; packet.style.top=A.y+"px"; packet.style.opacity="1";
+
+    const dur=(reduceMotion?150:900)/state.speed;
+    const t0=performance.now();
+    function frame(now){
+      if(token!==state.animToken){ return; } // cancelled
+      let p=Math.min(1,(now-t0)/dur);
+      const e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2; // easeInOut
+      packet.style.left=(A.x+(B.x-A.x)*e)+"px";
+      packet.style.top =(A.y+(B.y-A.y)*e)+"px";
+      if(p<1){ requestAnimationFrame(frame); }
+      else{
+        packet.style.opacity="0";
+        toEl.classList.remove("busy");
+        if(s.type===T.err){ toEl.classList.add("fail"); }
+        else{ toEl.classList.add("ok"); }
+        setTimeout(()=>{ fromEl.classList.remove("active"); }, 200);
+        resolve();
+      }
+    }
+    requestAnimationFrame(frame);
+  });
+}
+
+/* ============ NAVIGATION ============ */
+function render(anim){
+  paintTimeline(); rebuildLog(); paintTicks(); paintCaption();
+  clearNodeStates(); applyDowns();
+  if(state.sel) $("node-"+state.sel)?.classList.add("sel");
+}
+
+async function next(){
+  const steps=SCEN[state.scen].steps;
+  if(state.i>=steps.length-1) return false;
+  state.i++;
+  render();
+  await animateStep(state.i);
+  return true;
+}
+function prev(){
+  if(state.i<0) return;
+  state.animToken++; packet.style.opacity="0";
+  state.i--;
+  render();
+}
+function jumpTo(target){
+  state.animToken++; packet.style.opacity="0";
+  state.i=target;
+  render();
+  // briefly show the active edge of the landed step
+  const s=SCEN[state.scen].steps[target];
+  if(s){ highlightEdge(s.from,s.to);
+    const t=$("node-"+s.to); if(t){ t.classList.remove("ok","fail"); t.classList.add(s.type===T.err?"fail":"ok"); } }
+}
+function restart(){
+  pause(); state.animToken++; packet.style.opacity="0";
+  state.i=-1; clearNodeStates();
+  edgesSvg.querySelectorAll(".edge").forEach(e=>e.classList.remove("live"));
+  render();
+}
+
+/* ---- play loop ---- */
+let playTimer=null;
+function setPlayBtn(){
+  const b=$("playBtn");
+  b.innerHTML=state.playing?`<span class="i">⏸</span> Pause`:`<span class="i">▶</span> Play`;
+}
+async function play(){
+  if(state.playing) return;
+  const steps=SCEN[state.scen].steps;
+  if(state.i>=steps.length-1) restart();
+  state.playing=true; setPlayBtn();
+  while(state.playing){
+    const moved=await next();
+    if(!moved){ pause(); break; }
+    if(!state.playing) break;
+    await wait(500/state.speed);
+  }
+}
+function pause(){ state.playing=false; setPlayBtn(); }
+function wait(ms){ return new Promise(r=>{ playTimer=setTimeout(r,ms); }); }
+
+/* ============ WIRE UP ============ */
+function loadScenario(key){
+  pause(); state.scen=key; state.i=-1;
+  $("scenTitle").textContent="· "+SCEN[key].title;
+  buildTimeline(); clearNodeStates();
+  edgesSvg.querySelectorAll(".edge").forEach(e=>e.classList.remove("live"));
+  render();
+}
+
+$("scenario").onchange=e=>loadScenario(e.target.value);
+$("playBtn").onclick=()=>{ state.playing?pause():play(); };
+$("nextBtn").onclick=async()=>{ pause(); await next(); };
+$("prevBtn").onclick=()=>{ pause(); prev(); };
+$("restartBtn").onclick=restart;
+$("clrLog").onclick=()=>{ logbox.innerHTML=""; };
+$("speed").oninput=e=>{ state.speed=+e.target.value; $("speedVal").textContent=state.speed+"×"; };
+
+document.addEventListener("keydown",e=>{
+  if(e.target.tagName==="SELECT") return;
+  if(e.key===" "){ e.preventDefault(); state.playing?pause():play(); }
+  else if(e.key==="ArrowRight"){ pause(); next(); }
+  else if(e.key==="ArrowLeft"){ pause(); prev(); }
+  else if(e.key.toLowerCase()==="r"){ restart(); }
+});
+
+/* ---- init ---- */
+buildTopology();
+fit();
+window.addEventListener("resize",fit);
+loadScenario("happy");
+</script>
+</body>
+</html>

@@ -1,86 +1,168 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8">
+<html lang="en">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rate Limiter · Live System Simulator</title>
+
+<!-- ===================================================== -->
+<!-- PRIMARY SEO -->
+<!-- ===================================================== -->
+<title>Distributed Rate Limiter System Design — Live Token Bucket Simulator (Redis) | Shivam Kachhadiya</title>
+
+<meta name="description"
+    content="Interactive distributed rate limiter simulator: watch a token-bucket algorithm enforce per-user limits at an API gateway in real time. Fire single requests, bursts, sustained traffic, and a Redis-down fail-open scenario — see exactly when requests get 429 throttled." />
+
+<meta name="keywords"
+    content="rate limiter system design, distributed rate limiter, token bucket algorithm, API gateway rate limiting, Redis rate limiter, 429 too many requests, system design interview, rate limiting simulator, fail open fail closed, Shivam Kachhadiya, HLD simulator" />
+
+<meta name="author" content="Shivam Kachhadiya" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+
+<link rel="canonical" href="https://shivamsys.in/blog/posts/74_Rate_Limiter_Simulator.html" />
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/images/favicon.png">
+<meta name="theme-color" content="#00ffa2" />
+
+<!-- ===================================================== -->
+<!-- OPEN GRAPH / TWITTER -->
+<!-- ===================================================== -->
+<meta property="og:title" content="Distributed Rate Limiter — Live Token Bucket Simulator" />
+<meta property="og:description" content="Every request checks a shared token bucket at the gateway. Watch tokens drain and refill in real time, per user, with a Redis failover scenario." />
+<meta property="og:url" content="https://shivamsys.in/blog/posts/74_Rate_Limiter_Simulator.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="ShivamSys" />
+<meta property="og:image" content="https://shivamsys.in/assets/images/profile.jpeg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Distributed Rate Limiter — Live Token Bucket Simulator" />
+<meta name="twitter:description" content="Interactive HLD simulator: token bucket, per-user limits, Redis atomic checks, fail-open — run it live." />
+<meta name="twitter:image" content="https://shivamsys.in/assets/images/profile.jpeg" />
+
+<!-- ===================================================== -->
+<!-- STRUCTURED DATA -->
+<!-- ===================================================== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Distributed Rate Limiter — Live System Simulator",
+  "description": "Interactive rate limiter system design simulator covering token bucket algorithm, per-user Redis-backed limits, bursts, sustained traffic and fail-open behavior.",
+  "author": { "@type": "Person", "name": "Shivam Kachhadiya", "url": "https://shivamsys.in/" },
+  "publisher": { "@type": "Person", "name": "Shivam Kachhadiya" },
+  "url": "https://shivamsys.in/blog/posts/74_Rate_Limiter_Simulator.html",
+  "mainEntityOfPage": "https://shivamsys.in/blog/posts/74_Rate_Limiter_Simulator.html",
+  "dateModified": "2026-07-16",
+  "keywords": "rate limiter system design, token bucket, Redis, API gateway, system design interview"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type":"ListItem","position":1,"name":"Home","item":"https://shivamsys.in/"},
+    {"@type":"ListItem","position":2,"name":"Blog","item":"https://shivamsys.in/blog/"},
+    {"@type":"ListItem","position":3,"name":"Rate Limiter System Design Simulator","item":"https://shivamsys.in/blog/posts/74_Rate_Limiter_Simulator.html"}
+  ]
+}
+</script>
+
+<link rel="preload" href="../css/blog.css" as="style">
+<link rel="stylesheet" href="../css/blog.css" />
+<script src="../js/blog-layout.js" defer></script>
+<script src="../js/cursor.js" defer></script>
+
 <style>
+  /* ===================================================== */
+  /* SIMULATOR THEME — retinted to match ShivamSys brand    */
+  /* ===================================================== */
   :root{
-    --bg:#0e1116; --panel:#161b22; --panel2:#1c2230; --line:#30363d;
-    --tx:#e6edf3; --mut:#8b949e;
-    --req:#e6edf3; --ok:#3fb950; --deny:#f85149; --refill:#58a6ff; --event:#bc8cff; --warn:#d29922;
+    --sim-bg:#0d1117; --sim-panel:#121821; --sim-panel2:#1a222d; --sim-line:#1f2733;
+    --sim-tx:#e6edf3; --sim-mut:#9aa4b2;
+    --sim-req:#e6edf3; --sim-ok:#00ffa2; --sim-deny:#f85149; --sim-refill:#58a6ff; --sim-event:#bc8cff; --sim-warn:#ffb02e;
   }
-  *{ box-sizing:border-box; }
-  body{ margin:0; background:var(--bg); color:var(--tx); font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif; }
-  .wrap{ max-width:1120px; margin:0 auto; padding:16px 18px 40px; }
-  header h1{ margin:0; font-size:22px; }
-  header .sub{ color:var(--mut); font-size:13.5px; margin-top:3px; }
-  .tag{ display:inline-block; background:var(--panel2); border:1px solid var(--line); color:var(--mut);
-        font-size:11px; padding:2px 8px; border-radius:20px; margin-right:5px; }
+  .sim-wrap{ max-width:1120px; margin:0 auto; padding:48px 20px 80px; font-family: var(--font-sans); }
+  .sim-kicker{ font-family:var(--font-mono); font-size:11.5px; letter-spacing:1px; text-transform:uppercase; color:var(--accent); display:flex; align-items:center; gap:8px; margin-bottom:10px; }
+  .sim-kicker .dot{ width:6px;height:6px;border-radius:50%; background:var(--accent); box-shadow:0 0 8px var(--accent); }
+  .sim-header h1{ margin:0; font-size: clamp(1.6rem, 3.6vw, 2.3rem); letter-spacing:-.3px; font-weight:800; color:var(--sim-tx); }
+  .sim-header .sub{ color:var(--sim-mut); font-size:14.5px; margin-top:8px; max-width: 760px; line-height:1.6; }
+  .sim-tag{ display:inline-block; background:var(--sim-panel2); border:1px solid var(--sim-line);
+        color:var(--sim-mut); font-size:11px; padding:3px 10px; border-radius:20px; margin:12px 6px 0 0; font-family: var(--font-mono); }
 
-  .controls{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:14px 0 10px; }
-  button{ font:inherit; font-size:13px; font-weight:700; color:var(--tx); cursor:pointer;
-          background:var(--panel2); border:1px solid var(--line); border-radius:8px; padding:9px 13px;
-          display:flex; align-items:center; gap:7px; transition:.15s; }
-  button:hover{ border-color:#5b6675; transform:translateY(-1px); }
-  button.ghost{ background:transparent; }
+  .controls{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:22px 0 14px; }
+  .controls button{ font:inherit; font-size:13px; font-weight:700; color:var(--sim-tx); cursor:pointer;
+          background:var(--sim-panel2); border:1px solid var(--sim-line); border-radius:8px; padding:9px 13px;
+          display:flex; align-items:center; gap:7px; transition:.15s; font-family: var(--font-sans); }
+  .controls button:hover{ border-color:var(--accent); transform:translateY(-1px); }
+  .controls button.ghost{ background:transparent; }
   .dot{ width:9px;height:9px;border-radius:50%; }
-  .dot.ok{background:var(--ok)} .dot.deny{background:var(--deny)} .dot.req{background:var(--req)}
-  .dot.refill{background:var(--refill)} .dot.event{background:var(--event)}
-  .spd{ display:flex; align-items:center; gap:8px; color:var(--mut); font-size:12.5px; margin-left:auto; }
-  input[type=range]{ accent-color:#58a6ff; }
+  .dot.ok{background:var(--sim-ok)} .dot.deny{background:var(--sim-deny)} .dot.req{background:var(--sim-req)}
+  .dot.refill{background:var(--sim-refill)} .dot.event{background:var(--sim-event)}
+  .spd{ display:flex; align-items:center; gap:8px; color:var(--sim-mut); font-size:12.5px; margin-left:auto; }
+  input[type=range]{ accent-color:var(--accent); }
 
-  .metrics{ display:grid; grid-template-columns:repeat(6,1fr); gap:8px; margin:10px 0 12px; }
+  .metrics{ display:grid; grid-template-columns:repeat(6,1fr); gap:8px; margin:10px 0 16px; }
   @media(max-width:720px){ .metrics{ grid-template-columns:repeat(3,1fr); } }
-  .chip{ background:var(--panel); border:1px solid var(--line); border-radius:9px; padding:8px 10px; }
-  .chip .v{ font-size:20px; font-weight:800; font-variant-numeric:tabular-nums; }
-  .chip .l{ font-size:10.5px; color:var(--mut); text-transform:uppercase; letter-spacing:.5px; }
+  .chip{ background:var(--sim-panel); border:1px solid var(--sim-line); border-radius:9px; padding:10px 12px; }
+  .chip .v{ font-size:20px; font-weight:800; font-variant-numeric:tabular-nums; font-family: var(--font-mono); }
+  .chip .l{ font-size:10.5px; color:var(--sim-mut); text-transform:uppercase; letter-spacing:.5px; margin-top:2px; }
 
-  .stage{ display:grid; grid-template-columns:1fr 300px; gap:12px; }
+  .stage{ display:grid; grid-template-columns:1fr 300px; gap:14px; }
   @media(max-width:860px){ .stage{ grid-template-columns:1fr; } }
-  .diagram{ background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:6px; }
+  .diagram{ background:var(--sim-panel); border:1px solid var(--sim-line); border-radius:14px; padding:6px; }
   svg{ width:100%; height:auto; display:block; }
   .side{ display:flex; flex-direction:column; gap:10px; }
 
-  .buckets{ background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:11px 12px; }
-  .buckets h3{ margin:0 0 8px; font-size:12px; text-transform:uppercase; letter-spacing:.6px; color:var(--mut); }
+  .buckets{ background:var(--sim-panel); border:1px solid var(--sim-line); border-radius:14px; padding:13px 14px; }
+  .buckets h3{ margin:0 0 8px; font-size:12px; text-transform:uppercase; letter-spacing:.6px; color:var(--sim-mut); font-family: var(--font-mono); }
   .bk{ display:flex; align-items:center; gap:10px; margin:9px 0; }
-  .bk .name{ width:54px; font-weight:800; font-size:13px; }
-  .bar{ flex:1; height:20px; background:var(--panel2); border:1px solid var(--line); border-radius:6px; overflow:hidden; position:relative; }
-  .fill{ height:100%; background:linear-gradient(90deg,#2ea043,#3fb950); width:100%; transition:width .18s linear; }
-  .fill.low{ background:linear-gradient(90deg,#bb8009,#d29922); }
-  .fill.empty{ background:linear-gradient(90deg,#b62324,#f85149); }
-  .bk .cnt{ width:52px; text-align:right; font-variant-numeric:tabular-nums; font-size:13px; font-weight:700; }
-  .cfg{ color:var(--mut); font-size:11.5px; margin-top:6px; }
+  .bk .name{ width:54px; font-weight:800; font-size:13px; color: var(--sim-tx); }
+  .bar{ flex:1; height:20px; background:var(--sim-panel2); border:1px solid var(--sim-line); border-radius:6px; overflow:hidden; position:relative; }
+  .fill{ height:100%; background:linear-gradient(90deg,#0abf82,#00ffa2); width:100%; transition:width .18s linear; }
+  .fill.low{ background:linear-gradient(90deg,#bb8009,var(--sim-warn)); }
+  .fill.empty{ background:linear-gradient(90deg,#b62324,var(--sim-deny)); }
+  .bk .cnt{ width:52px; text-align:right; font-variant-numeric:tabular-nums; font-size:13px; font-weight:700; color: var(--sim-tx); font-family: var(--font-mono); }
+  .cfg{ color:var(--sim-mut); font-size:11.5px; margin-top:6px; }
 
-  .log{ background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:10px 12px; height:196px; overflow:hidden; }
-  .log h3{ margin:0 0 6px; font-size:12px; text-transform:uppercase; letter-spacing:.6px; color:var(--mut); }
-  .log .rows{ display:flex; flex-direction:column-reverse; gap:5px; height:158px; overflow:hidden; }
+  .log{ background:var(--sim-panel); border:1px solid var(--sim-line); border-radius:14px; padding:12px 14px; height:196px; overflow:hidden; }
+  .log h3{ margin:0 0 8px; font-size:12px; text-transform:uppercase; letter-spacing:.6px; color:var(--sim-mut); font-family: var(--font-mono); }
+  .log .rows{ display:flex; flex-direction:column-reverse; gap:5px; height:150px; overflow:hidden; }
   .row{ display:flex; gap:8px; align-items:flex-start; font-size:12.5px; line-height:1.3; opacity:.55; }
   .row.cur{ opacity:1; }
   .row .b{ width:8px;height:8px;border-radius:50%;margin-top:4px;flex:none; }
 
-  .caption{ margin-top:10px; background:var(--panel); border:1px solid var(--line); border-left:4px solid #58a6ff;
-            border-radius:8px; padding:10px 13px; font-size:14.5px; min-height:44px; }
-  .caption b{ color:#fff; }
-  .legend{ display:flex; flex-wrap:wrap; gap:12px; margin-top:12px; color:var(--mut); font-size:12px; }
+  .caption{ margin-top:14px; background:var(--sim-panel); border:1px solid var(--sim-line); border-left:4px solid var(--accent);
+            border-radius:0 10px 10px 0; padding:12px 15px; font-size:14.5px; min-height:44px; color: var(--sim-tx); }
+  .caption b{ color:var(--accent); }
+  .legend{ display:flex; flex-wrap:wrap; gap:14px; margin-top:16px; color:var(--sim-mut); font-size:12px; }
   .legend span{ display:flex; align-items:center; gap:6px; }
-  .note{ color:var(--mut); font-size:12px; margin-top:12px; line-height:1.5; }
+  .note{ color:var(--sim-mut); font-size:13px; margin-top:16px; line-height:1.65; background:var(--sim-panel); border:1px solid var(--sim-line); border-radius:10px; padding:14px 16px; }
+  .note b{ color: var(--sim-tx); }
 
-  .nd rect{ fill:var(--panel2); stroke:var(--line); stroke-width:2; }
-  .nd .lab{ fill:var(--tx); font-weight:800; font-size:13px; }
-  .nd .sub{ fill:var(--mut); font-size:10.5px; }
-  .nd .ic{ color:var(--mut); }
-  .nd.on rect{ stroke:#58a6ff; stroke-width:3; filter:url(#glow); } .nd.on .ic{ color:#fff; }
-  .nd.ok rect{ stroke:var(--ok); } .nd.ok .ic{ color:var(--ok); }
-  .nd.deny rect{ stroke:var(--deny); } .nd.deny .ic{ color:var(--deny); }
-  .nd.down rect{ stroke:var(--deny); stroke-dasharray:5 4; } .nd.down .ic{ color:var(--deny); }
-  .edge{ stroke:var(--line); stroke-width:2; fill:none; }
-</style></head><body>
-<div class="wrap">
-  <header>
+  .nd rect{ fill:var(--sim-panel2); stroke:var(--sim-line); stroke-width:2; }
+  .nd .lab{ fill:var(--sim-tx); font-weight:800; font-size:13px; }
+  .nd .sub{ fill:var(--sim-mut); font-size:10.5px; }
+  .nd .ic{ color:var(--sim-mut); }
+  .nd.on rect{ stroke:var(--accent); stroke-width:3; filter:url(#glow); } .nd.on .ic{ color:#fff; }
+  .nd.ok rect{ stroke:var(--sim-ok); } .nd.ok .ic{ color:var(--sim-ok); }
+  .nd.deny rect{ stroke:var(--sim-deny); } .nd.deny .ic{ color:var(--sim-deny); }
+  .nd.down rect{ stroke:var(--sim-deny); stroke-dasharray:5 4; } .nd.down .ic{ color:var(--sim-deny); }
+  .edge{ stroke:var(--sim-line); stroke-width:2; fill:none; }
+
+  .back-link{ display:inline-flex; align-items:center; gap:6px; color:var(--accent); text-decoration:none; font-size:13.5px; font-weight:600; margin-bottom:22px; }
+  .back-link:hover{ text-decoration:underline; }
+</style>
+</head>
+<body>
+
+<main id="main-content">
+<div class="sim-wrap">
+  <a class="back-link" href="../index.html">&larr; Back to Blog</a>
+
+  <header class="sim-header">
+    <div class="sim-kicker"><span class="dot"></span>Live System Design Simulator</div>
     <h1>Distributed Rate Limiter — Live System Simulator</h1>
-    <div class="sub">Every request checks a shared token bucket at the gateway. Under limit → forwarded. Over limit → <b>429</b>. Watch tokens drain &amp; refill in real time.</div>
-    <div style="margin-top:7px;">
-      <span class="tag">token bucket</span><span class="tag">10 tokens · refill 2/s</span><span class="tag">per-user key</span><span class="tag">atomic in Redis</span>
+    <p class="sub">Every request checks a shared token bucket at the gateway. Under limit → forwarded. Over limit → <b>429</b>. Watch tokens drain &amp; refill in real time.</p>
+    <div>
+      <span class="sim-tag">token bucket</span><span class="sim-tag">10 tokens · refill 2/s</span><span class="sim-tag">per-user key</span><span class="sim-tag">atomic in Redis</span>
     </div>
   </header>
 
@@ -97,8 +179,8 @@
 
   <div class="metrics">
     <div class="chip"><div class="v" id="m_req">0</div><div class="l">Requests</div></div>
-    <div class="chip"><div class="v" id="m_ok" style="color:var(--ok)">0</div><div class="l">Allowed</div></div>
-    <div class="chip"><div class="v" id="m_deny" style="color:var(--deny)">0</div><div class="l">429 Throttled</div></div>
+    <div class="chip"><div class="v" id="m_ok" style="color:var(--sim-ok)">0</div><div class="l">Allowed</div></div>
+    <div class="chip"><div class="v" id="m_deny" style="color:var(--sim-deny)">0</div><div class="l">429 Throttled</div></div>
     <div class="chip"><div class="v" id="m_ratio">—</div><div class="l">Allow ratio</div></div>
     <div class="chip"><div class="v" id="m_qps">0</div><div class="l">QPS (live)</div></div>
     <div class="chip"><div class="v" id="m_algo" style="font-size:14px;padding-top:3px">Token Bucket</div><div class="l">Algorithm</div></div>
@@ -108,7 +190,7 @@
     <div class="diagram">
       <svg id="svg" viewBox="0 0 960 470" preserveAspectRatio="xMidYMid meet">
         <defs>
-          <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#58a6ff" flood-opacity="0.9"/></filter>
+          <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#00ffa2" flood-opacity="0.9"/></filter>
           <symbol id="i-client" viewBox="0 0 100 100"><rect x="30" y="12" width="40" height="76" rx="8" fill="none" stroke="currentColor" stroke-width="6"/><line x1="44" y1="78" x2="56" y2="78" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
           <symbol id="i-shield" viewBox="0 0 100 100"><path d="M50 12l32 12v22c0 24-18 36-32 42-14-6-32-18-32-42V24z" fill="none" stroke="currentColor" stroke-width="6"/><path d="M38 50l8 8 16-16" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
           <symbol id="i-cache" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"><path d="M16 34 50 16 84 34 50 52Z"/><path d="M16 34v18l34 18 34-18V34"/><path d="M16 52v16l34 18 34-18V52"/></g></symbol>
@@ -140,7 +222,14 @@
   <div class="note">
     <b>How it works:</b> the gateway runs one <b>atomic</b> token-bucket check in Redis keyed by user. A full bucket lets a short burst through, then the bucket must refill (2/s) — so sustained traffic above the rate gets throttled while bursts are tolerated. Users A and B have <b>independent</b> buckets (per-key), so one noisy user can't starve another. If Redis is unreachable, the limiter <b>fails open</b> (allows) to protect availability.
   </div>
+
+  <section style="margin-top:40px; color:var(--text-muted); font-size:14.5px; line-height:1.75;">
+    <h2 style="color:var(--text); font-size:1.4rem; margin-bottom:14px;">Why token bucket, and why fail open</h2>
+    <p style="margin-bottom:12px;">The token bucket algorithm is popular for rate limiting because it naturally tolerates <strong style="color:var(--accent)">bursts</strong> while still enforcing a long-run average rate. Each user key gets a bucket with a fixed capacity; every request spends one token, and tokens regenerate at a steady rate. As long as the refill rate matches sustained traffic, requests are never throttled — only traffic that exceeds the sustainable rate for longer than the bucket can absorb gets a <strong style="color:var(--accent)">429</strong>.</p>
+    <p>The bucket state lives in <strong style="color:var(--accent)">Redis</strong> so it's shared across every gateway instance — critical in a horizontally scaled deployment where the same user's requests can land on different nodes. The check-and-decrement has to be atomic (a Lua script or `INCR`+`EXPIRE` pattern) to avoid race conditions under concurrent requests. When Redis itself is unreachable, this simulator fails <strong style="color:var(--accent)">open</strong> — allowing all traffic through rather than blocking it — because an outage in the limiter should never be allowed to take down the entire API; that's a deliberate availability-over-strictness trade-off.</p>
+  </section>
 </div>
+</main>
 
 <script>
 const SVG='http://www.w3.org/2000/svg';
@@ -185,7 +274,7 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-const COL={req:'#e6edf3',ok:'#3fb950',deny:'#f85149',refill:'#58a6ff',event:'#bc8cff'};
+const COL={req:'#e6edf3',ok:'#00ffa2',deny:'#f85149',refill:'#58a6ff',event:'#bc8cff'};
 function hop(from,to,kind='req'){
   return new Promise(res=>{
     const a=N[from],b=N[to];

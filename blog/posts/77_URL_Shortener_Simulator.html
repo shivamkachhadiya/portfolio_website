@@ -1,79 +1,162 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8">
+<html lang="en">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>URL Shortener · Live System Simulator</title>
+
+<!-- ===================================================== -->
+<!-- PRIMARY SEO -->
+<!-- ===================================================== -->
+<title>URL Shortener System Design — Live HLD Simulator (Cache, Sharded KV DB, Kafka) | Shivam Kachhadiya</title>
+
+<meta name="description"
+    content="Interactive URL Shortener high-level design simulator: watch a request travel through load balancer, app servers, Redis cache, sharded KV database and Kafka click events. Run write/read paths, cache hit vs miss, and a Redis failover scenario live in your browser." />
+
+<meta name="keywords"
+    content="URL shortener system design, URL shortener HLD, tinyurl system design, bitly system design, system design interview, key generation service, Redis cache system design, cache hit miss, sharded database design, distributed systems simulator, Shivam Kachhadiya, HLD simulator, FAANG system design interview" />
+
+<meta name="author" content="Shivam Kachhadiya" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+
+<link rel="canonical" href="https://shivamsys.in/blog/posts/77_URL_Shortener_Simulator.html" />
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/images/favicon.png">
+<meta name="theme-color" content="#00ffa2" />
+
+<!-- ===================================================== -->
+<!-- OPEN GRAPH / TWITTER -->
+<!-- ===================================================== -->
+<meta property="og:title" content="URL Shortener System Design — Live HLD Simulator" />
+<meta property="og:description" content="Watch a request travel end-to-end through a URL shortener's architecture — cache hits/misses, sharded DB writes, Kafka click events and Redis failover, animated live." />
+<meta property="og:url" content="https://shivamsys.in/blog/posts/77_URL_Shortener_Simulator.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="ShivamSys" />
+<meta property="og:image" content="https://shivamsys.in/assets/images/profile.jpeg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="URL Shortener System Design — Live HLD Simulator" />
+<meta name="twitter:description" content="Interactive HLD simulator: load balancer, Redis cache, sharded KV DB and Kafka — run it live." />
+<meta name="twitter:image" content="https://shivamsys.in/assets/images/profile.jpeg" />
+
+<!-- ===================================================== -->
+<!-- STRUCTURED DATA -->
+<!-- ===================================================== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "URL Shortener — High-Level Design & Live System Simulator",
+  "description": "Interactive URL shortener system design simulator covering load balancing, caching, sharded database writes, and async click-event pipelines.",
+  "author": { "@type": "Person", "name": "Shivam Kachhadiya", "url": "https://shivamsys.in/" },
+  "publisher": { "@type": "Person", "name": "Shivam Kachhadiya" },
+  "url": "https://shivamsys.in/blog/posts/77_URL_Shortener_Simulator.html",
+  "mainEntityOfPage": "https://shivamsys.in/blog/posts/77_URL_Shortener_Simulator.html",
+  "dateModified": "2026-07-16",
+  "keywords": "URL shortener system design, HLD, Redis cache, sharded database, Kafka, system design interview"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type":"ListItem","position":1,"name":"Home","item":"https://shivamsys.in/"},
+    {"@type":"ListItem","position":2,"name":"Blog","item":"https://shivamsys.in/blog/"},
+    {"@type":"ListItem","position":3,"name":"URL Shortener System Design Simulator","item":"https://shivamsys.in/blog/posts/77_URL_Shortener_Simulator.html"}
+  ]
+}
+</script>
+
+<link rel="preload" href="../css/blog.css" as="style">
+<link rel="stylesheet" href="../css/blog.css" />
+<script src="../js/blog-layout.js" defer></script>
+<script src="../js/cursor.js" defer></script>
+
 <style>
+  /* ===================================================== */
+  /* SIMULATOR THEME — retinted to match ShivamSys brand    */
+  /* ===================================================== */
   :root{
-    --bg:#0e1116; --panel:#161b22; --panel2:#1c2230; --line:#30363d;
-    --tx:#e6edf3; --mut:#8b949e;
-    --req:#e6edf3; --hit:#3fb950; --miss:#d29922; --write:#58a6ff; --fail:#f85149; --event:#bc8cff;
+    --sim-bg:#0d1117; --sim-panel:#121821; --sim-panel2:#1a222d; --sim-line:#1f2733;
+    --sim-tx:#e6edf3; --sim-mut:#9aa4b2;
+    --sim-req:#e6edf3; --sim-hit:#00ffa2; --sim-miss:#ffb02e; --sim-write:#58a6ff; --sim-fail:#f85149; --sim-event:#bc8cff;
   }
-  *{ box-sizing:border-box; }
-  body{ margin:0; background:var(--bg); color:var(--tx);
-        font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif; }
-  .wrap{ max-width:1120px; margin:0 auto; padding:16px 18px 40px; }
-  header h1{ margin:0; font-size:22px; letter-spacing:.3px; }
-  header .sub{ color:var(--mut); font-size:13.5px; margin-top:3px; }
-  .tag{ display:inline-block; background:var(--panel2); border:1px solid var(--line);
-        color:var(--mut); font-size:11px; padding:2px 8px; border-radius:20px; margin-right:5px; }
+  .sim-wrap{ max-width:1120px; margin:0 auto; padding:48px 20px 80px; font-family: var(--font-sans); }
+  .sim-kicker{ font-family:var(--font-mono); font-size:11.5px; letter-spacing:1px; text-transform:uppercase; color:var(--accent); display:flex; align-items:center; gap:8px; margin-bottom:10px; }
+  .sim-kicker .dot{ width:6px;height:6px;border-radius:50%; background:var(--accent); box-shadow:0 0 8px var(--accent); }
+  .sim-header h1{ margin:0; font-size: clamp(1.6rem, 3.6vw, 2.3rem); letter-spacing:-.3px; font-weight:800; color:var(--sim-tx); }
+  .sim-header .sub{ color:var(--sim-mut); font-size:14.5px; margin-top:8px; max-width: 760px; line-height:1.6; }
+  .sim-tag{ display:inline-block; background:var(--sim-panel2); border:1px solid var(--sim-line);
+        color:var(--sim-mut); font-size:11px; padding:3px 10px; border-radius:20px; margin:12px 6px 0 0; font-family: var(--font-mono); }
 
-  .controls{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:14px 0 10px; }
-  button{ font:inherit; font-size:13px; font-weight:700; color:var(--tx); cursor:pointer;
-          background:var(--panel2); border:1px solid var(--line); border-radius:8px; padding:9px 13px;
-          display:flex; align-items:center; gap:7px; transition:.15s; }
-  button:hover:not(:disabled){ border-color:#5b6675; transform:translateY(-1px); }
-  button:disabled{ opacity:.4; cursor:not-allowed; }
-  button .dot{ width:9px; height:9px; border-radius:50%; }
-  button.ghost{ background:transparent; }
-  .dot.req{background:var(--req)} .dot.hit{background:var(--hit)} .dot.miss{background:var(--miss)}
-  .dot.write{background:var(--write)} .dot.fail{background:var(--fail)} .dot.event{background:var(--event)}
-  .spd{ display:flex; align-items:center; gap:8px; color:var(--mut); font-size:12.5px; margin-left:auto; }
-  input[type=range]{ accent-color:#58a6ff; }
+  .sim-card{ background:var(--sim-panel); border:1px solid var(--sim-line); border-radius:14px; }
 
-  .metrics{ display:grid; grid-template-columns:repeat(6,1fr); gap:8px; margin:10px 0 12px; }
+  .controls{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:22px 0 14px; }
+  .controls button{ font:inherit; font-size:13px; font-weight:700; color:var(--sim-tx); cursor:pointer;
+          background:var(--sim-panel2); border:1px solid var(--sim-line); border-radius:8px; padding:9px 13px;
+          display:flex; align-items:center; gap:7px; transition:.15s; font-family: var(--font-sans); }
+  .controls button:hover:not(:disabled){ border-color:var(--accent); transform:translateY(-1px); }
+  .controls button:disabled{ opacity:.4; cursor:not-allowed; }
+  .controls button .dot{ width:9px; height:9px; border-radius:50%; }
+  .controls button.ghost{ background:transparent; }
+  .dot.req{background:var(--sim-req)} .dot.hit{background:var(--sim-hit)} .dot.miss{background:var(--sim-miss)}
+  .dot.write{background:var(--sim-write)} .dot.fail{background:var(--sim-fail)} .dot.event{background:var(--sim-event)}
+  .spd{ display:flex; align-items:center; gap:8px; color:var(--sim-mut); font-size:12.5px; margin-left:auto; }
+  input[type=range]{ accent-color:var(--accent); }
+
+  .metrics{ display:grid; grid-template-columns:repeat(6,1fr); gap:8px; margin:10px 0 16px; }
   @media(max-width:720px){ .metrics{ grid-template-columns:repeat(3,1fr); } }
-  .chip{ background:var(--panel); border:1px solid var(--line); border-radius:9px; padding:8px 10px; }
-  .chip .v{ font-size:20px; font-weight:800; font-variant-numeric:tabular-nums; }
-  .chip .l{ font-size:10.5px; color:var(--mut); text-transform:uppercase; letter-spacing:.5px; }
+  .chip{ background:var(--sim-panel); border:1px solid var(--sim-line); border-radius:9px; padding:10px 12px; }
+  .chip .v{ font-size:20px; font-weight:800; font-variant-numeric:tabular-nums; font-family: var(--font-mono); }
+  .chip .l{ font-size:10.5px; color:var(--sim-mut); text-transform:uppercase; letter-spacing:.5px; margin-top:2px; }
 
-  .stage{ display:grid; grid-template-columns:1fr 300px; gap:12px; }
+  .stage{ display:grid; grid-template-columns:1fr 300px; gap:14px; }
   @media(max-width:860px){ .stage{ grid-template-columns:1fr; } }
-  .diagram{ background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:6px; }
+  .diagram{ background:var(--sim-panel); border:1px solid var(--sim-line); border-radius:14px; padding:6px; }
   svg{ width:100%; height:auto; display:block; }
   .side{ display:flex; flex-direction:column; gap:10px; }
-  .log{ background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:10px 12px;
+  .log{ background:var(--sim-panel); border:1px solid var(--sim-line); border-radius:14px; padding:12px 14px;
         height:352px; overflow:hidden; }
-  .log h3{ margin:0 0 6px; font-size:12px; text-transform:uppercase; letter-spacing:.6px; color:var(--mut); }
-  .log .rows{ display:flex; flex-direction:column-reverse; gap:5px; height:312px; overflow:hidden; }
+  .log h3{ margin:0 0 8px; font-size:12px; text-transform:uppercase; letter-spacing:.6px; color:var(--sim-mut); font-family: var(--font-mono); }
+  .log .rows{ display:flex; flex-direction:column-reverse; gap:5px; height:308px; overflow:hidden; }
   .row{ display:flex; gap:8px; align-items:flex-start; font-size:12.7px; line-height:1.35; opacity:.55; }
   .row.cur{ opacity:1; }
   .row .b{ width:8px; height:8px; border-radius:50%; margin-top:5px; flex:none; }
-  .caption{ margin-top:10px; background:var(--panel); border:1px solid var(--line); border-left:4px solid #58a6ff;
-            border-radius:8px; padding:10px 13px; font-size:14.5px; min-height:44px; }
-  .caption b{ color:#fff; }
+  .caption{ margin-top:14px; background:var(--sim-panel); border:1px solid var(--sim-line); border-left:4px solid var(--accent);
+            border-radius:0 10px 10px 0; padding:12px 15px; font-size:14.5px; min-height:44px; color: var(--sim-tx); }
+  .caption b{ color:var(--accent); }
 
-  .legend{ display:flex; flex-wrap:wrap; gap:12px; margin-top:12px; color:var(--mut); font-size:12px; }
+  .legend{ display:flex; flex-wrap:wrap; gap:14px; margin-top:16px; color:var(--sim-mut); font-size:12px; }
   .legend span{ display:flex; align-items:center; gap:6px; }
-  .note{ color:var(--mut); font-size:12px; margin-top:12px; line-height:1.5; }
+  .note{ color:var(--sim-mut); font-size:13px; margin-top:16px; line-height:1.65; background:var(--sim-panel); border:1px solid var(--sim-line); border-radius:10px; padding:14px 16px; }
+  .note b{ color: var(--sim-tx); }
 
   /* svg node styling via classes toggled in JS */
-  .nd rect{ fill:var(--panel2); stroke:var(--line); stroke-width:2; }
-  .nd .lab{ fill:var(--tx); font-weight:800; font-size:13px; }
-  .nd .sub{ fill:var(--mut); font-size:10.5px; }
-  .nd .ic{ color:var(--mut); }
-  .nd.on rect{ stroke:#58a6ff; stroke-width:3; filter:url(#glow); }
+  .nd rect{ fill:var(--sim-panel2); stroke:var(--sim-line); stroke-width:2; }
+  .nd .lab{ fill:var(--sim-tx); font-weight:800; font-size:13px; }
+  .nd .sub{ fill:var(--sim-mut); font-size:10.5px; }
+  .nd .ic{ color:var(--sim-mut); }
+  .nd.on rect{ stroke:var(--accent); stroke-width:3; filter:url(#glow); }
   .nd.on .ic{ color:#fff; }
-  .nd.hit rect{ stroke:var(--hit); } .nd.hit .ic{ color:var(--hit); }
-  .nd.miss rect{ stroke:var(--miss); } .nd.miss .ic{ color:var(--miss); }
-  .nd.down rect{ stroke:var(--fail); stroke-dasharray:5 4; } .nd.down .ic{ color:var(--fail); }
-  .edge{ stroke:var(--line); stroke-width:2; fill:none; }
-</style></head><body>
-<div class="wrap">
-  <header>
-    <h1>URL Shortener — Live System Simulator</h1>
-    <div class="sub">Watch a request travel end-to-end. Run each path, stress it with traffic, and read what every hop does.</div>
-    <div style="margin-top:7px;">
-      <span class="tag">read-heavy 100:1</span><span class="tag">Redis + sharded KV</span><span class="tag">KGS keys</span><span class="tag">302 + async clicks</span>
+  .nd.hit rect{ stroke:var(--sim-hit); } .nd.hit .ic{ color:var(--sim-hit); }
+  .nd.miss rect{ stroke:var(--sim-miss); } .nd.miss .ic{ color:var(--sim-miss); }
+  .nd.down rect{ stroke:var(--sim-fail); stroke-dasharray:5 4; } .nd.down .ic{ color:var(--sim-fail); }
+  .edge{ stroke:var(--sim-line); stroke-width:2; fill:none; }
+
+  .back-link{ display:inline-flex; align-items:center; gap:6px; color:var(--accent); text-decoration:none; font-size:13.5px; font-weight:600; margin-bottom:22px; }
+  .back-link:hover{ text-decoration:underline; }
+</style>
+</head>
+<body>
+
+<main id="main-content">
+<div class="sim-wrap">
+  <a class="back-link" href="../index.html">&larr; Back to Blog</a>
+
+  <header class="sim-header">
+    <div class="sim-kicker"><span class="dot"></span>Live System Design Simulator</div>
+    <h1>URL Shortener — High-Level Design &amp; Live System Simulator</h1>
+    <p class="sub">Watch a request travel end-to-end through a real URL shortener architecture. Run the write path, a cache hit, a cache miss, and a Redis failover — then stress it with a traffic burst and read what every hop does.</p>
+    <div>
+      <span class="sim-tag">read-heavy 100:1</span><span class="sim-tag">Redis + sharded KV</span><span class="sim-tag">KGS keys</span><span class="sim-tag">302 + async clicks</span>
     </div>
   </header>
 
@@ -90,8 +173,8 @@
 
   <div class="metrics">
     <div class="chip"><div class="v" id="m_req">0</div><div class="l">Requests</div></div>
-    <div class="chip"><div class="v" id="m_hit" style="color:var(--hit)">0</div><div class="l">Cache hits</div></div>
-    <div class="chip"><div class="v" id="m_miss" style="color:var(--miss)">0</div><div class="l">Cache miss</div></div>
+    <div class="chip"><div class="v" id="m_hit" style="color:var(--sim-hit)">0</div><div class="l">Cache hits</div></div>
+    <div class="chip"><div class="v" id="m_miss" style="color:var(--sim-miss)">0</div><div class="l">Cache miss</div></div>
     <div class="chip"><div class="v" id="m_ratio">—</div><div class="l">Hit ratio</div></div>
     <div class="chip"><div class="v" id="m_lat">—</div><div class="l">Avg latency</div></div>
     <div class="chip"><div class="v" id="m_qps">0</div><div class="l">QPS (live)</div></div>
@@ -102,7 +185,7 @@
       <svg id="svg" viewBox="0 0 960 470" preserveAspectRatio="xMidYMid meet">
         <defs>
           <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-            <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#58a6ff" flood-opacity="0.9"/>
+            <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#00ffa2" flood-opacity="0.9"/>
           </filter>
           <symbol id="i-client" viewBox="0 0 100 100"><rect x="30" y="12" width="40" height="76" rx="8" fill="none" stroke="currentColor" stroke-width="6"/><line x1="44" y1="78" x2="56" y2="78" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
           <symbol id="i-lb" viewBox="0 0 100 100"><g fill="currentColor"><circle cx="20" cy="50" r="8"/><circle cx="80" cy="24" r="7"/><circle cx="80" cy="50" r="7"/><circle cx="80" cy="76" r="7"/></g><g stroke="currentColor" stroke-width="4" fill="none"><path d="M28 50h20M48 50 73 26M48 50h25M48 50 73 74"/></g></symbol>
@@ -134,7 +217,14 @@
   <div class="note">
     <b>How to read it:</b> a coloured packet is one request in flight. Nodes glow while they process it. <b>Read = HIT</b> is served straight from Redis (sub-millisecond); <b>MISS</b> falls to the KV DB then back-fills the cache; every redirect fires an async <b>click event</b> to Kafka so the 302 is never blocked. Run <b>Traffic burst</b> to feel the read-heavy load — watch the hit-ratio settle near ~85% and QPS spike, exactly why a cache sits in front of the DB.
   </div>
+
+  <section style="margin-top:40px; color:var(--text-muted); font-size:14.5px; line-height:1.75;">
+    <h2 style="color:var(--text); font-size:1.4rem; margin-bottom:14px;">Why this design works</h2>
+    <p style="margin-bottom:12px;">A URL shortener is a read-heavy system — redirects outnumber new short-link creations by roughly 100:1. The architecture above optimizes for that skew: a <strong style="color:var(--accent)">Key Generation Service (KGS)</strong> pre-allocates unique keys so writes never need a collision check, <strong style="color:var(--accent)">Redis</strong> absorbs the vast majority of reads in sub-millisecond time, and the <strong style="color:var(--accent)">sharded KV database</strong> is only touched on a cache miss or a new write.</p>
+    <p>Click analytics are decoupled entirely — every redirect fires a non-blocking event onto <strong style="color:var(--accent)">Kafka</strong>, so the user-facing 302 response is never held up by analytics processing. When Redis fails, the system degrades gracefully by falling through to the database directly, favoring availability over strict consistency (an AP trade-off), so short links keep resolving even during a cache outage.</p>
+  </section>
 </div>
+</main>
 
 <script>
 const SVG='http://www.w3.org/2000/svg';
@@ -188,7 +278,7 @@ function frame(now){
 }
 requestAnimationFrame(frame);
 
-const COL={req:'#e6edf3',hit:'#3fb950',miss:'#d29922',write:'#58a6ff',fail:'#f85149',event:'#bc8cff'};
+const COL={req:'#e6edf3',hit:'#00ffa2',miss:'#ffb02e',write:'#58a6ff',fail:'#f85149',event:'#bc8cff'};
 function hop(from,to,kind='req'){
   return new Promise(res=>{
     const a=N[from],b=N[to];

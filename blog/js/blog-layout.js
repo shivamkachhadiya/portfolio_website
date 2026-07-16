@@ -6,8 +6,9 @@ const siteHeader = `
             <a href="/" class="nav-link">ShivamSys</a>
         </div>
         <nav>
-            <a href="/blog/index.html" class="nav-link">Home</a>
-            <a href="https://shivamsys.in" class="nav-link">Portfolio</a>
+            <a href="/blog/index.html" class="nav-link">Blog</a>
+            <a href="/index.html#projects" class="nav-link">Projects</a>
+            <a href="/assets/resume.pdf" target="_blank" rel="noopener" class="nav-link nav-cta">Resume</a>
         </nav>
     </header>
 `;

@@ -4,8 +4,59 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <meta name="theme-color" content="#00ff9d" />
-  <title>OS & Linux — FAANG + Fintech Interview Bible</title>
+  <meta name="theme-color" content="#00ffa2" />
+
+  <title>OS & Linux Interview Bible — FAANG + Fintech Edition (Google, Goldman Sachs, Citadel, Razorpay) | Shivam Kachhadiya</title>
+
+  <meta name="description"
+      content="One-day OS & Linux revision guide with real interview questions from Google, Amazon, Goldman Sachs, Citadel, Jane Street and Razorpay. Covers process & thread internals, memory management, scheduling, deadlocks, IPC, Linux commands and HFT-level performance tuning." />
+
+  <meta name="keywords"
+      content="OS interview questions, Linux interview questions, operating systems interview, FAANG OS interview, Goldman Sachs interview questions, Citadel interview questions, Razorpay interview questions, process scheduling, memory management interview, deadlock interview questions, Linux commands cheat sheet, HFT interview prep, Shivam Kachhadiya" />
+
+  <meta name="author" content="Shivam Kachhadiya" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+
+  <link rel="canonical" href="https://shivamsys.in/blog/posts/os_linux_cheatsheet.html" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/images/favicon.png">
+
+  <meta property="og:title" content="OS & Linux Interview Bible — FAANG + Fintech Edition" />
+  <meta property="og:description" content="One-day revision guide: process/thread internals, memory management, scheduling, deadlocks, IPC, Linux commands and HFT performance tuning — with real interview questions." />
+  <meta property="og:url" content="https://shivamsys.in/blog/posts/os_linux_cheatsheet.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="ShivamSys" />
+  <meta property="og:image" content="https://shivamsys.in/assets/images/profile.jpeg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="OS & Linux Interview Bible — FAANG + Fintech Edition" />
+  <meta name="twitter:description" content="Real interview questions from Google, Goldman Sachs, Citadel & Razorpay — OS fundamentals to HFT performance tuning." />
+  <meta name="twitter:image" content="https://shivamsys.in/assets/images/profile.jpeg" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "OS & Linux Interview Bible — FAANG + Fintech Edition",
+    "description": "One-day revision guide covering OS fundamentals, process & thread internals, memory management, Linux commands, scheduling, IPC, networking, and HFT-level performance tuning.",
+    "author": { "@type": "Person", "name": "Shivam Kachhadiya", "url": "https://shivamsys.in/" },
+    "publisher": { "@type": "Person", "name": "Shivam Kachhadiya" },
+    "url": "https://shivamsys.in/blog/posts/os_linux_cheatsheet.html",
+    "mainEntityOfPage": "https://shivamsys.in/blog/posts/os_linux_cheatsheet.html",
+    "dateModified": "2026-03-22",
+    "keywords": "OS interview questions, Linux interview questions, FAANG, Goldman Sachs, Citadel, Razorpay, HFT"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type":"ListItem","position":1,"name":"Home","item":"https://shivamsys.in/"},
+      {"@type":"ListItem","position":2,"name":"Blog","item":"https://shivamsys.in/blog/"},
+      {"@type":"ListItem","position":3,"name":"OS & Linux Interview Bible","item":"https://shivamsys.in/blog/posts/os_linux_cheatsheet.html"}
+    ]
+  }
+  </script>
+
   <link rel="preload" href="../css/blog.css" as="style">
   <link rel="stylesheet" href="../css/blog.css" />
   <script src="../js/blog-layout.js" defer></script>
@@ -17,7 +68,7 @@
       --card: #161b22; --card2: #1c2330;
       --border: #30363d; --border2: #3d444d;
       --text: #e6edf3; --text2: #b0bec5; --text3: #6e7681;
-      --accent: #58a6ff; --accent-dim: #1a2d47;
+      --accent: #00ffa2; --accent-dim: #0f2a20;
       --green: #3fb950; --green-dim: #12261a;
       --orange: #f0a050; --orange-dim: #2a1e0a;
       --red: #f47067; --red-dim: #2a100e;
@@ -41,7 +92,7 @@
     }
     .hero::before {
       content: ''; position: absolute; inset: 0;
-      background: radial-gradient(ellipse 700px 400px at 20% 50%, rgba(88,166,255,0.07) 0%, transparent 70%),
+      background: radial-gradient(ellipse 700px 400px at 20% 50%, rgba(0,255,162,0.07) 0%, transparent 70%),
                   radial-gradient(ellipse 500px 300px at 80% 20%, rgba(63,185,80,0.05) 0%, transparent 60%);
     }
     .hero::after {
@@ -57,7 +108,7 @@
     .hero-chips { display: flex; flex-wrap: wrap; gap: 8px; }
     .chip { font-family: var(--mono); font-size: 10px; font-weight: 500; letter-spacing: 0.5px; padding: 5px 12px; border-radius: 20px; text-transform: uppercase; }
     .chip-gold { background: var(--gold-dim); color: var(--gold); border: 1px solid rgba(227,179,65,0.3); }
-    .chip-blue { background: var(--accent-dim); color: var(--accent); border: 1px solid rgba(88,166,255,0.25); }
+    .chip-blue { background: var(--accent-dim); color: var(--accent); border: 1px solid rgba(0,255,162,0.25); }
     .chip-green { background: var(--green-dim); color: var(--green); border: 1px solid rgba(63,185,80,0.25); }
 
     .progress-bar { background: var(--bg2); padding: 0 40px; border-bottom: 1px solid var(--border); }
@@ -92,7 +143,7 @@
     .sec-num { font-family: var(--mono); font-size: 11px; color: var(--text3); font-weight: 600; min-width: 30px; }
     .sec-title { font-family: var(--serif); font-size: 1.45rem; font-weight: 600; color: var(--text); }
     .sec-badge { margin-left: auto; font-family: var(--mono); font-size: 9px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; padding: 3px 10px; border-radius: 20px; border: 1px solid; }
-    .sb-os { color: var(--accent); border-color: rgba(88,166,255,0.4); background: var(--accent-dim); }
+    .sb-os { color: var(--accent); border-color: rgba(0,255,162,0.4); background: var(--accent-dim); }
     .sb-linux { color: var(--green); border-color: rgba(63,185,80,0.4); background: var(--green-dim); }
     .sb-cmd { color: var(--orange); border-color: rgba(240,160,80,0.4); background: var(--orange-dim); }
     .sb-fintech { color: var(--purple); border-color: rgba(192,132,252,0.4); background: var(--purple-dim); }
@@ -100,7 +151,7 @@
     .qa-grid { display: flex; flex-direction: column; gap: 8px; }
     .qa-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: box-shadow 0.2s, border-color 0.2s; }
     .qa-card:hover { box-shadow: var(--shadow); border-color: var(--border2); }
-    .qa-card.open { border-color: var(--border2); box-shadow: 0 0 0 1px rgba(88,166,255,0.08), var(--shadow); }
+    .qa-card.open { border-color: var(--border2); box-shadow: 0 0 0 1px rgba(0,255,162,0.08), var(--shadow); }
     .qa-header { display: flex; align-items: flex-start; gap: 10px; padding: 13px 16px; cursor: pointer; user-select: none; }
     .qa-header:hover { background: var(--bg3); }
     .qa-done-btn { width: 18px; height: 18px; min-width: 18px; border-radius: 50%; border: 1.5px solid var(--border2); background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; margin-top: 1px; transition: all 0.15s; flex-shrink: 0; }
@@ -120,7 +171,7 @@
     .tag-goldman { background: rgba(227,179,65,0.12); color: var(--gold); border-color: rgba(227,179,65,0.25); }
     .tag-citadel { background: rgba(244,112,103,0.12); color: #f47067; border-color: rgba(244,112,103,0.25); }
     .tag-jane { background: rgba(192,132,252,0.12); color: var(--purple); border-color: rgba(192,132,252,0.25); }
-    .tag-razorpay { background: rgba(88,166,255,0.12); color: var(--accent); border-color: rgba(88,166,255,0.25); }
+    .tag-razorpay { background: rgba(0,255,162,0.12); color: var(--accent); border-color: rgba(0,255,162,0.25); }
     .tag-all { background: var(--bg3); color: var(--text3); border-color: var(--border); }
     .freq-stars { font-size: 11px; color: var(--gold); letter-spacing: 2px; flex-shrink: 0; }
     .chevron-btn { color: var(--text3); font-size: 11px; flex-shrink: 0; transition: transform 0.25s; margin-top: 2px; }
@@ -158,7 +209,7 @@
       .hero { padding: 36px 20px 32px; } .main { padding: 24px 16px 60px; }
       .progress-bar, .nav-inner { padding: 0 16px; } .qa-tags { display: none; } .filter-bar { gap: 6px; }
     }
-    #nav-toggle { position: fixed; bottom: 28px; right: 28px; z-index: 1000; width: 52px; height: 52px; border-radius: 50%; background: var(--accent); color: #0d1117; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 20px; box-shadow: 0 4px 24px rgba(88,166,255,0.4); transition: transform 0.2s, background 0.2s; font-weight: 700; }
+    #nav-toggle { position: fixed; bottom: 28px; right: 28px; z-index: 1000; width: 52px; height: 52px; border-radius: 50%; background: var(--accent); color: #0d1117; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 20px; box-shadow: 0 4px 24px rgba(0,255,162,0.4); transition: transform 0.2s, background 0.2s; font-weight: 700; }
     #nav-toggle:hover { transform: scale(1.1); } #nav-toggle.open { background: var(--red); box-shadow: 0 4px 24px rgba(244,112,103,0.4); }
     #q-drawer { position: fixed; right: 0; top: 0; bottom: 0; z-index: 999; width: 340px; background: var(--bg2); border-left: 1px solid var(--border2); box-shadow: -8px 0 40px rgba(0,0,0,0.5); display: flex; flex-direction: column; transform: translateX(110%); transition: transform 0.28s cubic-bezier(0.4,0,0.2,1); }
     #q-drawer.open { transform: translateX(0); }
@@ -187,13 +238,8 @@
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
-  <header class="navbar">
-    <h2><a href="/">ShivamSys</a></h2>
-    <nav><a href="/blog/">← Back to Blog</a></nav>
-  </header>
 
-  <div id="main-content" tabindex="-1"></div>
-
+  <div id="main-content" tabindex="-1">
   <div class="hero">
     <div class="hero-inner">
       <div class="hero-eyebrow">🎓 VIT Vellore · MTech CSE · One-Day Revision Bible</div>
@@ -1639,8 +1685,7 @@ close() → TCP FIN → connection in TIME_WAIT for ~60s</pre>
     if (first) first.classList.add('open');
     updateProgress(); updateNavCounter();
   </script>
+  </div>
   <script src="../js/main.js" defer></script>
-  <div class="cursor-dot"></div>
-  <div class="cursor-ring"></div>
 </body>
 </html>
