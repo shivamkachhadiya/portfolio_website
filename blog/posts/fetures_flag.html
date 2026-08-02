@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <meta name="theme-color" content="#00ff9d" />
+
+    <!-- SEO -->
+    <title>Feature Flag Manager in C++ – Low Level Design (LLD) | ShivamSys</title>
+
+    <meta name="description"
+        content="Learn how to design a Feature Flag and Access Control Manager in C++ using Object-Oriented Programming principles." />
+
+    <meta name="keywords"
+        content="Feature Flag Manager, C++ LLD, Low Level Design, Object Oriented Programming, System Design C++" />
+
+    <meta name="author" content="Shivam Kachhadiya" />
+
+    <link rel="canonical" href="https://shivamsys.in/blog/posts/feature-flag-manager-cpp.html" />
+
+    <link rel="preload" href="../css/blog.css" as="style">
+    <link rel="stylesheet" href="../css/blog.css" />
+    <script src="../js/blog-layout.js" defer></script>
+    <script src="../js/cursor.js" defer></script>
+
+
+    <!-- OpenGraph -->
+    <meta property="og:title" content="Feature Flag Manager C++ LLD Solution" />
+    <meta property="og:description" content="Complete OOP explanation and C++ implementation for a Feature Flag Access Control System." />
+    <meta property="og:type" content="article" />
+    <meta property="og:image" content="../images/notes/feature-flag.jpeg" />
+
+    <!-- Article Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Feature Flag Manager in C++ – Low Level Design (LLD)",
+      "author": {
+        "@type": "Person",
+        "name": "Shivam Kachhadiya"
+      },
+      "image": "../images/notes/feature-flag.jpeg",
+      "publisher": {
+        "@type": "Organization",
+        "name": "ShivamSys"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://shivamsys.in/blog/posts/feature-flag-manager-cpp.html"
+      }
+    }
+    </script>
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="navbar">
+        <div class="logo">
+            <a href="/" class="nav-link">ShivamSys</a>
+        </div>
+        <nav>
+            <a href="/blog/index.html" class="nav-link">Blog</a>
+            <a href="/index.html#projects" class="nav-link">Projects</a>
+            <a href="/assets/resume.pdf" target="_blank" rel="noopener" class="nav-link nav-cta">Resume</a>
+        </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+
+        <article class="post-container">
+
+            <h1>Feature Flag & Access Control Manager (C++ Object-Oriented Design)</h1>
+            <p class="post-meta">
+                Written by <strong>Shivam Kachhadiya</strong> •
+                <time datetime="2026-02-16">Last Updated: Feb 16, 2026</time>
+            </p>
+            <p>
+                A core <strong>Low-Level Design (LLD) pattern</strong> for toggling dynamic features on/off and managing <strong>Role-Based Access Control (RBAC)</strong> cleanly in C++.
+            </p>
+
+            <h2>Problem Breakdown</h2>
+            <p>
+                We need a centralized system to register dynamic feature toggles (e.g., AI_CHAT), toggle their availability globally, assign role-based permissions, and verify whether a specific user can access a given feature.
+            </p>
+
+            <h2>Key Design Components</h2>
+
+            <ul>
+                <li><strong>User Class:</strong> Holds basic user metadata like name and assigned role.</li>
+                <li><strong>Feature Class:</strong> Encapsulates toggle status (`enabled`/`disabled`) and an allowed roles list.</li>
+                <li><strong>FeatureManager Class:</strong> Acts as the single source of truth managing all features via an internal `std::map`.</li>
+            </ul>
+
+            <h2>C++ Implementation</h2>
+
+            <pre><code>
+#include &lt;iostream&gt;
+#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+class User {
+private:
+    string name;
+    string role;
+
+public:
+    User(string n, string r) {
+        name = n;
+        role = r;
+    }
+
+    string getRole() {
+        return role;
+    }
+};
+
+class Feature {
+private:
+    string featureName;
+    bool enabled;
+    vector&lt;string&gt; allowedRoles;
+
+public:
+    Feature() {
+        featureName = "";
+        enabled = false;
+    }
+
+    Feature(string name) {
+        featureName = name;
+        enabled = false;
+    }
+
+    void enable() {
+        enabled = true;
+    }
+
+    void disable() {
+        enabled = false;
+    }
+
+    bool isEnabled() {
+        return enabled;
+    }
+
+    void addRole(string role) {
+        allowedRoles.push_back(role);
+    }
+
+    bool canAccess(User user) {
+        for(string role : allowedRoles) {
+            if(role == user.getRole())
+                return true;
+        }
+        return false;
+    }
+};
+
+class FeatureManager {
+private:
+    map&lt;string, Feature&gt; features_map;
+
+public:
+
+    void createFeature(string name) {
+        if(!featureExists(name)) {
+            Feature f(name);
+            features_map[name] = f;
+        }
+    }
+
+    void enableFeature(string name) {
+        if(featureExists(name))
+            features_map[name].enable();
+    }
+
+    void disableFeature(string name) {
+        if(featureExists(name))
+            features_map[name].disable();
+    }
+
+    bool checkFeature(string name) {
+        if(featureExists(name))
+            return features_map[name].isEnabled();
+
+        return false;
+    }
+
+    bool featureExists(string name) {
+        return features_map.find(name) != features_map.end();
+    }
+
+    void addRoleToFeature(string featureName, string role) {
+        if(featureExists(featureName))
+            features_map[featureName].addRole(role);
+    }
+
+    bool checkUserAccess(string featureName, User user) {
+        if(featureExists(featureName))
+            return features_map[featureName].canAccess(user);
+
+        return false;
+    }
+};
+
+int main() {
+
+    FeatureManager manager;
+
+    manager.createFeature("AI_CHAT");
+    manager.enableFeature("AI_CHAT");
+
+    manager.addRoleToFeature("AI_CHAT", "employee");
+    manager.addRoleToFeature("AI_CHAT", "manager");
+
+    User shivam("Shivam", "employee");
+    User ram("Ram", "guest");
+    User aman("Aman", "manager");
+
+    cout &lt;&lt; manager.checkUserAccess("AI_CHAT", shivam) &lt;&lt; endl; // Output: 1 (True)
+    cout &lt;&lt; manager.checkUserAccess("AI_CHAT", ram) &lt;&lt; endl;    // Output: 0 (False)
+    cout &lt;&lt; manager.checkUserAccess("AI_CHAT", aman) &lt;&lt; endl;   // Output: 1 (True)
+
+    cout &lt;&lt; manager.checkFeature("AI_CHAT") &lt;&lt; endl;           // Output: 1 (True)
+
+    return 0;
+}
+</code></pre>
+
+        </article>
+
+    </main>
+
+    <!-- Modal -->
+    <div id="imgModal" class="img-modal" onclick="closeImage()">
+        <span class="close-btn">&times;</span>
+        <img class="modal-content" id="modalImg">
+    </div>
+
+    <script src="../js/main.js" defer></script>
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+
+</body>
+
+</html>
