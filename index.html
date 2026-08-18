@@ -1,880 +1,252 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon.png">
-    <link rel="shortcut icon" href="assets/images/favicon.png" type="image/png">
-
-    <title>Shivam Kachhadiya | Systems &amp; Software Engineer | C++ · Linux · HFT · Backend</title>
-    <meta name="description" content="Shivam Kachhadiya — Systems &amp; Software Engineer. C++ concurrency, low-latency HFT systems, Linux internals, backend infrastructure. Targeting FAANG, HFT, FinTech, Networking &amp; Investment Banking engineering roles.">
-    <meta name="keywords" content="Shivam Kachhadiya, systems engineer, software engineer, C++ engineer, low latency, HFT, concurrency, Linux, backend, FAANG, Google, Meta, Amazon, JPMC, Morgan Stanley, Akamai, Cisco, FinTech, investment banking, order matching engine, lock-free, VIT Vellore">
-    <meta name="author" content="Shivam Kachhadiya">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://shivamsys.in/">
-    <meta name="theme-color" content="#00d4ff" />
-    <meta property="og:title" content="Shivam Kachhadiya | Systems &amp; Software Engineer">
-    <meta property="og:description" content="C++ · Linux · Concurrency · HFT · Backend · 500+ DSA · M.Tech VIT">
-    <meta property="og:image" content="https://shivamsys.in/assets/images/profile.jpeg">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://shivamsys.in/">
-    <meta name="twitter:card" content="summary_large_image">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800;1,14..32,400&family=JetBrains+Mono:wght@300;400;500;700&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/animations.css" />
-
-    <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"Person","name":"Shivam Kachhadiya","jobTitle":"Systems & Software Engineer","url":"https://shivamsys.in/","image":"https://shivamsys.in/assets/images/profile.jpeg","email":"shivamkachhadiya68@gmail.com","telephone":"+91-9712798452","sameAs":["https://github.com/shivamkachhadiya","https://gitlab.com/shivamkachhadiya","https://www.linkedin.com/in/shivam012/","https://leetcode.com/u/shivamkachhadiya/"],"knowsAbout":["C++17","C++20","Systems Engineering","Low Latency","HFT","Linux","Concurrency","Backend Engineering","Order Matching Engine","Lock-Free","System Design","LLD","Java","Spring Boot"]}
-    </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shivam Kachhadiya — Systems &amp; Backend Engineer</title>
+  <meta name="description" content="Shivam Kachhadiya is an early-career Systems &amp; Backend Engineer focused on modern C++17/20, concurrency, Linux/POSIX, networking, low-latency systems, and core CS fundamentals." />
+  <meta name="author" content="Shivam Kachhadiya" />
+  <meta name="theme-color" content="#0a0d12" />
+  <meta property="og:title" content="Shivam Kachhadiya — Systems &amp; Backend Engineer" />
+  <meta property="og:description" content="Early-career engineer building low-latency C++ systems, lock-free concurrency frameworks, and backend infrastructure." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://shivamsys.in" />
+  <meta property="og:image" content="https://shivamsys.in/assets/images/profile.jpeg" />
+  <link rel="icon" type="image/png" href="assets/images/favicon.png" />
+  <link rel="canonical" href="https://shivamsys.in" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
 </head>
-
 <body>
-<a class="skip-link" href="#hero">Skip to content</a>
-<h1 style="position:absolute;left:-9999px;">Shivam Kachhadiya – Systems &amp; Software Engineer | C++ | Linux | HFT | Backend | FAANG</h1>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-<!-- background: aurora depth + node graph -->
-<div id="aurora-layer"   aria-hidden="true"></div>
-<canvas id="neural-canvas" aria-hidden="true"></canvas>
-<div class="tech-grid"   aria-hidden="true"></div>
-
-<!-- ══════════════════════════════════════════
-     PRELOADER
-     ══════════════════════════════════════════ -->
-<div id="preloader" aria-hidden="true">
-    <div class="loader-terminal">
-        <div class="loader-label">SK.SYS // INITIALIZING</div>
-        <span class="load-cmd">&gt;&gt; Loading systems modules............. [OK]</span>
-        <span class="load-cmd">&gt;&gt; Mounting concurrency primitives...... [OK]</span>
-        <span class="load-cmd">&gt;&gt; All systems nominal — launching...... [READY]</span>
-        <div class="progress-bar"><div class="progress-fill"></div></div>
-    </div>
-</div>
-
-<!-- ══════════════════════════════════════════
-     NAVIGATION
-     ══════════════════════════════════════════ -->
-<nav id="navbar">
-    <a href="#hero" class="nav-brand" aria-label="Home — Shivam Kachhadiya">
-        <span class="nav-logo-wrap" aria-hidden="true">
-            <img src="assets/images/favicon.png" class="nav-logo" alt="" />
-        </span>
-        <span class="nav-brand-text">SK.SYS</span>
-    </a>
-
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
-
-    <div class="nav-links" id="navLinks">
-        <a href="https://leetcode.com/u/shivamkachhadiya/" class="platform-link platform-leetcode" target="_blank" rel="noopener" aria-label="LeetCode Profile">
-            <img src="https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/leetcode.svg" class="platform-icon-img" alt="" />
-            <span class="platform-label">LC</span>
-        </a>
-        <a href="https://www.hackerrank.com/profile/shivamkachhadiy2" class="platform-link platform-hackerrank" target="_blank" rel="noopener" aria-label="HackerRank">
-            <img src="https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/hackerrank.svg" class="platform-icon-img" alt="" />
-            <span class="platform-label">HR</span>
-        </a>
-        <a href="#hero">Main</a>
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
+  <header class="site-header" id="top">
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="#top" class="brand" aria-label="Shivam Kachhadiya home">SHIVAM</a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle menu">Menu</button>
+      <div class="nav-menu" id="navMenu">
+        <a href="#work">Work</a>
+        <a href="#systems">Systems</a>
+        <a href="#dsa">DSA</a>
         <a href="#education">Education</a>
-        <a href="#github">GitHub</a>
+        <a href="#about">About</a>
+        <a href="#resume">Resume</a>
         <a href="#contact">Contact</a>
-        <a href="blog/index.html" class="blog-link">Blog &#x1F680;</a>
-    </div>
-</nav>
+      </div>
+    </nav>
+  </header>
 
-<!-- ══════════════════════════════════════════
-     HERO
-     ══════════════════════════════════════════ -->
-<section class="hero" id="hero" tabindex="-1">
-    <div class="glow-orb glow-orb-1" aria-hidden="true"></div>
-    <div class="glow-orb glow-orb-2" aria-hidden="true"></div>
-
-    <div class="hero-content" id="heroText">
-        <div class="system-status">
-            <span class="status-dot" aria-hidden="true"></span>
-            OPEN_TO_OPPORTUNITIES &nbsp;·&nbsp; <span class="neon-alt">INDIA &amp; REMOTE</span>
-        </div>
-
-        <h1 class="hero-statement">
-            <span class="hs-line">Building software where</span>
-            <span class="hs-line"><span class="hs-accent">correctness</span> and</span>
-            <span class="hs-line"><span class="hs-accent2">performance</span> both matter.</span>
-        </h1>
-
-        <div class="hero-identity">
-            <span class="hero-name-sub">Shivam Kachhadiya</span>
-            <span class="hero-name-div">/</span>
-            <span class="hero-title-sub">Systems &amp; Software Engineer &nbsp;&bull;&nbsp; C++ &nbsp;&bull;&nbsp; Linux &nbsp;&bull;&nbsp; Backend</span>
-        </div>
-
-        <p class="hero-summary">
-            M.Tech CSE at VIT Vellore. I build and reason about systems at the intersection of
-            <strong>correctness, performance, and scale</strong> — from lock-free concurrency primitives
-            and HFT order engines to production-grade Java backends and system design.
-            500+ DSA problems. Comfortable across the full engineering lifecycle.
-        </p>
-
-        <!-- Target companies / sectors row -->
-        <div class="target-row">
-            <span class="target-label">TARGETING</span>
-            <div class="target-chips">
-                <span class="tchip">FAANG / MAANG</span>
-                <span class="tchip">HFT &amp; Quant</span>
-                <span class="tchip">FinTech</span>
-                <span class="tchip">Investment Banking</span>
-                <span class="tchip blue">Systems &amp; Infrastructure</span>
-                <span class="tchip blue">Networking (Akamai / Cisco)</span>
-                <span class="tchip purple">JPMC · Morgan Stanley</span>
-            </div>
-        </div>
-
-        <div class="hero-perf-pills">
-            <span class="hero-pill"><span class="pill-num">1M+</span>&nbsp;orders/sec</span>
-            <span class="hero-pill blue-pill"><span class="pill-num">10–20M</span>&nbsp;msg/sec</span>
-            <span class="hero-pill purple-pill"><span class="pill-num">500+</span>&nbsp;DSA</span>
-            <span class="hero-pill orange-pill"><span class="pill-num">AIR 370</span>&nbsp;VITMEE</span>
-        </div>
-
-        <div class="cta-group">
-            <a href="#projects" class="btn-system">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-                View Projects
-            </a>
-            <button class="btn-outline" onclick="openResume()">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                Resume
-            </button>
-            <a href="https://github.com/shivamkachhadiya" class="btn-github" target="_blank" rel="noopener">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-                GitHub
-            </a>
-            <a href="https://www.linkedin.com/in/shivam012/" class="btn-linkedin" target="_blank" rel="noopener">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-                LinkedIn
-            </a>
-        </div>
-
-        <!-- Resume Modal -->
-        <div id="resumeModal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:16px;">
-            <div style="background:#0a0a0f;border:1px solid rgba(0,212,255,.2);border-radius:14px;width:100%;max-width:860px;height:90vh;display:flex;flex-direction:column;box-shadow:0 40px 100px rgba(0,0,0,.8);overflow:hidden;">
-                <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid rgba(255,255,255,.06);">
-                    <span style="color:#fff;font-weight:600;font-size:13px;font-family:var(--mono);">// resume.pdf — Shivam Kachhadiya</span>
-                    <div style="display:flex;gap:10px;align-items:center;">
-                        <a id="resumeDownloadLink" href="assets/resume.pdf" download="Shivam_Kachhadiya_Resume.pdf" style="color:#94a3b8;font-size:11px;text-decoration:none;padding:5px 12px;border:1px solid rgba(255,255,255,.12);border-radius:6px;transition:all .2s;display:flex;align-items:center;gap:5px;font-family:var(--mono);" onmouseover="this.style.color='#fff';this.style.borderColor='rgba(255,255,255,.35)'" onmouseout="this.style.color='#94a3b8';this.style.borderColor='rgba(255,255,255,.12)'">
-                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                            Download
-                        </a>
-                        <button onclick="closeResume()" style="background:rgba(255,255,255,.06);border:none;color:#fff;cursor:pointer;width:30px;height:30px;border-radius:7px;font-size:16px;display:flex;align-items:center;justify-content:center;transition:background .2s;" onmouseover="this.style.background='rgba(255,255,255,.14)'" onmouseout="this.style.background='rgba(255,255,255,.06)'">&#10005;</button>
-                    </div>
-                </div>
-                <div id="resumeLoader" style="position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0a0a0f;border-radius:0 0 14px 14px;gap:16px;transition:opacity .4s;">
-                    <svg viewBox="0 0 52 52" width="44" height="44" style="animation:spin 1.2s linear infinite;"><circle cx="26" cy="26" r="20" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="4"/><circle cx="26" cy="26" r="20" fill="none" stroke="#00d4ff" stroke-width="4" stroke-linecap="round" stroke-dasharray="125" stroke-dashoffset="95"/></svg>
-                    <span style="color:#e2e8f0;font-size:12px;font-family:var(--mono);">Loading<span id="loadingDots">.</span></span>
-                    <div style="width:160px;height:2px;background:rgba(255,255,255,.06);border-radius:999px;overflow:hidden;"><div id="loaderBar" style="height:100%;width:0%;background:linear-gradient(90deg,#00ff9d,#00d4ff);border-radius:999px;animation:loadprogress 2s ease-in-out forwards;"></div></div>
-                </div>
-                <iframe id="resumeFrame" src="" style="flex:1;border:none;width:100%;opacity:0;transition:opacity .5s;" onload="onIframeLoad()"></iframe>
-            </div>
-        </div>
-        <style>@keyframes spin{to{transform:rotate(360deg)}}@keyframes loadprogress{0%{width:0%}30%{width:45%}60%{width:72%}85%{width:88%}100%{width:95%}}</style>
-        <script>
-        let _di=null;
-        function openResume(){const m=document.getElementById('resumeModal'),f=document.getElementById('resumeFrame'),l=document.getElementById('resumeLoader'),b=document.getElementById('loaderBar'),dl=document.getElementById('resumeDownloadLink');const v=Date.now();f.style.opacity='0';f.src='';l.style.opacity='1';l.style.display='flex';b.style.animation='none';b.style.width='0%';m.style.display='flex';if(dl)dl.href='assets/resume.pdf?v='+v;setTimeout(()=>{b.style.animation='loadprogress 2s ease-in-out forwards';},50);let d=1;_di=setInterval(()=>{document.getElementById('loadingDots').textContent='.'.repeat(d);d=d>=3?1:d+1;},380);setTimeout(()=>{f.src='assets/resume.pdf?v='+v;},200);}
-        function onIframeLoad(){const l=document.getElementById('resumeLoader'),f=document.getElementById('resumeFrame'),b=document.getElementById('loaderBar');b.style.animation='none';b.style.width='100%';clearInterval(_di);setTimeout(()=>{l.style.opacity='0';f.style.opacity='1';setTimeout(()=>{l.style.display='none';},400);},350);}
-        function closeResume(){const m=document.getElementById('resumeModal'),f=document.getElementById('resumeFrame'),l=document.getElementById('resumeLoader');clearInterval(_di);m.style.display='none';f.src='';l.style.display='flex';l.style.opacity='1';f.style.opacity='0';}
-        document.addEventListener('DOMContentLoaded',()=>{const m=document.getElementById('resumeModal');if(m){m.addEventListener('click',e=>{if(e.target===m)closeResume();});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeResume();});}});
-        </script>
-    </div>
-
-    <div class="image-container" id="heroImage">
-        <div class="img-ring-wrap">
-            <div class="img-ring-outer" aria-hidden="true"></div>
-            <div class="img-ring-inner" aria-hidden="true"></div>
-            <img src="assets/images/profile.jpeg" class="profile-img" width="420" height="560" loading="eager" decoding="async" alt="Shivam Kachhadiya — Systems Engineer" />
-        </div>
-    </div>
-</section>
-
-<!-- Ticker / highlight strip -->
-<div class="highlight-box" role="marquee" aria-label="Skill highlights">
-    <p>C++ &nbsp;·&nbsp; Linux Systems &nbsp;·&nbsp; Lock-Free Concurrency &nbsp;·&nbsp; HFT &nbsp;·&nbsp; Backend Engineering &nbsp;·&nbsp; Java / Spring Boot &nbsp;·&nbsp; System Design &nbsp;·&nbsp; SOLID / LLD &nbsp;·&nbsp; 1M+ orders/sec &nbsp;·&nbsp; sub-μs latency &nbsp;·&nbsp; 500+ DSA</p>
-</div>
-
-<!-- ══════════════════════════════════════════
-     ABOUT
-     ══════════════════════════════════════════ -->
-<section id="about" class="about-section">
-    <span class="section-label">// 01</span>
-    <h2 class="section-title">About Me</h2>
-    <div class="section-divider"></div>
-
-    <div class="about-grid-3">
-        <div class="bio-card">
-            <span class="command">whoami</span>
-            <p>
-                C++ and systems software developer with strong foundations in concurrency, data structures, and performance engineering.
-                Currently pursuing <strong>M.Tech CSE at VIT Vellore</strong> (CGPA 8.65). I build production-grade systems on Linux/POSIX
-                and design clean object-oriented architectures that are easy to test, extend, and reason about.
-                Comfortable from bare-metal systems to full-stack Java backends to DSA problem solving.
-            </p>
-        </div>
-
-        <div class="bio-card">
-            <span class="command">skills --core</span>
-            <ul class="terminal-list">
-                <li><strong>Languages:</strong> C++17/20, C, Java, JavaScript, SQL, PHP</li>
-                <li><strong>Concurrency:</strong> Multithreading, mutexes, condition variables, std::atomic, lock-free structures, memory ordering (acquire-release, seq_cst)</li>
-                <li><strong>Systems &amp; Linux:</strong> POSIX APIs, processes, IPC, fork/exec, signals, fd management, memory layout</li>
-                <li><strong>Backend:</strong> Java 25, Spring Boot 3.5, REST, JWT, MySQL, JPA</li>
-                <li><strong>Design:</strong> OOP, SOLID, LLD (13 patterns), HLD (caching, sharding, consistent hashing)</li>
-                <li><strong>Networking:</strong> TCP/IP, sockets, high-throughput messaging, Wireshark</li>
-                <li><strong>Tools:</strong> Git, CMake, Docker, GDB, ASan/TSan, VS MSVC, ReactJS</li>
-            </ul>
-        </div>
-
-        <div class="bio-card">
-            <span class="command">highlights --resume</span>
-            <ul class="terminal-list">
-                <li><strong>500+</strong> DSA problems — LeetCode + GFG</li>
-                <li><strong>AIR 370</strong> — VITMEE 2025 national entrance exam</li>
-                <li>Modern C++ Certification (C++17/20 concurrency, move semantics)</li>
-                <li>Software Engineering Cert — HackerRank</li>
-                <li>M.Tech CSE, VIT Vellore — CGPA 8.65 (active)</li>
-                <li>MCA, SRM University — CGPA 9.26</li>
-                <li>BCA, Atmiya University — CGPA 8.89</li>
-                <li>75+ public repos on GitHub — systems, LLD, DSA, backends</li>
-            </ul>
-        </div>
-    </div>
-</section>
-
-<!-- ══════════════════════════════════════════
-     WHAT I CAN DO FOR YOU (role-fit section)
-     ══════════════════════════════════════════ -->
-<section class="section" id="rolefit">
-    <span class="section-label">// 02</span>
-    <h2 class="section-title">Where I Fit</h2>
-    <div class="section-divider"></div>
-    <p class="section-subtitle">Systems depth + software breadth. Versatile across engineering roles that demand correctness and performance.</p>
-
-    <div class="rolefit-grid">
-
-        <div class="role-card">
-            <div class="role-icon" style="color:var(--green)">
-                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 8l3 3-3 3M13 14h4"/></svg>
-            </div>
-            <div class="role-title">Systems &amp; Backend Engineering</div>
-            <p class="role-desc">Linux, POSIX, C++ concurrency, high-throughput services, TCP/IP networking. Ready for infrastructure, platform, and systems software roles at companies like <strong>Google, Meta, Amazon, Akamai, Cisco</strong>.</p>
-            <div class="role-tags">
-                <span>C++</span><span>Linux</span><span>Concurrency</span><span>Networking</span>
-            </div>
-        </div>
-
-        <div class="role-card">
-            <div class="role-icon" style="color:var(--orange)">
-                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-            </div>
-            <div class="role-title">HFT &amp; Quantitative Engineering</div>
-            <p class="role-desc">Order matching engines at 1M+ ops/sec, lock-free SPSC ring buffers at 20M msg/sec, sub-μs latency. Deep understanding of exchange microstructure, price-time priority, and latency profiling.</p>
-            <div class="role-tags">
-                <span>C++20</span><span>Lock-Free</span><span>HFT</span><span>Low-Latency</span>
-            </div>
-        </div>
-
-        <div class="role-card">
-            <div class="role-icon" style="color:var(--blue)">
-                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-            </div>
-            <div class="role-title">FinTech &amp; Investment Banking</div>
-            <p class="role-desc">Production Java backends with PESSIMISTIC_WRITE locking for race-safe order management. Real-time price feeds. JWT auth. Factory Pattern dispatch. Targeting <strong>JPMC, Morgan Stanley, Goldman Sachs</strong> technology divisions.</p>
-            <div class="role-tags">
-                <span>Java 25</span><span>Spring Boot</span><span>MySQL</span><span>Fintech Backend</span>
-            </div>
-        </div>
-
-        <div class="role-card">
-            <div class="role-icon" style="color:var(--purple)">
-                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
-            </div>
-            <div class="role-title">Software Engineering (FAANG / MAANG)</div>
-            <p class="role-desc">500+ DSA problems, strong OOP &amp; SOLID fundamentals, 13 design patterns implemented in C++, LLD machine coding (BookMyShow, Rate Limiter, Payment Gateway). Ready for SWE interviews and IC roles.</p>
-            <div class="role-tags">
-                <span>DSA</span><span>LLD</span><span>System Design</span><span>OOP</span>
-            </div>
-        </div>
-
-    </div>
-</section>
-
-<!-- ══════════════════════════════════════════
-     PERFORMANCE METRICS
-     ══════════════════════════════════════════ -->
-<section class="section">
-    <span class="section-label">// 03</span>
-    <h2 class="section-title">By the Numbers</h2>
-    <div class="section-divider"></div>
-    <div class="perf-stat-group">
-        <div class="perf-stat">
-            <div class="stat-num"><span data-count="1" data-suffix="M+" data-duration="1200">1M+</span></div>
-            <div class="stat-label">Orders / Second</div>
-            <div class="stat-sub">Exchange-grade order matching engine. O(1) insert, cancel &amp; execute. Price-time FIFO. Stress-tested at 1M+ concurrent orders.</div>
-        </div>
-        <div class="perf-stat blue-top">
-            <div class="stat-num" style="color:var(--blue)"><span data-count="20" data-suffix="M+" data-duration="1400">20M+</span></div>
-            <div class="stat-label">Messages / Second</div>
-            <div class="stat-sub">Lock-free SPSC ring buffer. Cache-line aligned. ~15–25× faster than mutex baseline. Zero heap alloc in hot path.</div>
-        </div>
-        <div class="perf-stat" style="border-top-color:var(--purple)">
-            <div class="stat-num" style="color:var(--purple)"><span data-count="500" data-suffix="+" data-duration="1600">500+</span></div>
-            <div class="stat-label">DSA Problems Solved</div>
-            <div class="stat-sub">LeetCode + GeeksforGeeks. Trees, Graphs, DP, Greedy, Backtracking, Sliding Window, Binary Search.</div>
-        </div>
-        <div class="perf-stat orange-top">
-            <div class="stat-num" style="color:var(--orange)"><span data-count="370" data-suffix="" data-duration="1500">370</span></div>
-            <div class="stat-label">AIR — VITMEE 2025</div>
-            <div class="stat-sub">All India Rank in the national CS postgraduate entrance exam. Top percentile.</div>
-        </div>
-    </div>
-</section>
-
-<!-- ══════════════════════════════════════════
-     PROJECTS
-     ══════════════════════════════════════════ -->
-<section id="projects" class="section">
-    <span class="section-label">// 04</span>
-    <h2 class="section-title">Engineering Projects</h2>
-    <div class="section-divider"></div>
-    <p class="section-subtitle">Production-grade systems built from first principles. Every number is benchmarked, every design decision is deliberate.</p>
-
-    <div class="flagship-grid">
-
-        <!-- ── ORDER MATCHING ENGINE ── -->
-        <div class="project-case">
-            <div class="project-case-type">HFT INFRASTRUCTURE &nbsp;·&nbsp; C++17 &nbsp;·&nbsp; MULTITHREADING &nbsp;·&nbsp; OOP</div>
-            <div class="project-case-title">High-Frequency Order Matching Engine</div>
-            <div class="eng-badges">
-                <span class="eng-badge green">C++17</span>
-                <span class="eng-badge green">OOP</span>
-                <span class="eng-badge">Multithreading</span>
-                <span class="eng-badge">Price-Time Priority</span>
-                <span class="eng-badge">Producer–Consumer</span>
-                <span class="eng-badge">CMake</span>
-                <span class="eng-badge">Low-Latency</span>
-            </div>
-
-            <div class="cs-block">
-                <span class="cs-label">Problem Statement</span>
-                <p class="cs-text">
-                    Financial exchanges require an order book capable of processing millions of orders per second
-                    with microsecond-level latency, correct price-time FIFO matching, and no data races under concurrent producer–consumer threads.
-                </p>
-            </div>
-
-            <div class="cs-block">
-                <span class="cs-label">System Architecture</span>
-                <div class="cs-arch">
-<pre>┌──────────────────────────────────────────────────────────────────┐
-│                    ORDER MATCHING ENGINE                          │
-├─────────────────┬────────────────────────────┬───────────────────┤
-│   FEED HANDLER  │        ORDER BOOK          │  MATCHING ENGINE  │
-│                 │                            │                   │
-│  Producer       │  BUY SIDE  (Descending)    │  Consumer         │
-│  Thread(s)      │  ┌──────────────────────┐  │  Thread           │
-│                 │  │ [100.50] → [Q1][Q2]  │  │                   │
-│  → thread-safe  │  │ [100.45] → [Q3]      │  │  match()          │
-│    order queue  │  ├──────────────────────┤  │  → execute trade  │
-│                 │  │ SELL SIDE (Ascending) │  │  → emit confirm   │
-│  unordered_map  │  │ [100.55] → [Q4]      │  │                   │
-│  + deque        │  │ [100.60] → [Q5][Q6]  │  │  O(1) per level   │
-│  O(1) ops       │  └──────────────────────┘  │                   │
-└─────────────────┴────────────────────────────┴───────────────────┘</pre>
-                </div>
-            </div>
-
-            <div class="cs-block">
-                <span class="cs-label">Key Design Decisions</span>
-                <ul class="cs-decisions">
-                    <li><strong>unordered_map&lt;price, deque&lt;Order&gt;&gt;</strong> per side — O(1) insert, O(1) cancel, O(1) execute. No heap allocation in the hot path.</li>
-                    <li><strong>Price-time (FIFO) priority</strong> within each price level — semantically identical to real exchange order books.</li>
-                    <li><strong>Producer–consumer pipeline</strong> with explicit thread synchronization — demonstrates understanding of concurrent system correctness and debugging under race conditions.</li>
-                    <li><strong>Extensible OOP hierarchy</strong> — order types (GTC, IOC, FOK), sides, and matching algorithms cleanly separated behind interfaces. SOLID-compliant.</li>
-                </ul>
-            </div>
-
-            <div class="cs-block">
-                <span class="cs-label">Performance &amp; Testing</span>
-                <div class="cs-perf-row">
-                    <span class="perf-chip">100K – 1M+ orders/sec</span>
-                    <span class="perf-chip">Microsecond avg latency</span>
-                    <span class="perf-chip blue">O(1) insert / cancel / execute</span>
-                    <span class="perf-chip blue">1M+ concurrent orders stress-tested</span>
-                    <span class="perf-chip">Zero hot-path heap allocation</span>
-                </div>
-            </div>
-
-            <div class="cs-block" style="display:flex;gap:10px;flex-wrap:wrap;">
-                <a href="https://github.com/shivamkachhadiya/Stock_Order_Matching_Engine_Cpp" class="project-link" target="_blank" rel="noopener">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-                    GitHub
-                </a>
-                <a href="https://gitlab.com/shivamkachhadiya/stock-order-matching-engine-cpp.git" class="project-link gitlab" target="_blank" rel="noopener">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M22.65 14.39L12 22.13 1.35 14.39a.84.84 0 0 1-.3-.94l1.22-3.78 2.44-7.51A.42.42 0 0 1 4.82 2a.43.43 0 0 1 .58 0 .42.42 0 0 1 .11.18l2.44 7.49h8.1l2.44-7.51A.42.42 0 0 1 18.6 2a.43.43 0 0 1 .58 0 .42.42 0 0 1 .11.18l2.44 7.51L23 13.45a.84.84 0 0 1-.35.94z"/></svg>
-                    GitLab
-                </a>
-            </div>
-        </div>
-
-        <!-- ── 2-col row ── -->
-        <div class="flagship-2col">
-
-            <!-- Lock-Free SPSC -->
-            <div class="project-case blue-accent">
-                <div class="project-case-type">LOCK-FREE SYSTEMS &nbsp;·&nbsp; C++20 &nbsp;·&nbsp; ATOMICS</div>
-                <div class="project-case-title">Lock-Free SPSC Messaging Framework</div>
-                <div class="eng-badges">
-                    <span class="eng-badge green">C++20</span>
-                    <span class="eng-badge green">std::atomic</span>
-                    <span class="eng-badge purple">Cache-Line Alignment</span>
-                    <span class="eng-badge">Acquire-Release</span>
-                    <span class="eng-badge">Zero-Copy</span>
-                    <span class="eng-badge">TSan / ASan verified</span>
-                </div>
-
-                <div class="cs-block">
-                    <span class="cs-label">Architecture</span>
-                    <div class="cs-arch">
-<pre>Producer           Ring Buffer            Consumer
-   │                                          │
-   │  write_idx ──→ [ ][ ][ ][ ][ ] ←── read_idx
-   │  alignas(64)   preallocated     alignas(64)
-   │                  slots                   │
-   └──── acquire/release — no mutex ──────────┘
-             zero heap alloc in hot path</pre>
-                    </div>
-                </div>
-
-                <div class="cs-block">
-                    <span class="cs-label">Key Decisions</span>
-                    <ul class="cs-decisions">
-                        <li><strong>alignas(64)</strong> cache-line padding on indices — eliminates false sharing.</li>
-                        <li><strong>Acquire-release ordering</strong> — correct on x86 &amp; ARM without seq_cst overhead.</li>
-                        <li><strong>Zero-copy preallocated slots</strong> — no heap alloc in hot path.</li>
-                        <li>Validated under <strong>ThreadSanitizer &amp; AddressSanitizer</strong>.</li>
-                    </ul>
-                </div>
-
-                <div class="cs-block">
-                    <div class="cs-perf-row">
-                        <span class="perf-chip">10–20M+ msg/sec</span>
-                        <span class="perf-chip blue">Sub-μs median latency</span>
-                        <span class="perf-chip blue">~15–25× vs mutex</span>
-                    </div>
-                </div>
-
-                <div class="cs-block">
-                    <a href="https://github.com/shivamkachhadiya/Lock_Free_Messaging_FrameWork_In_Cpp" class="project-link" target="_blank" rel="noopener">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-                        GitHub
-                    </a>
-                </div>
-            </div>
-
-            <!-- Redis-lite KV Store -->
-            <div class="project-case" style="border-top:3px solid var(--purple);">
-                <div class="project-case-type">C++20 &nbsp;·&nbsp; TCP SOCKETS &nbsp;·&nbsp; CONCURRENCY &nbsp;·&nbsp; IN PROGRESS</div>
-                <div class="project-case-title">In-Memory Key-Value Store <span style="font-size:.62em;color:var(--purple);font-family:var(--mono);">[Redis-lite]</span></div>
-                <div class="eng-badges">
-                    <span class="eng-badge" style="color:var(--purple);border-color:rgba(139,92,246,.25);background:rgba(139,92,246,.06);">C++20</span>
-                    <span class="eng-badge">TCP Sockets</span>
-                    <span class="eng-badge">Sharded Locking</span>
-                    <span class="eng-badge">LRU Eviction</span>
-                    <span class="eng-badge">TTL Expiry</span>
-                </div>
-
-                <div class="cs-block">
-                    <p class="cs-text">
-                        TCP-based key-value server supporting concurrent <code style="color:var(--accent);font-family:var(--mono);font-size:.88em;">GET / SET / DEL / EXPIRE</code> over a custom text protocol.
-                        Implements TTL-based expiry, LRU eviction, and <strong>sharded locking</strong> to reduce contention under high concurrency.
-                        Architecture mirrors Redis internals for educational depth.
-                    </p>
-                </div>
-
-                <div class="cs-block">
-                    <div class="cs-perf-row">
-                        <span class="perf-chip" style="color:var(--purple);border-color:rgba(139,92,246,.3);">50K+ ops/sec target</span>
-                        <span class="perf-chip blue">Sharded locking</span>
-                        <span class="perf-chip">LRU + TTL eviction</span>
-                    </div>
-                </div>
-                <div class="cs-block">
-                    <p style="font-family:var(--mono);font-size:11px;color:rgba(139,92,246,.75);">⬤ &nbsp;Active development</p>
-                </div>
-            </div>
-
-        </div>
-
-        <!-- ── TradeShield ── -->
-        <div class="project-case orange-accent">
-            <div class="project-case-type">FINTECH BACKEND &nbsp;·&nbsp; JAVA 25 &nbsp;·&nbsp; SPRING BOOT 3.5 &nbsp;·&nbsp; JPMC / IB RELEVANT</div>
-            <div class="project-case-title">TradeShield — High-Concurrency Order Management &amp; Risk Validation Engine</div>
-            <div class="eng-badges">
-                <span class="eng-badge orange">Java 25</span>
-                <span class="eng-badge orange">Spring Boot 3.5</span>
-                <span class="eng-badge">MySQL / JPA</span>
-                <span class="eng-badge">JWT Auth</span>
-                <span class="eng-badge">Finnhub API</span>
-                <span class="eng-badge">Factory Pattern</span>
-                <span class="eng-badge">PESSIMISTIC_WRITE</span>
-            </div>
-
-            <div class="cs-block">
-                <span class="cs-label">Problem &amp; Why It Matters</span>
-                <p class="cs-text">
-                    In financial order management (investment banking, brokerages, OMS), concurrent order placements must never corrupt account balances or create phantom positions.
-                    Standard optimistic locking is insufficient when correctness is non-negotiable.
-                    This system solves that with <strong>database-level PESSIMISTIC_WRITE locking</strong> on account rows.
-                </p>
-            </div>
-
-            <div class="cs-block">
-                <span class="cs-label">Key Design Decisions</span>
-                <ul class="cs-decisions">
-                    <li><strong>PESSIMISTIC_WRITE locks</strong> on account rows — eliminates race conditions under concurrent order placement at the DB level.</li>
-                    <li><strong>Finnhub API integration</strong> — real-time price validation on every order prevents stale-price manipulation.</li>
-                    <li><strong>Factory Pattern</strong> for order-type dispatch — market, limit, stop orders handled cleanly without conditional chains.</li>
-                    <li><strong>Stateless JWT authentication</strong> with global exception handling — production-grade security without session state.</li>
-                </ul>
-            </div>
-
-            <div class="cs-block">
-                <div class="cs-perf-row">
-                    <span class="perf-chip orange">PESSIMISTIC_WRITE locking</span>
-                    <span class="perf-chip orange">Race-condition free</span>
-                    <span class="perf-chip blue">Real-time price feed</span>
-                    <span class="perf-chip blue">Stateless JWT auth</span>
-                    <span class="perf-chip">Factory Pattern dispatch</span>
-                </div>
-            </div>
-
-            <div class="cs-block">
-                <a href="https://github.com/shivamkachhadiya/TradeShield-High-Concurrency-Order-Management-Risk-Validation-Engine" class="project-link" target="_blank" rel="noopener">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-                    View on GitHub
-                </a>
-            </div>
-        </div>
-
-        <!-- ── LLD Systems ── -->
-        <div class="project-case" style="border-top-color:#00d4ff;">
-            <div class="project-case-type">C++ &nbsp;·&nbsp; OOP &nbsp;·&nbsp; SOLID &nbsp;·&nbsp; DESIGN PATTERNS &nbsp;·&nbsp; FAANG INTERVIEW RELEVANT</div>
-            <div class="project-case-title">Low-Level Design Systems &amp; 13 Design Patterns</div>
-            <div class="eng-badges">
-                <span class="eng-badge green">C++</span>
-                <span class="eng-badge">OOP</span>
-                <span class="eng-badge">SOLID</span>
-                <span class="eng-badge">13 Design Patterns</span>
-                <span class="eng-badge">Machine Coding</span>
-                <span class="eng-badge">Thread Safety</span>
-            </div>
-
-            <div class="cs-block">
-                <span class="cs-label">Coverage</span>
-                <ul class="cs-decisions">
-                    <li><strong>13 core design patterns</strong> in C++: Singleton, Factory, Strategy, Observer, State, Decorator, Command, Adapter, Facade, Builder, Proxy, Chain of Responsibility, Composite.</li>
-                    <li><strong>Machine-coding systems:</strong> Payment Gateway (Strategy + Factory + Observer), BookMyShow (concurrent seat booking with mutex locking), Parking Lot, Rate Limiter (Token Bucket &amp; Leaky Bucket).</li>
-                    <li><strong>Real-world system designs:</strong> Zomato delivery platform, Google Docs collaboration model, Notification Engine with multi-channel dispatch.</li>
-                    <li>All implementations are thread-safe, SOLID-compliant, and designed for extension without modification.</li>
-                </ul>
-            </div>
-
-            <div class="cs-block">
-                <a href="https://github.com/shivamkachhadiya/Low_Level_Design_In_CPP" class="project-link" target="_blank" rel="noopener">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-                    View on GitHub
-                </a>
-            </div>
-        </div>
-
-    </div>
-</section>
-
-<!-- ══════════════════════════════════════════
-     TECH STACK
-     ══════════════════════════════════════════ -->
-<section id="skills" class="section">
-    <span class="section-label">// 05</span>
-    <h2 class="section-title">Technical Stack</h2>
-    <div class="section-divider"></div>
-    <div class="stack-categories">
-        <div class="stack-category">
-            <div class="stack-category-label">Core Languages</div>
-            <div class="eng-badges">
-                <span class="eng-badge green">C++17</span>
-                <span class="eng-badge green">C++20</span>
-                <span class="eng-badge">C</span>
-                <span class="eng-badge orange">Java 25</span>
-                <span class="eng-badge">JavaScript</span>
-                <span class="eng-badge">SQL</span>
-                <span class="eng-badge">PHP</span>
-            </div>
-        </div>
-        <div class="stack-category">
-            <div class="stack-category-label">Concurrency &amp; Memory</div>
-            <div class="eng-badges">
-                <span class="eng-badge green">std::atomic</span>
-                <span class="eng-badge green">Lock-Free</span>
-                <span class="eng-badge">Multithreading</span>
-                <span class="eng-badge">Mutexes / CVars</span>
-                <span class="eng-badge">Cache-Line Alignment</span>
-                <span class="eng-badge">Memory Ordering</span>
-            </div>
-        </div>
-        <div class="stack-category">
-            <div class="stack-category-label">Systems &amp; Linux</div>
-            <div class="eng-badges">
-                <span class="eng-badge green">Linux / POSIX</span>
-                <span class="eng-badge">Processes / Threads</span>
-                <span class="eng-badge">IPC / Signals</span>
-                <span class="eng-badge">Fork / Exec</span>
-                <span class="eng-badge">File Descriptors</span>
-                <span class="eng-badge">Memory Management</span>
-            </div>
-        </div>
-        <div class="stack-category">
-            <div class="stack-category-label">Backend &amp; Frameworks</div>
-            <div class="eng-badges">
-                <span class="eng-badge orange">Spring Boot 3.5</span>
-                <span class="eng-badge">MySQL / JPA</span>
-                <span class="eng-badge">REST APIs</span>
-                <span class="eng-badge">JWT</span>
-                <span class="eng-badge">ReactJS</span>
-            </div>
-        </div>
-        <div class="stack-category">
-            <div class="stack-category-label">Design &amp; Architecture</div>
-            <div class="eng-badges">
-                <span class="eng-badge">OOP</span>
-                <span class="eng-badge">SOLID</span>
-                <span class="eng-badge">LLD (13 Patterns)</span>
-                <span class="eng-badge">HLD</span>
-                <span class="eng-badge">Caching / Sharding</span>
-                <span class="eng-badge">Consistent Hashing</span>
-            </div>
-        </div>
-        <div class="stack-category">
-            <div class="stack-category-label">Tools &amp; Debugging</div>
-            <div class="eng-badges">
-                <span class="eng-badge">Git / GitHub</span>
-                <span class="eng-badge">CMake</span>
-                <span class="eng-badge">Docker</span>
-                <span class="eng-badge">GDB</span>
-                <span class="eng-badge">ASan / TSan</span>
-                <span class="eng-badge">Wireshark</span>
-                <span class="eng-badge">VS MSVC</span>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ══════════════════════════════════════════
-     EDUCATION
-     ══════════════════════════════════════════ -->
-<section id="education" class="section">
-    <span class="section-label">// 06</span>
-    <h2 class="section-title">Education</h2>
-    <div class="section-divider"></div>
-    <div class="education-box">
-        <span class="command">cat education.log</span>
-        <ul class="edu-list">
-            <li>
-                <span class="timestamp">[2025–Now]</span>
-                <span class="edu-text"><strong>M.Tech, Computer Science &amp; Engineering</strong> — VIT Vellore, Tamil Nadu &nbsp;|&nbsp; CGPA: 8.65</span>
-                <span class="status-tag pulse">ACTIVE</span>
-            </li>
-            <li>
-                <span class="timestamp">[2023–2025]</span>
-                <span class="edu-text"><strong>MCA</strong> — SRM Institute of Science &amp; Technology, Chennai &nbsp;|&nbsp; CGPA: 9.26</span>
-                <span class="status-tag">COMPLETED</span>
-            </li>
-            <li>
-                <span class="timestamp">[2020–2023]</span>
-                <span class="edu-text"><strong>BCA</strong> — Atmiya University, Rajkot, Gujarat &nbsp;|&nbsp; CGPA: 8.89</span>
-                <span class="status-tag">GRADUATED</span>
-            </li>
+  <main id="main">
+    <section class="hero section" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Vellore, Tamil Nadu · Early-Career</p>
+        <h1 id="hero-title">Shivam Kachhadiya<br />Systems &amp; Backend Engineer</h1>
+        <p class="hero-lede">Building low-latency software with modern C++17/20, concurrency, Linux/POSIX, and networking fundamentals.</p>
+        <ul class="hero-tags" aria-label="Core focus areas">
+          <li>C++17/20</li>
+          <li>Concurrency</li>
+          <li>Low Latency</li>
+          <li>Linux/POSIX</li>
+          <li>Backend Systems</li>
         </ul>
-        <div class="system-footer">
-            <span class="label">AIR:</span><span class="val">370 — VITMEE 2025</span>
-            <span class="label">GPA_VERIFIED:</span><span class="val">YES</span>
-            <span class="label">TRANSCRIPTS:</span><span class="val">AVAILABLE</span>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#work">Explore Work</a>
+          <a class="btn btn-secondary" href="assets/resume.pdf" target="_blank" rel="noopener">View Resume</a>
         </div>
-    </div>
+      </div>
+      <aside class="hero-visual" aria-label="Systems flow diagram">
+        <h2>Request → Response Pipeline</h2>
+        <ol class="flow">
+          <li>Network Socket</li>
+          <li>Concurrent Processing</li>
+          <li>Data Structure Core</li>
+          <li>Matching / KV Logic</li>
+          <li>Response</li>
+        </ol>
+      </aside>
+    </section>
 
-    <div class="education-box" style="margin-top:18px;">
-        <span class="command">cat certifications.log</span>
-        <ul class="edu-list">
-            <li>
-                <span class="timestamp">[C++17/20]</span>
-                <span class="edu-text"><strong>Modern C++ Certification</strong> — Concurrency, move semantics, RAII, smart pointers, template metaprogramming</span>
-                <span class="status-tag">VERIFIED</span>
-            </li>
-            <li>
-                <span class="timestamp">[SWE]</span>
-                <span class="edu-text"><strong>Software Engineering — HackerRank</strong> — Algorithms, data structures, REST API design, DB models</span>
-                <span class="status-tag">VERIFIED</span>
-            </li>
-            <li>
-                <span class="timestamp">[DSA]</span>
-                <span class="edu-text"><strong>500+ Problems Solved</strong> — LeetCode + GFG. Trees, Graphs, DP, Greedy, Backtracking, Binary Search, Sliding Window</span>
-                <span class="status-tag pulse">ACTIVE</span>
-            </li>
+    <section class="section" id="work" aria-labelledby="work-title">
+      <p class="section-kicker">Selected Engineering Work</p>
+      <h2 id="work-title">Project-Centered Systems Portfolio</h2>
+
+      <article class="project">
+        <header>
+          <p class="project-index">Project 01</p>
+          <h3>High-Frequency Order Matching Engine</h3>
+          <a href="https://github.com/shivamkachhadiya/Stock_Order_Matching_Engine_Cpp" target="_blank" rel="noopener">github.com/shivamkachhadiya/Stock_Order_Matching_Engine_Cpp</a>
+        </header>
+        <p>Exchange-style limit order book with price-time FIFO matching, market/limit/cancel flows, and best bid/ask discovery using <code>unordered_map</code> + <code>deque</code> for O(1) access patterns.</p>
+        <ul>
+          <li>Multithreaded producer-consumer pipeline with race-condition handling.</li>
+          <li>Reduced hot-path allocations to stabilize execution latency.</li>
+          <li>Stress tested across <strong>100K–1M+ orders</strong> with microsecond-level average latency.</li>
         </ul>
-    </div>
-</section>
+      </article>
 
-<!-- ══════════════════════════════════════════
-     GITHUB
-     ══════════════════════════════════════════ -->
-<section id="github" class="section">
-    <span class="section-label">// 07</span>
-    <h2 class="section-title">GitHub Activity</h2>
-    <div class="section-divider"></div>
-    <p class="section-subtitle">An engineering record built in public — systems, algorithms, LLD, and backend work all open-sourced.</p>
+      <article class="project">
+        <header>
+          <p class="project-index">Project 02</p>
+          <h3>Lock-Free Messaging Framework</h3>
+          <a href="https://github.com/shivamkachhadiya/Lock_Free_Messaging_FrameWork_In_Cpp" target="_blank" rel="noopener">github.com/shivamkachhadiya/Lock_Free_Messaging_FrameWork_In_Cpp</a>
+        </header>
+        <p>Lock-free SPSC ring buffer using <code>std::atomic</code> with acquire-release memory ordering, <code>alignas(64)</code> padding, and false-sharing prevention for low-latency communication.</p>
+        <ul>
+          <li>Zero-copy messaging through preallocated buffers.</li>
+          <li>Validated with ThreadSanitizer and AddressSanitizer.</li>
+          <li>Benchmarked at <strong>20M+ messages/sec</strong>, <strong>15–25× throughput</strong> vs mutex queues, and sub-microsecond P50 latency.</li>
+        </ul>
+      </article>
 
-    <div class="github-dashboard">
-        <div class="github-stat-card">
-            <div class="g-num">75+</div>
-            <div class="g-label">Public Repositories</div>
-            <div class="g-desc">HFT systems, lock-free concurrency, LLD design patterns, OS internals, DSA practice, and Java backends — all open source.</div>
-        </div>
-        <div class="github-stat-card">
-            <div class="g-num" style="color:var(--blue)">C++ / Java</div>
-            <div class="g-label">Primary Languages</div>
-            <div class="g-desc">Systems-level C++17/20 for performance-critical code. Java 25 + Spring Boot for production backend services.</div>
-        </div>
-        <div class="github-stat-card">
-            <div class="g-num" style="color:var(--accent)">Active</div>
-            <div class="g-label">Consistent Commits</div>
-            <div class="g-desc">Regular commits across systems projects, LLD implementations, and DSA practice. A living engineering record.</div>
-        </div>
-    </div>
+      <article class="project">
+        <header>
+          <p class="project-index">Project 03 · In Progress</p>
+          <h3>In-Memory Key-Value Store (Redis-lite)</h3>
+          <a href="https://github.com/shivamkachhadiya/in-memory-kv-store-redis-lite" target="_blank" rel="noopener">github.com/shivamkachhadiya/in-memory-kv-store-redis-lite</a>
+        </header>
+        <p><strong>Building now:</strong> TCP server + custom command protocol with GET/SET/DEL/EXPIRE, concurrent client handling, TTL expiration, LRU eviction, and sharded locking.</p>
+        <ul>
+          <li>Focus: reduce contention while preserving correctness.</li>
+          <li><strong>Target benchmark:</strong> 50K+ ops/sec (goal, not achieved claim).</li>
+        </ul>
+      </article>
 
-    <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;">
-        <a href="https://github.com/shivamkachhadiya" class="project-link" target="_blank" rel="noopener">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            github.com/shivamkachhadiya
-        </a>
-        <a href="https://gitlab.com/shivamkachhadiya" class="project-link gitlab" target="_blank" rel="noopener">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M22.65 14.39L12 22.13 1.35 14.39a.84.84 0 0 1-.3-.94l1.22-3.78 2.44-7.51A.42.42 0 0 1 4.82 2a.43.43 0 0 1 .58 0 .42.42 0 0 1 .11.18l2.44 7.49h8.1l2.44-7.51A.42.42 0 0 1 18.6 2a.43.43 0 0 1 .58 0 .42.42 0 0 1 .11.18l2.44 7.51L23 13.45a.84.84 0 0 1-.35.94z"/></svg>
-            gitlab.com/shivamkachhadiya
-        </a>
-    </div>
+      <article class="project">
+        <header>
+          <p class="project-index">Project 04</p>
+          <h3>Low-Level Design Systems &amp; Design Patterns</h3>
+          <a href="https://github.com/shivamkachhadiya/Low_Level_Design_In_CPP" target="_blank" rel="noopener">github.com/shivamkachhadiya/Low_Level_Design_In_CPP</a>
+        </header>
+        <p>13 design patterns (Singleton, Factory, Strategy, Observer, State, Decorator, Command, Adapter, Facade, Builder, Proxy, Chain of Responsibility, Composite) applied in machine-coding systems.</p>
+        <ul>
+          <li>Systems: Payment Gateway, BookMyShow, Parking Lot, Rate Limiter.</li>
+          <li>Emphasis on SOLID, separation of concerns, and extensibility.</li>
+        </ul>
+      </article>
+    </section>
 
-    <!-- LeetCode -->
-    <div style="margin-top:44px;">
-        <span class="section-label" style="display:block;margin-bottom:8px;">// DSA JOURNEY</span>
-        <h3 style="font-family:var(--sans);font-size:clamp(1rem,2.2vw,1.3rem);font-weight:700;color:#fff;margin-bottom:6px;">LeetCode &amp; DSA Practice</h3>
-        <p style="font-family:var(--sans);font-size:13px;color:var(--text-muted);margin-bottom:20px;">Consistent algorithmic problem solving since 2023. Interview-ready depth across all major topics.</p>
-        <div class="lc-section-inner">
-            <div class="perf-stat" style="border-top-color:#fdb515;min-width:180px;">
-                <div class="stat-num" style="color:#fdb515;"><span data-count="500" data-suffix="+" data-duration="1600">500+</span></div>
-                <div class="stat-label">Problems Solved</div>
-                <div class="stat-sub">LeetCode + GeeksforGeeks. Consistent since 2023.</div>
-                <div style="margin-top:14px;">
-                    <a href="https://leetcode.com/u/shivamkachhadiya/" class="project-link" style="border-color:rgba(253,181,21,.3);color:#fdb515;background:rgba(253,181,21,.04);" target="_blank" rel="noopener">
-                        <img src="https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/leetcode.svg" alt="" style="width:13px;height:13px;filter:invert(78%) sepia(90%) saturate(500%) hue-rotate(10deg);" />
-                        @shivamkachhadiya
-                    </a>
-                </div>
-            </div>
-            <div>
-                <div class="command" style="margin-bottom:12px;">topics --covered</div>
-                <div class="lc-topics">
-                    <span class="lc-topic">Graphs</span>
-                    <span class="lc-topic">Trees</span>
-                    <span class="lc-topic">Dynamic Programming</span>
-                    <span class="lc-topic">Greedy</span>
-                    <span class="lc-topic">Backtracking</span>
-                    <span class="lc-topic">Sliding Window</span>
-                    <span class="lc-topic">Two Pointers</span>
-                    <span class="lc-topic">Binary Search</span>
-                    <span class="lc-topic">Heap / Priority Queue</span>
-                    <span class="lc-topic">Stack &amp; Queue</span>
-                    <span class="lc-topic">Linked Lists</span>
-                    <span class="lc-topic">Recursion</span>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+    <section class="section" id="systems" aria-labelledby="systems-title">
+      <p class="section-kicker">Systems Fundamentals</p>
+      <h2 id="systems-title">Engineering Under Pressure</h2>
+      <div class="metrics" role="list" aria-label="Performance metrics">
+        <article role="listitem"><p class="metric-value">20M+</p><p class="metric-label">messages/sec in lock-free benchmark</p></article>
+        <article role="listitem"><p class="metric-value">&lt;1µs</p><p class="metric-label">P50 latency in messaging framework</p></article>
+        <article role="listitem"><p class="metric-value">15–25×</p><p class="metric-label">throughput uplift vs mutex queue</p></article>
+        <article role="listitem"><p class="metric-value">1M+</p><p class="metric-label">orders in stress test batches</p></article>
+      </div>
 
-<!-- ══════════════════════════════════════════
-     FOOTER / CONTACT
-     ══════════════════════════════════════════ -->
-<footer id="contact" class="footer">
-    <div class="footer-grid">
-        <div class="footer-terminal">
-            <p>&gt; SYSTEM_STATUS : STABLE</p>
-            <p>&gt; VISITORS : <span id="visitorCount">0</span></p>
-            <p>&gt; LOCAL_TIME : <span id="liveTime"></span></p>
-            <p class="highlight">END_OF_TRANSMISSION</p>
-        </div>
+      <div class="skills-grid">
+        <article>
+          <h3>Languages &amp; Core</h3>
+          <p>C++ (17/20), C, Java, JavaScript, SQL, PHP, DSA, OS, DBMS, CN.</p>
+        </article>
+        <article>
+          <h3>Concurrency</h3>
+          <p>Multithreading, mutexes, condition variables, <code>std::atomic</code>, lock-free DS, memory ordering, cache-line optimization, false-sharing avoidance.</p>
+        </article>
+        <article>
+          <h3>Linux/POSIX &amp; Networking</h3>
+          <p>Processes/threads, IPC (pipes/shared memory), fork/exec, memory management, TCP/IP sockets (bind/listen/accept), HTTP fundamentals.</p>
+        </article>
+        <article>
+          <h3>Design &amp; Databases</h3>
+          <p>OOP, SOLID, LLD, 13 patterns, system design fundamentals (caching, LRU/TTL, consistent hashing, horizontal/vertical scaling), key-value stores, indexing and eviction.</p>
+        </article>
+        <article>
+          <h3>Tools</h3>
+          <p>Git, GitHub, GitLab, CLion, IntelliJ IDEA.</p>
+        </article>
+      </div>
+    </section>
 
-        <div class="footer-worldclock">
-            <h4>// GLOBAL_TIME</h4>
-            <div class="clock-list">
-                <p>🌐 UTC : <span id="utc"></span></p>
-                <p>🇮🇳 India : <span id="india"></span></p>
-                <p>🇺🇸 New York : <span id="ny"></span></p>
-                <p>🇬🇧 London : <span id="london"></span></p>
-                <p>🇯🇵 Tokyo : <span id="tokyo"></span></p>
-                <p>🇦🇺 Sydney : <span id="sydney"></span></p>
-            </div>
-        </div>
+    <section class="section" id="dsa" aria-labelledby="dsa-title">
+      <p class="section-kicker">Problem Solving</p>
+      <h2 id="dsa-title">501 DSA Problems Solved</h2>
+      <p>Solved across LeetCode and GeeksforGeeks to sharpen algorithmic thinking, data-structure fluency, and implementation discipline.</p>
+      <a class="inline-link" href="https://leetcode.com/u/shivamkachhadiya" target="_blank" rel="noopener">leetcode.com/u/shivamkachhadiya</a>
+    </section>
 
-        <div class="footer-contact">
-            <h4>// NAVIGATION</h4>
-            <div class="footer-nav">
-                <a href="#hero" class="footer-link">Top</a>
-                <a href="#about" class="footer-link">About</a>
-                <a href="#projects" class="footer-link">Projects</a>
-                <a href="#education" class="footer-link">Education</a>
-                <a href="#github" class="footer-link">GitHub</a>
-                <a href="#contact" class="footer-link">Contact</a>
-                <a href="blog/index.html" class="footer-link">Blog</a>
-            </div>
+    <section class="section" id="education" aria-labelledby="education-title">
+      <p class="section-kicker">Education</p>
+      <h2 id="education-title">Academic Timeline</h2>
+      <ol class="timeline">
+        <li>
+          <p class="time">2025–Present</p>
+          <h3>M.Tech, Computer Science &amp; Engineering — VIT Vellore</h3>
+          <p>CGPA: 8.98</p>
+        </li>
+        <li>
+          <p class="time">2023–2025</p>
+          <h3>MCA — SRM Institute of Science &amp; Technology, Chennai</h3>
+          <p>CGPA: 9.26</p>
+        </li>
+        <li>
+          <p class="time">2020–2023</p>
+          <h3>BCA — Atmiya University, Rajkot</h3>
+          <p>CGPA: 8.89</p>
+        </li>
+      </ol>
+    </section>
 
-            <h4>// REACH ME</h4>
-            <div class="social-icons">
-                <a href="https://www.linkedin.com/in/shivam012/" target="_blank" rel="noopener" class="social-btn">
-                    <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/linkedin.svg" alt="LinkedIn"><span>LinkedIn</span>
-                </a>
-                <a href="mailto:shivamkachhadiya68@gmail.com" class="social-btn">
-                    <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/gmail.svg" alt="Email"><span>Email</span>
-                </a>
-                <a href="https://wa.me/9712798452" target="_blank" rel="noopener" class="social-btn">
-                    <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/whatsapp.svg" alt="WhatsApp"><span>WhatsApp</span>
-                </a>
-            </div>
+    <section class="section" id="about" aria-labelledby="about-title">
+      <p class="section-kicker">About</p>
+      <h2 id="about-title">Engineering Philosophy</h2>
+      <p>I am an early-career engineer focused on systems where correctness and performance are both first-class requirements. My approach is to build measurable implementations, reason about concurrency and memory behavior, and keep designs clean enough to extend safely.</p>
+      <ul class="achievements">
+        <li>All India Rank 370 in VITMEE 2025</li>
+        <li>Modern C++ certification</li>
+        <li>Active open-source contributor on GitHub</li>
+      </ul>
 
-            <form id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-                <input type="text" name="Name" placeholder="Your Name" required autocomplete="name">
-                <input type="email" name="Email" placeholder="Your Email" required autocomplete="email">
-                <textarea name="Message" placeholder="Message..." required></textarea>
-                <button type="submit" id="submit-btn">Send &rarr;</button>
-                <p id="form-status" style="margin-top:8px;font-size:.8rem;display:none;"></p>
-            </form>
-        </div>
-    </div>
+      <h3 class="subheading">Curated GitHub</h3>
+      <div class="repo-grid">
+        <a href="https://github.com/shivamkachhadiya/Stock_Order_Matching_Engine_Cpp" target="_blank" rel="noopener">Stock_Order_Matching_Engine_Cpp</a>
+        <a href="https://github.com/shivamkachhadiya/Lock_Free_Messaging_FrameWork_In_Cpp" target="_blank" rel="noopener">Lock_Free_Messaging_FrameWork_In_Cpp</a>
+        <a href="https://github.com/shivamkachhadiya/in-memory-kv-store-redis-lite" target="_blank" rel="noopener">in-memory-kv-store-redis-lite</a>
+        <a href="https://github.com/shivamkachhadiya/Low_Level_Design_In_CPP" target="_blank" rel="noopener">Low_Level_Design_In_CPP</a>
+      </div>
+    </section>
 
-    <div class="footer-bottom">
-        &copy; <span id="year"></span> Shivam Kachhadiya &mdash; shivamsys.in &mdash; All Rights Reserved
-    </div>
-</footer>
+    <section class="section" id="resume" aria-labelledby="resume-title">
+      <p class="section-kicker">Resume</p>
+      <h2 id="resume-title">View or Download Resume</h2>
+      <div class="resume-actions">
+        <a class="btn btn-primary" href="assets/resume.pdf" target="_blank" rel="noopener">View Resume</a>
+        <a class="btn btn-secondary" href="assets/resume.pdf" download="Shivam_Kachhadiya_Resume.pdf">Download Resume</a>
+      </div>
+    </section>
 
-<script src="js/bg.js" defer></script>
-<script src="js/main.js" defer></script>
-<script src="js/footer.js" defer></script>
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <p class="section-kicker">Contact</p>
+      <h2 id="contact-title">Let’s Connect</h2>
+      <p>Open to Software Engineer, Backend Engineer, and Systems Engineer opportunities.</p>
+      <ul class="contact-list">
+        <li><span>Email:</span> <a href="mailto:kshivamp012@gmail.com">kshivamp012@gmail.com</a></li>
+        <li><span>Phone:</span> <a href="tel:+919712798452">+91-9712798452</a></li>
+        <li><span>Location:</span> Vellore, Tamil Nadu, India</li>
+        <li><span>GitHub:</span> <a href="https://github.com/shivamkachhadiya" target="_blank" rel="noopener">github.com/shivamkachhadiya</a></li>
+        <li><span>LinkedIn:</span> <a href="https://linkedin.com/in/shivam012" target="_blank" rel="noopener">linkedin.com/in/shivam012</a></li>
+        <li><span>LeetCode:</span> <a href="https://leetcode.com/u/shivamkachhadiya" target="_blank" rel="noopener">leetcode.com/u/shivamkachhadiya</a></li>
+        <li><span>Portfolio:</span> <a href="https://shivamsys.in" target="_blank" rel="noopener">shivamsys.in</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-name">Shivam Kachhadiya</p>
+    <p class="footer-role">Systems • Backend • C++</p>
+    <p class="footer-links">
+      <a href="https://github.com/shivamkachhadiya" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://linkedin.com/in/shivam012" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://leetcode.com/u/shivamkachhadiya" target="_blank" rel="noopener">LeetCode</a>
+      <a href="blog/index.html">Blog</a>
+      <a href="mailto:kshivamp012@gmail.com">Email</a>
+    </p>
+    <p class="copyright">© 2026 Shivam Kachhadiya</p>
+  </footer>
+
+  <script src="js/main.js" defer></script>
 </body>
 </html>
